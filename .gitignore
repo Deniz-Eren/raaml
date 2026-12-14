@@ -1,0 +1,29 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build and distribution output
+build/
+dist/
+out/
+
+# Development environment
+.venv/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Do not ignore source files. Do not add patterns for src/ or tests/.
+# Do not ignore vendor/: the OMG RAAML reference files are committed.

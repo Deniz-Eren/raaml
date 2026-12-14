@@ -1,0 +1,48 @@
+# agent-scaffolding configuration.
+# Written by the agent-scaffolding agent skill. Commit this file.
+# After you change this file, apply the skill again in "apply" mode.
+
+skill_version: "0.4.0"
+
+project:
+  name: "raaml"
+  description: "Agent skill project that implements OMG RAAML fault tree analysis (FTA) and failure mode and effects analysis (FMEA) in YAML, with schemas proven aligned to the OMG XMI specifications"
+  type: software            # software | documentation | mixed
+  languages: [python, yaml]
+  language_standard: "Python 3.12+"
+  platforms: [linux]
+  license: "MIT License"
+  license_file: "LICENSE.md"
+  copyright: "Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>"
+
+# Build: pip (PEP 517, setuptools backend). Test: pytest. Lint and format: ruff.
+
+operations:
+  commit_mode: autonomous   # autonomous | hitl
+  build_system: pip
+  test_framework: pytest
+  linter: ruff
+  formatter: ruff
+  build_convention: in-source
+  dev_environment: native
+
+identity:
+  git_author_name: current_user
+  git_author_email: current_user
+
+modules:
+  dev_environment: true
+  build_agents: true
+  tool_configs: true
+  boilerplate: true
+  copyright: true
+  agent_platforms: []       # no platform that does not read .agents/skills
+
+specs:
+  commits: true
+  semver: true
+  skills: true
+
+exclude_paths: [vendor]     # immutable OMG reference files, verified by checksums
+
+pre_existing_documents: []
