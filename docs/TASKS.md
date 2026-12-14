@@ -27,7 +27,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 <!-- [CAT] Schema Design -->
 
 - [x] COMPLETE 2026-12-14 design: FTA YAML schema covering FTATree, TopEvent, the event kinds (Basic, Conditional, Dormant, House, Intermediate, Undeveloped, Zero), the gates (AND, OR, XOR, SEQ, INHIBIT, MAJORITY_VOTE, NOT), TransferIn and TransferOut, and the HouseEventProbability enumeration, aligned with FTA.xmi and FTALib.xmi
-- [ ] design: FMEA YAML schema covering FMEAItem, the function failure kinds (LossOf, Partial, Intermittent, Delayed, Exceeding, DegradationOf, Unintended), FailureMode, Cause, Effect, Hazard, and RPNCalculation fields, aligned with FMEA.xmi, FMEALib.xmi, and GeneralRAAML
+- [x] COMPLETE 2026-12-14 design: FMEA YAML schema covering FMEAItem, the function failure kinds (LossOf, Partial, Intermittent, Delayed, Exceeding, DegradationOf, Unintended), FailureMode, Cause, Effect, Hazard, and RPNCalculation fields, aligned with FMEA.xmi, FMEALib.xmi, and GeneralRAAML
 - [ ] design: shared YAML mapping for the CoreRAAML elements (Situation, IDCarrier, RelevantTo, Violates, ControllingMeasure) and the GeneralRAAML elements (Item, FailureMode, Fault, Error, Hazard, Loss, Scenario, UndesiredState, prevention, detection, mitigation) used by both analyses
 - [ ] design: JSON Schema documents for the FTA and FMEA YAML formats, with a common meta-schema for the shared RAAML concepts
 

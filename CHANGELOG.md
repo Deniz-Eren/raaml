@@ -17,6 +17,7 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Added
 
+- FMEA YAML format definition in `docs/formats/fmea-yaml.md`: one file per FMEAItem, the seven function failure kinds from the FMEA Library, inlined failure mode, causes, and effects with their Real ratings and pre-mitigation lists, the RPN calculation block with the `RPN=SEV*DET*OCC` rule, the well-formedness rules for the validator, and a per-field mapping table to the OMG RAAML metamodel elements. ADR-12 records the representation decisions, including the documented exclusion of the hazard element that the FMEA Library redefines with multiplicity zero.
 - FTA YAML format definition in `docs/formats/fta-yaml.md`: one file per FTATree, named events and gates, the seven gate kinds, the TransferIn and TransferOut nodes, the HouseEventProbability enumeration, the per-kind probability rules, the well-formedness rules for the validator, and a per-field mapping table to the OMG RAAML metamodel elements. ADR-11 records the representation decisions.
 - Scaffolding with the agent-scaffolding agent skill 0.4.0. The configuration is in `.agent-scaffolding.yml`.
 - OMG RAAML 1.1 reference files under `vendor/omg-raaml/`: 8 XMI metamodel packages, the specification PDF, and SHA-256 checksums, with the fetch and verification script `scripts/fetch-omg-specs.sh`.

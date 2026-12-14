@@ -15,6 +15,37 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-12 (2026-12-14): Represent one FMEAItem per FMEA YAML file with inlined failure mode, causes, effects, and RPN
+
+### Context
+
+The FMEA schema design task must turn the OMG FMEA metamodel into a YAML format that agents can write and tools can validate. The metamodel root is `FMEAItem` (FMEALib.xmi), which specializes `AbstractFMEAItem` with Real quantitative attributes. An item composes exactly one `FailureMode` (one of the seven abstract function failure classes `LossOfFunction` through `UnintendedFunction`), zero to many ordered `Cause` instances with `occurrence`, zero to many `Effect` instances with `severity`, a `RPNCalculation` whose constraint states `RPN=SEV*DET*OCC`, and `previousRPNValues`. The `Cause`, `Effect`, and `FailureMode` classes carry `premitigation*` list attributes for the pre-mitigation ratings. The metamodel has no container class that groups several items. The FMEA Library redefines `AbstractFMEAItem.harmPotential` with multiplicity [0] and the comment "Pre-existing risk. Not used in FMEA method", while the task description lists Hazard among the covered elements.
+
+### Decision
+
+The format is defined in [fmea-yaml.md](formats/fmea-yaml.md) with these decisions:
+
+- One YAML file is one `FMEAItem`. A multi-item study is a set of files. This follows the ADR-11 rejection of multi-tree containers: a container would have no metamodel counterpart.
+- `failureMode` is required in the format, tightening the metamodel multiplicity (0 to 1), because the FMEA method requires the failure mode of the item. The `kind` field carries one of the seven function failure class names verbatim, even though the classes are abstract; they are the method's kind taxonomy.
+- The failure mode, causes, and effects are inlined blocks under the item, mirroring the composite associations `AbstractFMEAItem.failureMode`, `.cause`, and `.finalEffect`. The format states each rating once, at its element: `Cause.occurrence`, `FailureMode.detectability`, `Effect.severity`, and the `premitigation*` lists with their verbatim plural names.
+- The `rpn` block records `RPN` and `previousRPNValues` (the assessed RPN before mitigation). `RPNCalculation.OCC`, `.DET`, and `.SEV` receive the ratings at evaluation; the validator checks `RPN = SEV × DET × OCC` where exactly one input of each factor exists.
+- The hazard element has no YAML field. The FMEA Library itself redefines `harmPotential` with multiplicity [0] and states that pre-existing risk is not used in the FMEA method; the effects carry the consequence semantics, and a `Loss` is recorded as an effect whose description names the loss. The mapping table records this exclusion so the conformance checker accounts for it.
+- `item.id` maps to the `IDCarrier` stereotype `Id` extension property (CoreRAAML.xmi) for human-readable identification.
+
+### Alternatives
+
+- An `rpn` block that restates `OCC`, `DET`, and `SEV` verbatim as `RPNCalculation` fields. Rejected: it states every rating twice, once at the element and once in the calculation, and the consistency rule would need to police the duplication.
+- A single file holding several FMEA items. Rejected: no metamodel container class exists, the same reason as ADR-11 rejects the multi-tree FTA container.
+- A `hazards` map linked from the item, because the task description lists Hazard. Rejected: the FMEA Library redefines `harmPotential` with multiplicity [0] and marks it unused in the FMEA method; a YAML field for it would have no valid metamodel target and would break the provable alignment rule.
+- Omitting the `premitigation*` attributes as evaluator internals. Rejected: unlike the FTA gate calculations, these are plain data attributes on `Cause`, `FailureMode`, and `Effect`, so the format records them and the conformance checker sees them covered.
+
+### Consequences
+
+- The conformance checker maps every YAML field to a metamodel element by name; the mapping table in the format document is its input. The four documented exclusions (harmPotential, the scenario structure, the RPNCalculation input attributes, and the constraint body) are accounted for in the mapping table.
+- The JSON Schema task in docs/TASKS.md implements this format with the shared meta-schema for the common RAAML concepts.
+- The instance validator enforces the well-formedness rules, including the single-input RPN product check.
+- A study that needs hazards must model them outside the FMEA format, for example in a later analysis format built on the shared mapping task.
+
 ## ADR-11 (2026-12-14): Represent one FTATree per FTA YAML file with named events and gates
 
 ### Context
