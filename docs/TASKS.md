@@ -21,7 +21,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 
 <!-- [CAT] Specification Analysis -->
 
-- [ ] analyze: extract the RAAML metamodel (classes, attributes, associations, generalizations, enumerations, stereotypes, tagged values, OCL constraints) from the 8 XMI files in vendor/omg-raaml/ into a machine-readable index file
+- [x] COMPLETE 2026-12-14 analyze: extract the RAAML metamodel (classes, attributes, associations, generalizations, enumerations, stereotypes, tagged values, OCL constraints) from the 8 XMI files in vendor/omg-raaml/ into a machine-readable index file
 - [ ] decide: whether to vendor the UML 20161101 and SysML 20181001 XMI files for full type resolution of RAAML metaclass types
 
 <!-- [CAT] Schema Design -->

@@ -19,6 +19,7 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 - Scaffolding with the agent-scaffolding agent skill 0.4.0. The configuration is in `.agent-scaffolding.yml`.
 - OMG RAAML 1.1 reference files under `vendor/omg-raaml/`: 8 XMI metamodel packages, the specification PDF, and SHA-256 checksums, with the fetch and verification script `scripts/fetch-omg-specs.sh`.
+- `scripts/extract-metamodel-index.py`: extracts the RAAML metamodel (packages, classes, attributes, associations, generalizations, enumerations, stereotypes, extension properties, constraints, MOF tags, and stereotype applications) from the fetched XMI files into the machine-readable index `vendor/omg-raaml/metamodel-index.json`. The index is a derived artifact and is never committed; see ADR-9.
 
 ### Changed
 

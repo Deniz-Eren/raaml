@@ -92,6 +92,15 @@ Object Management Group, Inc. The complete list is at
 attribution and normative reference only. This project is not endorsed by or
 affiliated with OMG.
 
+## Derived index
+
+`scripts/extract-metamodel-index.py` parses the fetched XMI files and writes
+the machine-readable metamodel index `metamodel-index.json` into this
+directory. The index is a derived artifact of the specification and follows
+the same policy: it is git-ignored and never committed. Its `meta.source_files`
+section records the SHA-256 checksum of every input file. Regenerate it after
+fetching or re-fetching the reference files.
+
 ## Verification
 
 ```bash

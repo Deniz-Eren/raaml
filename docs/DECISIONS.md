@@ -15,6 +15,46 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-9 (2026-12-14): The metamodel index is a derived artifact and is never committed
+
+### Context
+
+The metamodel analysis task needed a machine-readable index of the RAAML
+metamodel extracted from the 8 XMI files. The index reproduces substantial
+specification content: class and attribute names, OCL constraint bodies, and
+comment bodies. Under the OMG limited specification license recorded in ADR-8,
+condition 2 forbids copying or posting the specification on any network
+computer. A committed index would carry the same risk as a committed
+specification file, because the license conditions travel with the copies.
+
+### Decision
+
+`scripts/extract-metamodel-index.py` (MIT, committed) parses the fetched XMI
+files and writes the index to `vendor/omg-raaml/metamodel-index.json`, inside
+the git-ignored vendor directory. The index is never committed. It is
+deterministic for a fixed set of input files, and its `meta.source_files`
+section records the SHA-256 checksum of every input, so the index is anchored
+to the same checksums as the specification files. Regenerate it after
+`scripts/fetch-omg-specs.sh`. The index records 119 references that stay
+unresolved because they point into the UML and SysML packages; they are the
+input for the vendoring decision task in docs/TASKS.md.
+
+### Alternatives
+
+- Commit the index. Rejected: it is derived from the specification, and the
+  license conditions travel with the copies.
+- Keep no index and parse the XMI files inside the conformance checker only.
+  Rejected: a standalone index supports the schema design work and review
+  without re-parsing the XMI files each time.
+
+### Consequences
+
+- The index exists only on machines that ran the fetch and extract scripts.
+- The pre-commit hook does not verify the index itself; the checksums of the
+  source XMI files anchor its inputs.
+- The unresolved references in the index quantify what full type resolution
+  would require from the UML and SysML packages.
+
 ## ADR-8 (2026-12-14): Correct the OMG RAAML license attribution and fetch the reference files on demand
 
 ### Context
