@@ -1,0 +1,47 @@
+## Purpose
+
+Record all the tasks of raaml. Give the status and the date for each task.
+
+## Structure
+
+Each task is a checkbox. The checkbox can have a date. The tasks are in groups by category.
+
+## Formatting Rules
+
+- Use `- [ ] <type>: <description>` for the other tasks.
+- Use `- [x] COMPLETE YYYY-MM-DD <type>: <description>` for complete tasks.
+- Put the tasks below `<!-- [CAT] Category -->` comments.
+- Do not remove completed tasks.
+
+<!-- [CAT] Scaffolding -->
+
+- [ ] scaffold: apply agent-scaffolding 0.4.0
+
+<!-- [CAT] Specification Analysis -->
+
+- [ ] analyze: extract the RAAML metamodel (classes, attributes, associations, generalizations, enumerations, stereotypes, tagged values, OCL constraints) from the 8 XMI files in vendor/omg-raaml/ into a machine-readable index file
+- [ ] decide: whether to vendor the UML 20161101 and SysML 20181001 XMI files for full type resolution of RAAML metaclass types
+
+<!-- [CAT] Schema Design -->
+
+- [ ] design: FTA YAML schema covering FTATree, TopEvent, the event kinds (Basic, Conditional, Dormant, House, Intermediate, Undeveloped, Zero), the gates (AND, OR, XOR, SEQ, INHIBIT, MAJORITY_VOTE, NOT), TransferIn and TransferOut, and the HouseEventProbability enumeration, aligned with FTA.xmi and FTALib.xmi
+- [ ] design: FMEA YAML schema covering FMEAItem, the function failure kinds (LossOf, Partial, Intermittent, Delayed, Exceeding, DegradationOf, Unintended), FailureMode, Cause, Effect, Hazard, and RPNCalculation fields, aligned with FMEA.xmi, FMEALib.xmi, and GeneralRAAML
+- [ ] design: shared YAML mapping for the CoreRAAML elements (Situation, IDCarrier, RelevantTo, Violates, ControllingMeasure) and the GeneralRAAML elements (Item, FailureMode, Fault, Error, Hazard, Loss, Scenario, UndesiredState, prevention, detection, mitigation) used by both analyses
+- [ ] design: JSON Schema documents for the FTA and FMEA YAML formats, with a common meta-schema for the shared RAAML concepts
+
+<!-- [CAT] Conformance Verification -->
+
+- [ ] build: XMI parser module in src/raaml/ that reads the OMG XMI files and produces the metamodel index
+- [ ] build: conformance checker that proves every YAML schema field maps to a RAAML metamodel element and reports unmapped fields and uncovered metamodel elements
+- [ ] build: instance validator that checks an FTA or FMEA YAML analysis file against the metamodel (types, multiplicities, OCL constraints where expressible)
+- [ ] test: golden tests with sample valid FTA and FMEA YAML files and with invalid files that the validator must reject
+
+<!-- [CAT] Skill Implementation -->
+
+- [ ] skill: create the raaml skill in docs/skills/ with the workflow to create, read, and validate FTA and FMEA YAML files with the project tools
+- [ ] build: CLI commands in src/raaml/ to generate template FTA and FMEA YAML files, validate them, and report conformance
+- [ ] docs: example FTA and FMEA YAML files that analyze a small software project and reference its elements
+
+<!-- [CAT] Documentation -->
+
+- [ ] docs: write the FTA and FMEA YAML format reference in docs/ with the per-field mapping to the OMG metamodel elements
