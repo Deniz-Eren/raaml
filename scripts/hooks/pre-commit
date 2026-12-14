@@ -49,14 +49,16 @@ echo "==> pre-commit: formatter checks"
 if [ -x scripts/formatter-agent.sh ]; then
   scripts/formatter-agent.sh
 else
-  : # TODO: add formatter check command (or remove if no formatter is configured)
+  echo "FAIL  scripts/formatter-agent.sh missing; run scripts/install-git-hooks.sh" >&2
+  exit 1
 fi
 
 echo "==> pre-commit: tests"
 if [ -x scripts/build-agent.sh ]; then
   scripts/build-agent.sh
 else
-  : # TODO: add test command (or remove if no test framework is configured)
+  echo "FAIL  scripts/build-agent.sh missing; run scripts/install-git-hooks.sh" >&2
+  exit 1
 fi
 
 echo "==> pre-commit: documentation checks"

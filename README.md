@@ -1,0 +1,46 @@
+# raaml
+
+Fault Tree Analysis (FTA) and Failure Mode and Effects Analysis (FMEA) in YAML, aligned with the OMG RAAML specification.
+
+The project reads and writes YAML analysis files that break down the failure modes and risks of undesired events in a target software project. The YAML formats are designed to align with the OMG RAAML 1.1 metamodels, and that alignment is checked and proven by scripts against the OMG specification files.
+
+## Commands
+
+```bash
+scripts/build-agent.sh      # build, test, and static analysis
+scripts/formatter-agent.sh  # format and lint check
+```
+
+## Development Environment
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+```
+
+For more information, see the [dev-environment skill](docs/skills/dev-environment/SKILL.md).
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md): governance for AI agents (modes, git protocol, pre-commit checklist)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): overview of the system and the directory structure
+- [docs/CONVENTIONS.md](docs/CONVENTIONS.md): file names, document formatting, and copyright rules
+- [docs/TASKS.md](docs/TASKS.md): task records
+- [docs/DECISIONS.md](docs/DECISIONS.md): architecture decision records
+- Skills:
+  - [create-skill](docs/skills/create-skill/SKILL.md)
+  - [dev-environment](docs/skills/dev-environment/SKILL.md)
+  - [git](docs/skills/git/SKILL.md)
+  - [keepachangelog](docs/skills/keepachangelog/SKILL.md)
+  - [pip](docs/skills/pip/SKILL.md)
+  - [pytest](docs/skills/pytest/SKILL.md)
+  - [ruff](docs/skills/ruff/SKILL.md)
+  - [state-management](docs/skills/state-management/SKILL.md)
+
+## License
+
+The MIT License governs this project. See [LICENSE.md](LICENSE.md).
+
+Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+
+For third-party attributions, see [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md). The OMG RAAML reference files are not part of this repository; see [vendor/omg-raaml/README.md](vendor/omg-raaml/README.md).

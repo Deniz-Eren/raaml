@@ -15,7 +15,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 
 <!-- [CAT] Scaffolding -->
 
-- [ ] scaffold: apply agent-scaffolding 0.4.0
+- [x] COMPLETE 2026-12-14 scaffold: apply agent-scaffolding 0.4.0
 
 <!-- [CAT] Specification Analysis -->
 
