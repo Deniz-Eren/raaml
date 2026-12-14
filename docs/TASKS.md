@@ -16,6 +16,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 <!-- [CAT] Scaffolding -->
 
 - [x] COMPLETE 2026-12-14 scaffold: apply agent-scaffolding 0.4.0
+- [x] COMPLETE 2026-12-14 fix: repair the CHANGELOG.md structure that the license attribution commit had spliced
 
 <!-- [CAT] Specification Analysis -->
 
