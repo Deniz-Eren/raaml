@@ -27,5 +27,6 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Fixed
 
+- The `state-management` skill now loads without a warning: its description value is quoted, so the colon in it no longer breaks the YAML frontmatter.
 - Repaired the CHANGELOG.md structure: the edit that recorded the license attribution fix had spliced the Unreleased entries into the Structure section and cut the category list. The Changed and Fixed entries are back in the `## [Unreleased]` section in their category order, and the category list is whole again.
 - Corrected the OMG RAAML license attribution: the specification is under the OMG limited specification license (RAAML-1.1.pdf copyright page), not the MIT License that the About-RAAML web page metadata carries for the web page itself. The reference files are no longer committed; `scripts/fetch-omg-specs.sh` fetches them on demand into the local, git-ignored `vendor/omg-raaml/` directory, because the license forbids posting copies on network computers. The specification blobs that the early commits carried were purged from the local history. See ADR-8.

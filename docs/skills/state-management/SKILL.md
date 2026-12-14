@@ -1,6 +1,6 @@
 ---
 name: state-management
-description: Procedures to update the state documents of the project: TASKS.md, DECISIONS.md, and THIRD-PARTY-NOTICES.md. Use this skill before each commit. Use it also when you complete a task or make a decision. Use it also when you add a third-party file or dependency.
+description: "Procedures to update the state documents of the project: TASKS.md, DECISIONS.md, and THIRD-PARTY-NOTICES.md. Use this skill before each commit. Use it also when you complete a task or make a decision. Use it also when you add a third-party file or dependency."
 ---
 
 # State Management
