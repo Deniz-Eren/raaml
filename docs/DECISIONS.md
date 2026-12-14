@@ -15,6 +15,37 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-13 (2026-12-14): Define the shared CoreRAAML and GeneralRAAML mapping as a vocabulary layer, not as new format keys
+
+### Context
+
+The shared mapping task must turn the Core RAAML and General RAAML elements that both analyses build on into a YAML mapping: the Core Profile elements `Situation`, `IDCarrier`, `RelevantTo`, `Violates`, and `ControllingMeasure` (CoreRAAML.xmi), and the General Concepts Profile elements `Item`, `FailureMode`, `Fault`, `Error`, `Hazard`, `Prevention`, `Detection`, and `Mitigation` (GeneralRAAML.xmi), with their library classes in CoreRAAMLLib.xmi and GeneralRAAMLLib.xmi. Both analyses sit on the same root: every FTA event chain ends at `AnySituation`, and every FMEA item chain ends at `AnySituation` through `AbstractRisk` and `Scenario`. The two format documents, fta-yaml.md and fmea-yaml.md, are complete and closed: unknown keys are not permitted, and ADR-12 already excluded the hazard element from the FMEA format. The next tasks implement the formats as JSON Schema documents "with a common meta-schema for the shared RAAML concepts".
+
+### Decision
+
+The mapping is defined in [shared-yaml.md](formats/shared-yaml.md) with these decisions:
+
+- The shared mapping is a vocabulary layer in its own format document. It adds no top-level key to the closed `fta-1.0` and `fmea-1.0` formats. The JSON Schema task implements it as the common meta-schema that the two format schemas reference.
+- A situation is one block with a `kind` field whose value is a metamodel element name verbatim: a General Concepts Profile stereotype (`FailureMode`, `Fault`, `Error`, `Hazard`) or a library class (`UndesiredState`, `Scenario`, `Loss`). The kind table gives both forms for the elements that exist in both, the stereotype that marks the situation in tooling and the library class that defines its semantics.
+- Causal edges are stated once, through the `causes` field of the preceding situation, the `from` end of the `Causality` association. The three specialized causal associations (`Activation`, `ErrorPropagation`, `ErrorRealization`) inherit from `Causality`, so the generic edge covers them and the format does not restate the specialization.
+- The relationships `relevantTo`, `violates`, and `controllingMeasures` are owned by the situation block. In every Core Profile dependency the client is a situation (constraints `ClientIsSituation` for `RelevantTo` and `Violates`, `SupplierIsSituation` for `ControllingMeasure`), so the placement satisfies the constraints by construction and keeps each situation's edges in one place.
+- The controlling measure kinds are the GeneralRAAML sub-stereotypes of `ControllingMeasure`: `Prevention`, `Mitigation`, `Detection`, plus `Recommendation` for completeness. The `affects` field carries the `ControllingMeasure.affects` extension property.
+- The FMEA `item` block consumes the `Item` stereotype; the `IDCarrier` mapping serves `item.id` and the shared `id` field. The element `member`, `boundaryMember`, `referencedElement`, and the `ElementGroupBasedItem` kind have no field in the closed formats; the mapping table records them so the conformance checker accounts for them.
+
+### Alternatives
+
+- Adding an optional `situations` top-level key to both formats now. Rejected: it reopens the completed, closed formats, and neither format needs the block for its own metamodel structure; the vocabulary serves the shared meta-schema and future analysis formats.
+- A separate top-level `relationships` section keyed by dependency. Rejected: it scatters one situation's edges across the file, and the client-is-situation constraints would need a second lookup to verify.
+- Modeling the measure kinds as fields on the situation (for example a `prevention` list). Rejected: `Prevention`, `Mitigation`, and `Detection` are profile stereotypes on `ControllingMeasure` dependencies, not attributes of the situation; the stereotype name belongs in the measure `kind` field.
+- Restating the specialized causal associations (`Activation`, `ErrorPropagation`, `ErrorRealization`) as separate edge kinds. Rejected: they inherit from `Causality`, and a `causes` edge between a fault and an error situation already states the propagation; extra kinds would duplicate the metamodel's own generalization.
+
+### Consequences
+
+- The conformance checker maps every shared YAML field to a metamodel element by name; the mapping table in shared-yaml.md is its input, and the documented exclusions (the `Item` boundary detail, `PresentIn`, the state machine stereotype `FailureState`, the `Factor` and `Limitation` classes) are accounted for.
+- The JSON Schema task implements the shared definitions from this document as the common meta-schema; the FTA and FMEA schemas reference it.
+- Future analysis formats, for example a hazard or STPA-style analysis, build on the same situation vocabulary without changing `fta-1.0` or `fmea-1.0`.
+- The ADR-12 exclusion of the hazard element from the FMEA format is unchanged; the shared `Hazard` kind is available outside the FMEA format.
+
 ## ADR-12 (2026-12-14): Represent one FMEAItem per FMEA YAML file with inlined failure mode, causes, effects, and RPN
 
 ### Context
