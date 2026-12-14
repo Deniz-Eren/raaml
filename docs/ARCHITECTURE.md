@@ -49,6 +49,7 @@ The project is in its early stage. The current components are the command line i
     ├── TASKS.md            ← Task records
     ├── VISION.md           ← Mission and principles
     ├── THIRD-PARTY-NOTICES.md
+    ├── formats/            ← YAML format definitions
     ├── agents/             ← Subagent definitions
     └── skills/             ← Agent skills
 ```

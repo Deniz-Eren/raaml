@@ -15,6 +15,36 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-11 (2026-12-14): Represent one FTATree per FTA YAML file with named events and gates
+
+### Context
+
+The FTA schema design task must turn the OMG FTA metamodel into a YAML format that agents can write and tools can validate. The metamodel is a UML class model: `FTATree`, the `Event` hierarchy (`TopEvent` through `ZeroEvent`), and the `Gate` hierarchy (`AND` through `NOT`) are instances linked by the input, output, and condition associations in `FTALib.xmi`; the FTA Profile in `FTA.xmi` expresses the event kinds, the gate kinds, and the transfer nodes (`TransferIn`, `TransferOut`) as stereotypes; `HouseEventProbability` is an enumeration with the literals `OCCURS` and `NOT_OCCUR`. YAML has no objects or references, so the format must choose how to express the event/gate graph, the kind discriminator, and the transfer nodes.
+
+### Decision
+
+The format is defined in [fta-yaml.md](formats/fta-yaml.md) with these decisions:
+
+- One YAML file is one `FTATree`. The `tree.topEvent` field names the top event.
+- `events` and `gates` are maps from unique names to definitions. The `kind` field carries the metamodel element name verbatim: `TopEvent` through `ZeroEvent` for events, `AND` through `NOT` for gates, `OCCURS` and `NOT_OCCUR` for the house event probability.
+- The bipartite event/gate graph is stated once: `gates.*.inputs` lists the input events (`Gate.source`) and `gates.*.output` names the event the gate produces (`Gate.target`). The event-side associations `Event.source` and `Event.target` are derived from them.
+- `TransferIn` is a gate input entry of the form `tree: <path>`; `TransferOut` is the boolean `tree.transferOut`. The instance validator enforces the constraint `TypeIsTransferOut` from `FTA.xmi`.
+- `HouseEvent.probability` carries the `HouseEventProbability` enumeration; the other event kinds carry the inherited `FTAElement.probability` Real.
+- The gate probability calculations live in the `FTALib.xmi` operation bodies and the `*ConstraintBlock` classes. They have no YAML counterpart; the format records the calculation rules for the evaluator.
+
+### Alternatives
+
+- A nested tree document that inlines gates under events. Rejected: it states every edge twice, and it makes DAG reuse and transfer references awkward.
+- One file holding several trees. Rejected: `FTATree` is one tree with one top event, and a multi-tree container would have no metamodel counterpart.
+- Lowercased or short kind values (`basic`, `and`). Rejected: verbatim names map 1:1 to the metamodel element names, so the conformance checker compares values without a translation table.
+
+### Consequences
+
+- The conformance checker maps every YAML field to a metamodel element by name; the mapping table in the format document is its input.
+- The JSON Schema task in docs/TASKS.md implements this format as schema documents with a common meta-schema.
+- The instance validator must enforce the well-formedness rules of the format document, including `TypeIsTransferOut`.
+- The `format` key is document identification without a metamodel counterpart; the conformance checker must treat it as such.
+
 ## ADR-10 (2026-12-14): Fetch the UML and SysML XMI reference files on demand for full type resolution
 
 ### Context
