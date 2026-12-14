@@ -26,4 +26,7 @@ out/
 Thumbs.db
 
 # Do not ignore source files. Do not add patterns for src/ or tests/.
-# Do not ignore vendor/: the OMG RAAML reference files are committed.
+# vendor/omg-raaml/ holds the fetched OMG reference files. Its local
+# .gitignore keeps the specification files out of the repository, because
+# the specification license forbids posting copies on network computers.
+# See vendor/omg-raaml/README.md.

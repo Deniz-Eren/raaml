@@ -5,7 +5,14 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 ## Structure
 
 - The `## [Unreleased]` section is at the top. Below it, the releases are newest first (git log order).
-- Category headings of level 3 in each section: `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, and `### Security`. Put a heading into the file only when the section has content for it.
+- Category headings of level 3 in each section: `### Added`, `### Fixed
+
+- Corrected the OMG RAAML license attribution: the specification is under the OMG limited specification license (RAAML-1.1.pdf copyright page), not the MIT License that the About-RAAML web page metadata carries for the web page itself. The reference files are no longer committed; `scripts/fetch-omg-specs.sh` fetches them on demand into the local, git-ignored `vendor/omg-raaml/` directory, because the license forbids posting copies on network computers. The specification blobs that the early commits carried were purged from the local history. See ADR-8.
+
+### Changed
+
+- `scripts/fetch-omg-specs.sh`: `--check` now reports files that are not fetched yet instead of failing on them; the fetch behavior and the browser user agent are unchanged
+- Pre-commit vendor check now verifies only the reference files that are present locally and notes missing ones`, `### Deprecated`, `### Removed`, `### Fixed`, and `### Security`. Put a heading into the file only when the section has content for it.
 
 ## Formatting Rules
 

@@ -1,0 +1,7 @@
+# OMG RAAML specification files are fetched on demand by
+# scripts/fetch-omg-specs.sh and must never be committed: the specification
+# license forbids posting copies on network computers. See README.md.
+*
+!README.md
+!CHECKSUMS.sha256
+!.gitignore

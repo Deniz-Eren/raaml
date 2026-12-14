@@ -3,7 +3,9 @@
 # SPDX-License-Identifier: MIT
 #
 # Fetches the OMG RAAML specification files that this project verifies its
-# YAML schemas against, into vendor/omg-raaml/, and checks them with SHA-256.
+# YAML schemas against, into the local, git-ignored vendor/omg-raaml/,
+# directory, and checks them with SHA-256. The files are never committed:
+# the OMG specification license forbids posting copies on network computers.
 # OMG.org rejects the default curl user agent, so the script sends a browser
 # user agent.
 # Command: scripts/fetch-omg-specs.sh [--check]
@@ -58,8 +60,22 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
     echo "error: $CHECKSUMS not found" >&2
     exit 1
   fi
-  if verify_checksums; then
-    echo "SPECS: all files present and checksums correct"
+  # Missing files are noted, not an error: the reference files are fetched
+  # on demand and are not part of the repository.
+  missing=0
+  for pair in "${SPECS[@]}"; do
+    name="${pair##*|}"
+    if [ ! -f "$DEST/$name" ]; then
+      echo "note: $DEST/$name not fetched yet; run: scripts/fetch-omg-specs.sh"
+      missing=1
+    fi
+  done
+  if (cd "$DEST" && sha256sum --status --ignore-missing -c CHECKSUMS.sha256); then
+    if [ "$missing" -eq 0 ]; then
+      echo "SPECS: all files present and checksums correct"
+    else
+      echo "SPECS: present files verified; missing files noted above"
+    fi
     exit 0
   fi
   echo "error: checksum verification failed for $DEST" >&2

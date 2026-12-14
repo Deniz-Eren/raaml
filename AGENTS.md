@@ -103,5 +103,5 @@ For the update procedures, see the [state-management skill](docs/skills/state-ma
 
 Rules that apply only to this project. Each rule links to the skill or the document with more information.
 
-- The OMG RAAML reference files in `vendor/omg-raaml/` are IMMUTABLE. Never edit them. The pre-commit hook verifies their SHA-256 checksums on every commit. See [vendor/omg-raaml/README.md](vendor/omg-raaml/README.md) for the source, the license, and the repair procedure.
+- The OMG RAAML reference files in `vendor/omg-raaml/` are fetched on demand by `scripts/fetch-omg-specs.sh` and are never committed: the specification license forbids posting copies on network computers. The fetched files are IMMUTABLE; the pre-commit hook verifies their SHA-256 checksums. See [vendor/omg-raaml/README.md](vendor/omg-raaml/README.md) for the source, the license terms, and the repair procedure.
 - The YAML schemas and the conformance scripts must keep the provable alignment with the OMG metamodel: a schema change is complete only when the conformance checks pass. See [docs/TASKS.md](docs/TASKS.md) for the planned verification work.

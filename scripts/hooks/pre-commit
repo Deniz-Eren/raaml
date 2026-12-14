@@ -137,9 +137,27 @@ done < <(git diff --cached --name-only --diff-filter=ACMR)
 
 echo "==> pre-commit: vendor integrity"
 if [ -f vendor/omg-raaml/CHECKSUMS.sha256 ]; then
-  if ! (cd vendor/omg-raaml && sha256sum --status -c CHECKSUMS.sha256); then
-    echo "FAIL  vendor/omg-raaml: checksum verification failed. Run scripts/fetch-omg-specs.sh" >&2
-    doc_fail=1
+  # The OMG reference files are fetched on demand and are never committed:
+  # the specification license forbids posting copies on network computers.
+  # Verify only the files that are present; note missing ones.
+  present=0
+  missing=0
+  while IFS= read -r vfile; do
+    [ -n "$vfile" ] || continue
+    if [ -f "vendor/omg-raaml/$vfile" ]; then
+      present=$((present + 1))
+    else
+      missing=$((missing + 1))
+      echo "note  vendor/omg-raaml/$vfile not fetched yet; run scripts/fetch-omg-specs.sh"
+    fi
+  done < <(awk '$2 !~ /^\./ {print $2}' vendor/omg-raaml/CHECKSUMS.sha256)
+  if [ "$present" -gt 0 ]; then
+    if ! (cd vendor/omg-raaml && sha256sum --status --ignore-missing -c CHECKSUMS.sha256); then
+      echo "FAIL  vendor/omg-raaml: checksum verification failed. Run scripts/fetch-omg-specs.sh" >&2
+      doc_fail=1
+    else
+      echo "OK    vendor/omg-raaml: $present reference file(s) verified ($missing not fetched)"
+    fi
   fi
 fi
 

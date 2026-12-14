@@ -13,6 +13,30 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 - The ADRs are newest first (git log order). Put a new ADR at the top of the file, below the `<!-- [CAT] Category -->` comment of its category.
 - To replace a decision, add a new ADR that supersedes it. Do not change the old ADR.
 
+<!-- [CAT] Project -->
+
+## ADR-8 (2026-12-14): Correct the OMG RAAML license attribution and fetch the reference files on demand
+
+### Context
+
+ADR-3 recorded that OMG declares the RAAML specification under the MIT License. That claim came from the JSON-LD metadata on the About-RAAML web page. There, the `dc:terms/license` predicate belongs to the About web page itself, not to the specification. The copyright page of RAAML-1.1.pdf (formal/24-12-01) states the actual terms: an OMG limited specification license that permits informational use, copying, and distribution under the Copyright Act, but forbids posting copies on any network computer, resale, and modification. Committing the specification files would post copies on a network computer as soon as the repository reaches a remote.
+
+### Decision
+
+This ADR supersedes the license facts and the vendoring mechanism of ADR-3. The reference files are no longer committed. `scripts/fetch-omg-specs.sh` fetches them on demand into the local, git-ignored `vendor/omg-raaml/` directory. The repository keeps only the checksum anchor, the provenance README, the local `.gitignore`, and the fetch script. The attribution quotes the license terms from the PDF copyright page. The conformance work must respect the COMPLIANCE clause: the project states that it is based on the RAAML specification, and it claims compliance only where it fully matches the applicable compliance points. The specification blobs that the early commits carried were purged from the local history in the same session, before the first push to any remote.
+
+### Alternatives
+
+- Keep the files committed and keep the repository private. Rejected: the license condition travels with the copies, and any push or clone on another machine would post them.
+- Keep only the XMI files committed. Rejected: the XMI files carry no separate license grant, and the conservative reading places them under the same specification terms.
+- Delete the reference files entirely. Rejected: the conformance verification needs them locally, and the license permits local informational use.
+
+### Consequences
+
+- A fresh clone must run `scripts/fetch-omg-specs.sh` before the conformance work. The pre-commit hook notes missing files and fails on checksum mismatches.
+- The repository stays pushable: it contains no copies of the specification.
+- The early commit messages mention the OMG reference files, but their trees no longer contain them. This ADR and the correction commit explain the change.
+
 <!-- [CAT] Tooling -->
 
 ## ADR-7 (2026-12-14): Build agent skips the test step until the test suite exists

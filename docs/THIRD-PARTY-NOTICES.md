@@ -47,9 +47,9 @@ The notices, terms, and links below give the attribution for their open-source l
 
 ### OMG RAAML specification files
 
-* **Component(s) Used:** [vendor/omg-raaml/](../vendor/omg-raaml/) (8 XMI metamodel packages, RAAML-1.1.pdf, CHECKSUMS.sha256)
+* **Component(s) Used:** fetched on demand by [scripts/fetch-omg-specs.sh](../scripts/fetch-omg-specs.sh) into the local, git-ignored [vendor/omg-raaml/](../vendor/omg-raaml/) directory. The specification files are never committed. The checksum anchor is [vendor/omg-raaml/CHECKSUMS.sha256](../vendor/omg-raaml/CHECKSUMS.sha256).
 * **Source:** [OMG RAAML 1.1](https://www.omg.org/spec/RAAML/1.1/About-RAAML), Object Management Group, Inc.
-* **Source License:** MIT License per the OMG specification metadata (<https://www.omg.org/techprocess/ab/SpecificationMetadata/MITLicense>). Copyright © Object Management Group, Inc. The OMG intellectual property rights policy is at <https://www.omg.org/ipr>. See Section 3 for the trademark notice.
+* **Source License:** OMG limited specification license, stated on the copyright page of RAAML-1.1.pdf. It is **not** an MIT license. It permits informational use, copying, and distribution under the Copyright Act, and forbids posting copies on any network computer, resale, and modification. Copyright © 2024 Aerospace Corporation; © 2024 Dassault Systemes; © 2024 Ford Motor Company; © 2024 Gesellschaft für Systems Engineering; © 2022-2024 Object Management Group, Inc. The full terms are on the copyright page of RAAML-1.1.pdf. See [vendor/omg-raaml/README.md](../vendor/omg-raaml/README.md) and Section 3.
 
 ## 2. Dependencies and Build Tools
 
