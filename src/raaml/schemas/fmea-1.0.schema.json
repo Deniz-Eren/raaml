@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fmea-1.0.schema.json",
+  "title": "FMEA YAML format (fmea-1.0)",
+  "description": "One FMEAItem instance per file. The normative format definition and the mapping to the OMG RAAML metamodel (FMEALib.xmi, FMEA.xmi, GeneralRAAMLLib.xmi, GeneralRAAML.xmi, CoreRAAML.xmi) are in docs/formats/fmea-yaml.md; the representation decisions are in ADR-12. The format is closed: unknown keys are not permitted at any level. Rules the JSON Schema cannot express (the RPN=SEV*DET*OCC formula check, the closed causal structure of the item) are checked by the instance validator; see the well-formedness rules in docs/formats/fmea-yaml.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "item", "failureMode"],
+  "properties": {
+    "format": {
+      "const": "fmea-1.0",
+      "description": "Document identification; no metamodel counterpart."
+    },
+    "item": {
+      "type": "object",
+      "description": "The FMEAItem instance (FMEALib.xmi): a scenario composed of a failure mode, cause(s), and effect(s), storing assessed and mitigated risk priority numbers. In tooling representation an Item-stereotyped block (GeneralRAAML.xmi).",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString",
+          "description": "The item name (UML NamedElement name)."
+        },
+        "description": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/description"
+        },
+        "id": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/id",
+          "description": "The Id extension property of the IDCarrier stereotype (CoreRAAML.xmi): a human readable identification string, for example a part number."
+        }
+      }
+    },
+    "failureMode": {
+      "type": "object",
+      "description": "The one FailureMode instance the item composes (AbstractFMEAItem.failureMode): the failure mode which is reached if a system element fails.",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "description": "One of the seven function failure classes of the FMEA Library (FMEALib.xmi), named verbatim; the format uses the abstract root classes directly.",
+          "enum": [
+            "LossOfFunction",
+            "PartialFunction",
+            "IntermittentFunction",
+            "DelayedFunction",
+            "ExceedingFunction",
+            "DegradationOfFunction",
+            "UnintendedFunction"
+          ]
+        },
+        "description": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/description"
+        },
+        "detectability": {
+          "type": "number",
+          "description": "FailureMode.detectability (Real): the detectability rating of the failure mode. The rating scale is a user choice, consistent within one study."
+        },
+        "premitigationDetectabilities": {
+          "type": "array",
+          "description": "FailureMode.premitigationDetectabilities (Real, 0 to many): the detectability ratings before mitigation; an ordered list of numbers.",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "causes": {
+      "type": "object",
+      "description": "Map from cause name to Cause instance (AbstractFMEAItem.cause, ordered composite association). Not empty when present; the document order is preserved.",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "description": "One Cause instance (GeneralRAAMLLib.xmi): the cause of the failure of a system element. The library defines no cause subclasses; the description carries the specific semantics.",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "$ref": "raaml-common-1.0.schema.json#/$defs/description"
+          },
+          "occurrence": {
+            "type": "number",
+            "description": "Cause.occurrence (Real): the occurrence rating of the cause."
+          },
+          "premitigationOccurrences": {
+            "type": "array",
+            "description": "Cause.premitigationOccurrences (Real, 0 to many): the occurrence ratings before mitigation; an ordered list of numbers.",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "description": "Map from effect name to Effect instance (AbstractFMEAItem.finalEffect, composite association). Not empty when present. A Loss is recorded as an effect whose description names the loss (ADR-12).",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "description": "One Effect instance (GeneralRAAMLLib.xmi): an effect that occurs on the system border. A Loss (an unacceptable effect that should be prevented) is recorded as an effect whose description names the loss.",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "$ref": "raaml-common-1.0.schema.json#/$defs/description"
+          },
+          "severity": {
+            "type": "number",
+            "description": "Effect.severity (Real): the severity rating of the effect."
+          },
+          "premitigationSeverities": {
+            "type": "array",
+            "description": "Effect.premitigationSeverities (Real, 0 to many): the severity ratings before mitigation; an ordered list of numbers.",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "rpn": {
+      "type": "object",
+      "description": "The RPNCalculation block (AbstractFMEAItem.calculation) with the recorded risk priority number and its history. The formula RPN=SEV*DET*OCC is checked by the instance validator where it is decidable.",
+      "additionalProperties": false,
+      "properties": {
+        "RPN": {
+          "type": "number",
+          "description": "RPNCalculation.RPN / FMEAItem.RPN (Real): the recorded risk priority number; derived from the ratings, may be recorded after evaluation."
+        },
+        "previousRPNValues": {
+          "type": "array",
+          "description": "FMEAItem.previousRPNValues (Real, 0 to many, ordered): the assessed risk priority numbers before mitigating the risk of the failure; newest last.",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

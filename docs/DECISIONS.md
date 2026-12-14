@@ -15,6 +15,38 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-14 (2026-12-14): Enforce the analysis formats with JSON Schema draft 2020-12 documents and a shared common meta-schema
+
+### Context
+
+The FTA format (ADR-11), the FMEA format (ADR-12), and the shared vocabulary (ADR-13) are defined as closed normative documents with per-field mapping tables to the OMG RAAML metamodel. The formats need machine-readable enforcement: the instance validator and the CLI validation command check an analysis file against its format, and the conformance checker proves that every schema field maps to a metamodel element. The shared vocabulary must be expressed once and referenced by the two format schemas, because the Core RAAML and General RAAML concepts (the situation block, the `IDCarrier` identification, the controlling measures) are common to both analyses and to future formats.
+
+### Decision
+
+The JSON Schema task is resolved with these decisions:
+
+- The schemas are JSON Schema draft 2020-12 documents in `src/raaml/schemas/`: `fta-1.0.schema.json`, `fmea-1.0.schema.json`, and `raaml-common-1.0.schema.json`. They ship with the package through the `package-data` entry in `pyproject.toml`. The design and the rule-by-rule enforcement division are documented in [json-schemas.md](formats/json-schemas.md).
+- The common meta-schema is the implementation of the ADR-13 vocabulary layer. Its `$defs` block carries the shared building blocks (`nonEmptyString`, `description`, `id`) and the situation vocabulary (`situations`, `situation`, `controllingMeasure`); its root validates a standalone situation document. The two format schemas reference the common schema by the relative `$id` URI for the shared building blocks. The closed `fta-1.0` and `fmea-1.0` formats gain no `situations` key.
+- The closed formats are enforced with `additionalProperties: false` at every object level of every schema. The `kind` values and enumeration literals are the metamodel element names verbatim, as the format documents require.
+- The per-kind probability rules are conditional schema rules: a `HouseEvent` requires the `probability` field and the `HouseEventProbability` enumeration (`OCCURS`, `NOT_OCCUR`), and a `ZeroEvent` probability must be the constant `0`. The gate-kind rules (the `INHIBIT` single input and `condition`, the `MAJORITY_VOTE` required `m`) are conditional rules as well.
+- Rules JSON Schema cannot state are delegated to the instance validator, and the division is recorded rule by rule in json-schemas.md: reference integrity (the `topEvent`, `output`, `inputs`, and `causes` name resolution), the single top event, the one-gate-output rule, acyclicity, the cross-file `TypeIsTransferOut` check, and the `RPN=SEV*DET*OCC` formula arithmetic.
+- The `jsonschema` Python library is not added as a dependency with this design. The instance validator task adds it, pins the version, and records it in THIRD-PARTY-NOTICES.md. The schemas were verified against the documented examples and against invalid instances in a disposable environment during the design.
+
+### Alternatives
+
+- JSON Schema draft-07. Rejected: no benefit for these formats; draft 2020-12 is the current standard and the conditional rules read cleanly with `if`/`then`.
+- One combined schema for both formats with a discriminator. Rejected: the two formats are closed, separate documents with different top-level keys; a combined schema would weaken the closedness and the error messages.
+- A top-level `schemas/` directory in the repository. Rejected: the schemas ship with the package and the CLI reads them from the installed package; `src/raaml/schemas/` is the final location and avoids a later move.
+- Expressing every well-formedness rule in the schema, including the cross-reference and arithmetic rules. Rejected: JSON Schema cannot state name resolution across a map, acyclicity, or floating-point products; forcing them would produce fragile schemas that duplicate the validator.
+- Vendoring the metamodel alignment into the schemas as custom keywords. Rejected: the alignment proof is the job of the conformance checker against the mapping tables of the format documents; the schemas stay standard JSON Schema so any validator can use them.
+
+### Consequences
+
+- Every format-document field has a schema counterpart, and the conformance checker can read the schema files together with the mapping tables to prove the alignment in both directions.
+- The instance validator implements only the rules the division assigns to it, and the rule-by-rule table in json-schemas.md is its specification input.
+- The package data must stay in sync with the schema files; a schema change is a format change and follows the same review as a format-document change.
+- The `jsonschema` dependency arrives with the instance validator task, with its pin and third-party notice.
+
 ## ADR-13 (2026-12-14): Define the shared CoreRAAML and GeneralRAAML mapping as a vocabulary layer, not as new format keys
 
 ### Context

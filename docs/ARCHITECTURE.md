@@ -20,7 +20,7 @@ The document has a system overview, the directory structure, component descripti
 
 raaml produces and checks Fault Tree Analysis (FTA) and Failure Mode and Effects Analysis (FMEA) files in YAML format. The YAML formats align with the OMG RAAML 1.1 metamodels. The alignment is proven by scripts that parse the OMG XMI reference files and compare them with the YAML schema definitions.
 
-The project is in its early stage. The current components are the command line interface, the build and format agents, the specification fetch script, and the metamodel index extractor. The YAML schemas, the conformance checker, and the instance validator are planned; see [docs/TASKS.md](TASKS.md).
+The project is in its early stage. The current components are the command line interface, the JSON Schema documents of the analysis formats, the build and format agents, the specification fetch script, and the metamodel index extractor. The conformance checker and the instance validator are planned; see [docs/TASKS.md](TASKS.md).
 
 ## Directory Structure
 
@@ -33,6 +33,7 @@ The project is in its early stage. The current components are the command line i
 ├── .agent-scaffolding.yml  ← Scaffolding configuration
 ├── pyproject.toml          ← Package metadata, tool pins, ruff and pytest config
 ├── src/raaml/              ← The raaml package (CLI)
+│   └── schemas/            ← The JSON Schema documents of the analysis formats
 ├── tests/                  ← pytest tests
 ├── scripts/
 │   ├── build-agent.sh      ← Build, test, and static analysis
@@ -60,6 +61,7 @@ The project is in its early stage. The current components are the command line i
 |---|---|
 | `src/raaml/cli.py` | Command line interface: `raaml` prints usage and version; analysis subcommands are planned |
 | `src/raaml/__main__.py` | `python -m raaml` runner |
+| `src/raaml/schemas/` | The JSON Schema documents: the FTA format, the FMEA format, and the common meta-schema for the shared RAAML concepts; shipped as package data (see ADR-14) |
 | `scripts/fetch-omg-specs.sh` | Downloads the OMG RAAML reference files into the local, git-ignored `vendor/omg-raaml/` and verifies their SHA-256 checksums |
 | `scripts/extract-metamodel-index.py` | Parses the fetched XMI files and writes the machine-readable metamodel index `vendor/omg-raaml/metamodel-index.json` (derived artifact, never committed; see ADR-9) |
 | `scripts/build-agent.sh` | Installs the package, runs the tests, and runs ruff |

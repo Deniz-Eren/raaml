@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fta-1.0.schema.json",
+  "title": "FTA YAML format (fta-1.0)",
+  "description": "One FTATree instance per file. The normative format definition and the mapping to the OMG RAAML metamodel (FTALib.xmi, FTA.xmi) are in docs/formats/fta-yaml.md; the representation decisions are in ADR-11. The format is closed: unknown keys are not permitted at any level. Rules the JSON Schema cannot express (reference integrity, the single top event, acyclicity, cross-file TransferOut checks, the gate probability calculations) are checked by the instance validator; see the well-formedness rules in docs/formats/fta-yaml.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "tree", "events"],
+  "properties": {
+    "format": {
+      "const": "fta-1.0",
+      "description": "Document identification; no metamodel counterpart."
+    },
+    "tree": {
+      "type": "object",
+      "description": "The FTATree instance (FTALib.xmi): a collection of FTAElements and their interrelationships for the evaluation of the top event probability.",
+      "additionalProperties": false,
+      "required": ["name", "topEvent"],
+      "properties": {
+        "name": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString",
+          "description": "The tree name (UML NamedElement name)."
+        },
+        "description": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/description"
+        },
+        "transferOut": {
+          "type": "boolean",
+          "default": false,
+          "description": "TransferOut stereotype (FTA.xmi): true marks the tree as a part of another fault tree, referenced through a TransferIn node."
+        },
+        "topEvent": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString",
+          "description": "The name of the top event in the events map (FTATree.topEvent composite property). The validator checks that it names an event of kind TopEvent."
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "description": "Map from event name to Event subclass instance. Not empty; exactly one event has kind TopEvent and its name equals tree.topEvent (validator rule).",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "gates": {
+      "type": "object",
+      "description": "Map from gate name to Gate subclass instance; optional when the tree has a single event.",
+      "propertyNames": {
+        "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/gate"
+      }
+    }
+  },
+  "$defs": {
+    "probability": {
+      "description": "FTAElement.probability (Real, 0 to 1), redefined by HouseEvent as the HouseEventProbability enumeration with the literals OCCURS and NOT_OCCUR (FTALib.xmi). The per-kind rules add the HouseEvent and ZeroEvent constraints below.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "enum": ["OCCURS", "NOT_OCCUR"]
+        }
+      ]
+    },
+    "transferNode": {
+      "type": "object",
+      "description": "A TransferIn node (FTA.xmi): the gate input references a separate tree that is developed further. The referenced file must exist and must set tree.transferOut to true (constraint TypeIsTransferOut; validator rule).",
+      "additionalProperties": false,
+      "required": ["tree"],
+      "properties": {
+        "tree": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString",
+          "description": "Path to the referenced FTA YAML file, relative to the referencing file."
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "description": "One Event subclass instance (FTALib.xmi); the matching FTA Profile stereotype applies to the UML class in tooling representation.",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "description": "The Event subclass from the FTA Library, named verbatim.",
+          "enum": [
+            "TopEvent",
+            "BasicEvent",
+            "ConditionalEvent",
+            "DormantEvent",
+            "HouseEvent",
+            "IntermediateEvent",
+            "UndevelopedEvent",
+            "ZeroEvent"
+          ]
+        },
+        "description": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/description"
+        },
+        "probability": {
+          "$ref": "#/$defs/probability"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Event.priority (Integer, 0 and up): the order of this event when multiple events are inputs of a SEQ gate; ignored for other gates."
+        }
+      },
+      "allOf": [
+        {
+          "description": "A HouseEvent requires the probability field, and its value is OCCURS or NOT_OCCUR; a number is rejected.",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "HouseEvent"
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "required": ["probability"],
+            "properties": {
+              "probability": {
+                "enum": ["OCCURS", "NOT_OCCUR"]
+              }
+            }
+          }
+        },
+        {
+          "description": "A ZeroEvent never occurs; if the probability is recorded, the value must be 0.",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ZeroEvent"
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "probability": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gate": {
+      "type": "object",
+      "description": "One Gate subclass instance (FTALib.xmi): a gate combines the probabilities of its input events to determine the probability of its output event.",
+      "additionalProperties": false,
+      "required": ["kind", "inputs", "output"],
+      "properties": {
+        "kind": {
+          "description": "The Gate subclass from the FTA Library, named verbatim.",
+          "enum": [
+            "AND",
+            "OR",
+            "XOR",
+            "SEQ",
+            "INHIBIT",
+            "MAJORITY_VOTE",
+            "NOT"
+          ]
+        },
+        "description": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/description"
+        },
+        "inputs": {
+          "type": "array",
+          "description": "Gate.source (input association, type FTAElement): non-empty list; each entry is an event name in the events map, or a transfer node. The validator resolves the entries.",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString"
+              },
+              {
+                "$ref": "#/$defs/transferNode"
+              }
+            ]
+          }
+        },
+        "output": {
+          "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString",
+          "description": "Gate.target (output association, type Event): the name of the event the gate produces; must be in the events map (validator rule)."
+        },
+        "condition": {
+          "type": "array",
+          "description": "INHIBIT.condition (condition association): the enabling conditions of the inhibit gate; permitted only on the INHIBIT kind.",
+          "items": {
+            "$ref": "raaml-common-1.0.schema.json#/$defs/nonEmptyString"
+          }
+        },
+        "m": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "MAJORITY_VOTE.m (Integer): the number of input events that form the majority; required on the MAJORITY_VOTE kind and forbidden on the other kinds."
+        }
+      },
+      "allOf": [
+        {
+          "description": "The condition field is permitted only on an INHIBIT gate.",
+          "if": {
+            "properties": {
+              "kind": {
+                "not": {
+                  "const": "INHIBIT"
+                }
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "not": {
+              "required": ["condition"]
+            }
+          }
+        },
+        {
+          "description": "An INHIBIT gate has exactly one input event.",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "INHIBIT"
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "inputs": {
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "description": "A MAJORITY_VOTE gate requires the m field.",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "MAJORITY_VOTE"
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "required": ["m"]
+          }
+        },
+        {
+          "description": "The m field is permitted only on a MAJORITY_VOTE gate.",
+          "if": {
+            "properties": {
+              "kind": {
+                "not": {
+                  "const": "MAJORITY_VOTE"
+                }
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "not": {
+              "required": ["m"]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

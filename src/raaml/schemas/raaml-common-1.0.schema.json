@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "raaml-common-1.0.schema.json",
+  "title": "Shared RAAML concepts meta-schema (raaml-common-1.0)",
+  "description": "Common definitions for the raaml YAML analysis formats, implementing the shared vocabulary of docs/formats/shared-yaml.md. The $defs block carries the building blocks the closed fta-1.0 and fmea-1.0 formats reference (nonEmptyString, description, id) and the shared situation vocabulary (situations, situation, controllingMeasure) for standalone situation documents and future analysis formats. The closed formats add no situations key; see ADR-13 and ADR-14.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "situations": {
+      "$ref": "#/$defs/situations"
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A non-empty string. Used for names, references, and identifier values."
+    },
+    "description": {
+      "type": "string",
+      "description": "Element documentation: free text describing the element (UML NamedElement documentation)."
+    },
+    "id": {
+      "type": "string",
+      "description": "Human readable identifier: the Id extension property of the IDCarrier stereotype (CoreRAAML.xmi), for example a part number."
+    },
+    "situationKind": {
+      "type": "string",
+      "description": "The kind of a shared situation: a General Concepts Profile stereotype (FailureMode, Fault, Error, Hazard) or a General Concepts Library class (UndesiredState, Scenario, Loss), named verbatim.",
+      "enum": [
+        "FailureMode",
+        "Fault",
+        "Error",
+        "Hazard",
+        "UndesiredState",
+        "Scenario",
+        "Loss"
+      ]
+    },
+    "controllingMeasureKind": {
+      "type": "string",
+      "description": "The kind of a controlling measure: one of the four ControllingMeasure sub-stereotypes of GeneralRAAML.xmi, named verbatim.",
+      "enum": [
+        "Prevention",
+        "Mitigation",
+        "Detection",
+        "Recommendation"
+      ]
+    },
+    "controllingMeasure": {
+      "type": "object",
+      "description": "One ControllingMeasure stereotype instance (CoreRAAML.xmi): a measure taken to address a potential or real adverse situation. The owning situation is the client of the dependency, which satisfies SupplierIsSituation by construction.",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/controllingMeasureKind"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "affects": {
+          "type": "array",
+          "description": "The ControllingMeasure.affects extension property (0 to many, type Property): quantitative attribute names the measure influences, for example occurrence, detectability, severity, or probability.",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    "situation": {
+      "type": "object",
+      "description": "One situation instance: an AnySituation subclass (CoreRAAMLLib.xmi), marked by the Situation stereotype of the Core Profile in tooling representation.",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/situationKind"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "causes": {
+          "type": "array",
+          "description": "The Causality association (CoreRAAMLLib.xmi), stated once from the from end: each entry is the to end, a situation name in the same situations map. The validator resolves the entries and checks acyclicity.",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "relevantTo": {
+          "type": "array",
+          "description": "RelevantTo stereotype (CoreRAAML.xmi): references to system model elements that give context. A PresentIn application is recorded through an entry that names the persistence.",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "violates": {
+          "type": "array",
+          "description": "Violates stereotype (CoreRAAML.xmi): references to prescriptions, for example requirement identifiers, the situation violates.",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "controllingMeasures": {
+          "type": "object",
+          "description": "Map from measure name to ControllingMeasure instance. The owning situation is the client, so SupplierIsSituation holds by construction.",
+          "propertyNames": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/controllingMeasure"
+          }
+        }
+      }
+    },
+    "situations": {
+      "type": "object",
+      "description": "Map from situation name to situation instance. Not empty when present; the validator checks that every causes entry names a situation in this map.",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/situation"
+      }
+    }
+  }
+}
