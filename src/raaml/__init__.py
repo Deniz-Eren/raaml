@@ -10,6 +10,8 @@ recorded in docs/TASKS.md.
 
 from importlib.metadata import version
 
-__all__ = ["__version__"]
+from raaml.cli import main
+
+__all__ = ["__version__", "main"]
 
 __version__ = version("raaml")

@@ -16,14 +16,7 @@ echo "==> build"
 run python -m pip install -e ".[dev]" --quiet --disable-pip-version-check
 
 echo "==> test"
-# Transitional: the test suite lands with the project skeleton (Phase 4).
-# pytest exits with 5 when it collects no tests, which would block the
-# commit. Remove this conditional when the test suite is in place.
-if [ -d tests ]; then
-  run pytest -q
-else
-  echo "test: skipped (no tests/ directory yet)"
-fi
+run pytest -q
 
 echo "==> lint"
 SRC_DIRS=(src)

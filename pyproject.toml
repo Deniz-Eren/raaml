@@ -24,6 +24,12 @@ dev = [
   "ruff==0.17.7",
 ]
 
+[project.scripts]
+raaml = "raaml.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.setuptools]
 package-dir = { "" = "src" }
 
