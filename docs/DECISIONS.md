@@ -13,6 +13,89 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 - The ADRs are newest first (git log order). Put a new ADR at the top of the file, below the `<!-- [CAT] Category -->` comment of its category.
 - To replace a decision, add a new ADR that supersedes it. Do not change the old ADR.
 
+<!-- [CAT] Tooling -->
+
+## ADR-7 (2026-12-14): Build agent skips the test step until the test suite exists
+
+### Context
+
+The build agent and the pre-commit hook land before the project skeleton (Phase 4 of the bootstrap). pytest exits with code 5 when it collects no tests, which would block the Phase 3 commit or report a false failure.
+
+### Decision
+
+`scripts/build-agent.sh` skips the test step while the `tests/` directory does not exist, and it prints an explicit skip line. The build and the lint steps always run. The conditional is removed when the test suite lands with the skeleton. The formatter and lint steps only examine source directories that exist.
+
+### Alternatives
+
+- Let the commit fail until the tests exist. Rejected: it blocks the scaffolding phases by design.
+- Add an empty test in Phase 3. Rejected: it blurs the boundary to the boilerplate phase.
+
+### Consequences
+
+- The Phase 3 commit passes with an explicit test skip, not a false pass.
+- After Phase 4, every commit runs the full suite.
+
+## ADR-6 (2026-12-14): Ruff configuration parameters
+
+### Context
+
+The tool-configs module starts from the tool defaults, adds few parameters with a clear cause, verifies the config against the installed tool, and records the deviations.
+
+### Decision
+
+Keep the ruff defaults and add three parameters: `line-length = 100` (the default 88 is tight for the analysis tooling code), `target-version = "py312"` (matches `requires-python`), and `lint.select = [E, W, F, I, UP, B]` (the default rule sets plus isort, pyupgrade, and bugbear). The config is verified against ruff 0.17.7 with the project sources and with a violation sample that the config must flag.
+
+### Alternatives
+
+- The default config with no parameters. Rejected: no import-order or pyupgrade enforcement.
+- More rule sets (for example ANN type annotations). Rejected for now: keep the deviation set small; extend later with an ADR if the need is clear.
+
+### Consequences
+
+- `ruff format` is the formatter (black compatible), line length 100.
+- Import order and unused imports are lint errors.
+- The verified config lives in `pyproject.toml` under `[tool.ruff]`.
+
+## ADR-5 (2026-12-14): Exact version pins for the development tools
+
+### Context
+
+All contributors and agents must run the same tool versions, and the build backend must support the PEP 639 `license = "MIT"` field.
+
+### Decision
+
+Pin the development tools exactly in `[project.optional-dependencies] dev`: `pytest==9.2.0` and `ruff==0.17.7` (the versions installed on 2026-12-14). The build backend is `setuptools>=77` for PEP 639 license support. The runtime dependency is `pyyaml>=6` (6.0.4 installed). Upgrade a pin only as a deliberate change with an ADR.
+
+### Alternatives
+
+- Loose version ranges. Rejected: different machines could resolve different versions.
+- A lock file tool (pip-tools or uv). Rejected for now: the pin list is small; revisit if the dependency tree grows.
+
+### Consequences
+
+- The development environment is reproducible from `pyproject.toml` alone.
+- Tool upgrades are explicit, reviewable changes.
+
+## ADR-4 (2026-12-14): Native Python venv development environment
+
+### Context
+
+The dev_environment module resolves `auto` to native for a Python-only project. The system Python is 3.14.4, and the project needs Python 3.12+.
+
+### Decision
+
+Use a native Python virtual environment at `.venv/`, created with `python3 -m venv .venv`, with the dependencies from `pyproject.toml`. The `.python-version` file records 3.14. The smoke test is `import raaml` plus the version check from `importlib.metadata`.
+
+### Alternatives
+
+- A containerized environment (Podman or Docker). Rejected: overhead without benefit for a single-language project.
+- No environment. Rejected: it loses the isolation of the pinned tool versions.
+
+### Consequences
+
+- The scripts in `scripts/` run the tools through `.venv`.
+- The setup and troubleshooting steps are in the dev-environment skill.
+
 <!-- [CAT] Project -->
 
 ## ADR-3 (2026-12-14): Vendor the OMG RAAML specification files

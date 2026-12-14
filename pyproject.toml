@@ -1,0 +1,45 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raaml"
+version = "0.1.0"
+description = "Agent skill project that implements OMG RAAML fault tree analysis (FTA) and failure mode and effects analysis (FMEA) in YAML, with schemas proven aligned to the OMG XMI specifications"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Deniz Eren", email = "deniz.eren@outlook.com" }]
+maintainers = [{ name = "Deniz Eren", email = "deniz.eren@outlook.com" }]
+keywords = ["raaml", "fta", "fmea", "safety", "yaml", "omg"]
+dependencies = [
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "ruff==0.17.7",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+  "E",  # pycodestyle errors
+  "W",  # pycodestyle warnings
+  "F",  # pyflakes
+  "I",  # isort
+  "UP", # pyupgrade
+  "B",  # bugbear
+]
