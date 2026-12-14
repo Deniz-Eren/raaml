@@ -32,7 +32,8 @@ The project is in its early stage. The current components are the command line i
 ├── LICENSE.md              ← MIT License
 ├── .agent-scaffolding.yml  ← Scaffolding configuration
 ├── pyproject.toml          ← Package metadata, tool pins, ruff and pytest config
-├── src/raaml/              ← The raaml package (CLI)
+├── src/raaml/              ← The raaml package (CLI, metamodel parser)
+│   ├── metamodel.py        ← XMI parser that produces the metamodel index
 │   └── schemas/            ← The JSON Schema documents of the analysis formats
 ├── tests/                  ← pytest tests
 ├── scripts/
@@ -61,9 +62,10 @@ The project is in its early stage. The current components are the command line i
 |---|---|
 | `src/raaml/cli.py` | Command line interface: `raaml` prints usage and version; analysis subcommands are planned |
 | `src/raaml/__main__.py` | `python -m raaml` runner |
+| `src/raaml/metamodel.py` | XMI parser module: reads the fetched OMG RAAML XMI files and produces the metamodel index; the conformance checker and the instance validator build on it (see ADR-15) |
 | `src/raaml/schemas/` | The JSON Schema documents: the FTA format, the FMEA format, and the common meta-schema for the shared RAAML concepts; shipped as package data (see ADR-14) |
 | `scripts/fetch-omg-specs.sh` | Downloads the OMG RAAML reference files into the local, git-ignored `vendor/omg-raaml/` and verifies their SHA-256 checksums |
-| `scripts/extract-metamodel-index.py` | Parses the fetched XMI files and writes the machine-readable metamodel index `vendor/omg-raaml/metamodel-index.json` (derived artifact, never committed; see ADR-9) |
+| `scripts/extract-metamodel-index.py` | Thin command wrapper around `src/raaml/metamodel.py`; writes the machine-readable metamodel index `vendor/omg-raaml/metamodel-index.json` (derived artifact, never committed; see ADR-9) |
 | `scripts/build-agent.sh` | Installs the package, runs the tests, and runs ruff |
 | `scripts/formatter-agent.sh` | Runs the ruff format and lint checks |
 | `vendor/omg-raaml/` | The fetched OMG reference files and their provenance README and checksum anchor; the specification files are never committed |

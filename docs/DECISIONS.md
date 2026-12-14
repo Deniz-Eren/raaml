@@ -15,6 +15,27 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-15 (2026-12-14): Move the XMI parsing logic into the raaml package as the metamodel module
+
+### Context
+
+The metamodel index extractor lived in the standalone script `scripts/extract-metamodel-index.py` (ADR-9). The next conformance tasks in docs/TASKS.md — the conformance checker that maps the YAML schema fields to metamodel elements, and the instance validator that checks an analysis file against the metamodel — need to read the index programmatically. A script under `scripts/` is not importable from the package or from the tests, and duplicating the parsing logic would fork the interpretation of the XMI files.
+
+### Decision
+
+The parsing logic moves into the package as `src/raaml/metamodel.py`, with the public functions `build_index(vendor_dir)`, `missing_files(vendor_dir)`, `write_index(index, output)`, and `main(argv)`; `MissingReferenceError` names the absent reference files. `build_index` accepts an optional file list so the tests can run on synthetic XMI fixtures instead of the fetched specification files. The script `scripts/extract-metamodel-index.py` becomes a thin command wrapper that calls `raaml.metamodel.main` and keeps its command line and default vendor directory; it falls back to the repository `src/` directory when the package is not installed. The refactored parser produces an index that is identical to the previous one for the same inputs, apart from the `meta.generator` string. The test suite covers the parser with synthetic XMI fixtures (classes, attributes with multiplicities, generalizations, enumerations, stereotypes, extensions, associations, constraints, comments, unresolved references, checksums) and verifies the real vendor files when they are fetched.
+
+### Alternatives
+
+- Keep the logic in the script and import it by path. Rejected: path-based imports are fragile and the script carries a command line interface the package does not need.
+- Duplicate the parsing logic inside the conformance checker. Rejected: two interpretations of the XMI files would drift, and the index would lose its single source.
+
+### Consequences
+
+- The conformance checker and the instance validator import `raaml.metamodel` directly.
+- The tests run without the fetched specification files; the real-file test skips when the vendor directory is absent.
+- Regenerating the index through the script produces the same output as before, so existing index files stay valid.
+
 ## ADR-14 (2026-12-14): Enforce the analysis formats with JSON Schema draft 2020-12 documents and a shared common meta-schema
 
 ### Context
