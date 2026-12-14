@@ -15,6 +15,31 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-10 (2026-12-14): Fetch the UML and SysML XMI reference files on demand for full type resolution
+
+### Context
+
+The metamodel index (ADR-9) records 119 references that stay unresolved because they point into the UML 20161101 and SysML 20181001 packages: 91 references into `UML.xmi` (stereotype extension bases such as `base_Class` and `base_Dependency`, generalization bases, and metamodel-reference imports), 22 into `PrimitiveTypes.xmi` (the attribute types `Integer`, `Real`, and `String`), and 6 into `SysML.xmi`. The conformance checker must report unmapped fields and uncovered metamodel elements, and the instance validator must check attribute types and multiplicities. Without the target files, these references stay dangling and the alignment proof stays open at every boundary that crosses into UML or SysML.
+
+The measured sizes on 2026-12-14 are: `UML.xmi` 1,901,856 bytes, `PrimitiveTypes.xmi` 2,880 bytes, and `SysML.xmi` 437,071 bytes.
+
+### Decision
+
+The vendoring decision task in docs/TASKS.md resolves as follows: fetch the three files on demand into the local, git-ignored `vendor/omg-raaml/` directory, under the same license policy as ADR-8. UML and SysML are OMG specifications under the same OMG limited specification license: they may be used locally for informational purposes, but they must never be committed or pushed. The work extends `scripts/fetch-omg-specs.sh` with the three remote paths, adds their SHA-256 anchors to `CHECKSUMS.sha256`, and updates `vendor/omg-raaml/README.md` and `docs/THIRD-PARTY-NOTICES.md` with the source and license summaries. After the fetch, the extractor resolves every import and reference, and the conformance checker can require zero unresolved references as a verification condition.
+
+### Alternatives
+
+- Commit the files for offline reproducibility. Rejected: the license condition travels with the copies, and any push would post them on a network computer (ADR-8).
+- Do not fetch them; treat the 119 references as declared external anchors that are verified by name only. Rejected: a name-only anchor does not prove that the referenced UML and SysML elements exist and are the metaclasses the RAAML packages import, and the project rule requires a provable alignment with the OMG metamodel.
+- Fetch only `PrimitiveTypes.xmi`. Rejected: it resolves 22 of the 119 references and leaves the stereotype bases and generalizations dangling, and the two large files together add only about 2.3 MB.
+
+### Consequences
+
+- `scripts/fetch-omg-specs.sh`, `CHECKSUMS.sha256`, the vendor README, and `docs/THIRD-PARTY-NOTICES.md` must be extended before the conformance build tasks run.
+- The local vendor directory grows by about 2.3 MB.
+- The conformance checker can report zero unresolved references as a verification condition.
+- If a future RAAML package revision changes its imports, revisit this decision with a superseding ADR.
+
 ## ADR-9 (2026-12-14): The metamodel index is a derived artifact and is never committed
 
 ### Context
