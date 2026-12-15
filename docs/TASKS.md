@@ -38,6 +38,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 - [x] COMPLETE 2026-12-15 build: instance validator that checks an FTA or FMEA YAML analysis file against the metamodel (types, multiplicities, OCL constraints where expressible)
 - [x] COMPLETE 2026-12-15 decide: conformance claim wording per the COMPLIANCE clause of the RAAML specification (full compliance points versus "based on this specification")
 - [x] COMPLETE 2026-12-15 test: golden tests with sample valid FTA and FMEA YAML files and with invalid files that the validator must reject
+- [x] COMPLETE 2026-12-16 fix: add the missing trailing newline in scripts/check-conformance.py that ruff reported as W292
 
 <!-- [CAT] Skill Implementation -->
 
