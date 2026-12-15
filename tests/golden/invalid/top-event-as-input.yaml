@@ -1,0 +1,22 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The top event is an input of a gate, which the rules forbid. The gate
+# output is a third event, so the cycle rule stays quiet and the fixture
+# isolates the one rejection.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  a:
+    kind: BasicEvent
+    probability: 0.1
+  out:
+    kind: IntermediateEvent
+gates:
+  g:
+    kind: OR
+    inputs: [top, a]
+    output: out

@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The top event names an event that is not in the events map.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: nowhere
+events:
+  top:
+    kind: TopEvent

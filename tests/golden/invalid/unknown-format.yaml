@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The format version is not recognized.
+format: fta-2.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent

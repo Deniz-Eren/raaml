@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The failure mode kind is not one of the seven function failure classes.
+format: fmea-1.0
+item:
+  name: pump
+failureMode:
+  kind: LossOf

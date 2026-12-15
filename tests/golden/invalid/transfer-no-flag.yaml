@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The referenced subtree does not set tree.transferOut to true, so the
+# TypeIsTransferOut constraint of the transfer node fails.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+gates:
+  g:
+    kind: AND
+    inputs:
+      - tree: support/subtree-no-flag.yaml
+    output: top

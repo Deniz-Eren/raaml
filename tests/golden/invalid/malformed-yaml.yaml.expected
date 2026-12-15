@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for malformed-yaml.yaml: one rendered finding per line.
+- (document): YAML parse error: expected ',' or ']', but got '<stream end>' (line 5)

@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for unknown-format.yaml: one rendered finding per line.
+- (document): unknown format 'fta-2.0'; expected fta-1.0, fmea-1.0, or a situations document

@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for inhibit-transfer-input.yaml: one rendered finding per line.
+- gates.g.inputs.0: an INHIBIT gate requires exactly one input event, not a transfer node

@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The event and gate graph has a cycle: a feeds g1 which produces b,
+# and b feeds g2 which produces a.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  a:
+    kind: IntermediateEvent
+  b:
+    kind: IntermediateEvent
+gates:
+  g1:
+    kind: OR
+    inputs: [a]
+    output: b
+  g2:
+    kind: OR
+    inputs: [b]
+    output: a

@@ -1,0 +1,7 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The required events key is missing.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top

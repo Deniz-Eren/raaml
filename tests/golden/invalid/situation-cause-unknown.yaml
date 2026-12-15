@@ -1,0 +1,9 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# A situation cause names a situation outside the situations map.
+situations:
+  seal-wear-fault:
+    kind: Fault
+  leakage-error:
+    kind: Error
+    causes: [nowhere]

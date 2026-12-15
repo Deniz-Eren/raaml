@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# A valid transfer reference: the gate input references the subtree file,
+# which exists and sets tree.transferOut to true.
+format: fta-1.0
+tree:
+  name: engine-start-failure
+  topEvent: start-fail
+events:
+  start-fail:
+    kind: TopEvent
+    description: The engine does not start
+  no-fuel:
+    kind: BasicEvent
+    description: No fuel reaches the engine
+    probability: 0.01
+gates:
+  start-gate:
+    kind: AND
+    description: No fuel plus the ignition failure stops the start
+    inputs:
+      - no-fuel
+      - tree: subtrees/ignition-transfer-fta.yaml
+    output: start-fail

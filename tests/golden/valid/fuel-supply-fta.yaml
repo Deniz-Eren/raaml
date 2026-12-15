@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The normative example of docs/formats/fta-yaml.md: pump cavitation and
+# filter blockage cause low fuel pressure; low fuel pressure together with
+# a commanded shutdown causes the engine flameout.
+format: fta-1.0
+tree:
+  name: fuel-supply-failure
+  description: Loss of fuel supply to the engine during flight
+  transferOut: false
+  topEvent: engine-flameout
+events:
+  engine-flameout:
+    kind: TopEvent
+    description: The engine stops producing thrust
+  low-fuel-pressure:
+    kind: IntermediateEvent
+    description: The fuel pressure at the engine inlet is too low
+  pump-cavitation:
+    kind: BasicEvent
+    description: The fuel pump ingests vapour and loses prime
+    probability: 0.002
+  filter-blockage:
+    kind: BasicEvent
+    description: The fuel filter is blocked by contamination
+    probability: 0.005
+  standby-pump-off:
+    kind: HouseEvent
+    description: The operator leaves the standby pump off
+    probability: OCCURS
+gates:
+  pressure-drop:
+    kind: OR
+    description: Either failure source starves the engine
+    inputs: [pump-cavitation, filter-blockage]
+    output: low-fuel-pressure
+  flameout:
+    kind: AND
+    description: Low pressure plus the standby pump off starves the engine
+    inputs: [low-fuel-pressure, standby-pump-off]
+    output: engine-flameout

@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The causal graph has a cycle: the fault causes the error and the
+# error causes the fault.
+situations:
+  seal-wear-fault:
+    kind: Fault
+    causes: [leakage-error]
+  leakage-error:
+    kind: Error
+    causes: [seal-wear-fault]

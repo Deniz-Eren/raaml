@@ -1,0 +1,6 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for top-event-unknown.yaml: one rendered finding per line.
+- tree.topEvent: names unknown event 'nowhere'
+- tree.topEvent: does not name the TopEvent event 'top'

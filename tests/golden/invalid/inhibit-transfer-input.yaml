@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# An INHIBIT gate takes a transfer node instead of the one input event
+# the gate kind requires. The referenced subtree is valid, so the only
+# finding is the INHIBIT input rule.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+gates:
+  g:
+    kind: INHIBIT
+    inputs:
+      - tree: support/subtree-ok.yaml
+    output: top

@@ -1,0 +1,12 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# Two events carry the TopEvent kind; the format requires exactly one.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  other:
+    kind: TopEvent

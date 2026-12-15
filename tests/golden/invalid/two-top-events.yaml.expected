@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for two-top-events.yaml: one rendered finding per line.
+- events: exactly one event must have kind TopEvent; found 2

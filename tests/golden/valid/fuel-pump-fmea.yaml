@@ -1,0 +1,28 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The normative example of docs/formats/fmea-yaml.md: the fuel pump loses
+# its function; seal wear is the cause; the engine flameout at the system
+# border is the effect. The recorded RPN is 9 x 6 x 0.002 = 0.108.
+format: fmea-1.0
+item:
+  name: fuel-pump
+  description: The engine fuel pump that delivers fuel at the required pressure
+  id: FP-001
+failureMode:
+  kind: LossOfFunction
+  description: The pump delivers no fuel
+  detectability: 6
+  premitigationDetectabilities: [8]
+causes:
+  seal-wear:
+    description: The pump seal wears out and leaks
+    occurrence: 0.002
+    premitigationOccurrences: [0.004]
+effects:
+  engine-flameout:
+    description: The engine stops producing thrust; Loss of thrust in flight
+    severity: 9
+    premitigationSeverities: [9]
+rpn:
+  RPN: 0.108
+  previousRPNValues: [0.288]

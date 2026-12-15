@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for situation-cause-unknown.yaml: one rendered finding per line.
+- situations.leakage-error.causes.0: names unknown situation 'nowhere'

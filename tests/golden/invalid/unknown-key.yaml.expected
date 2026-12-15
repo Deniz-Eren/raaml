@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for unknown-key.yaml: one rendered finding per line.
+- (document): Additional properties are not allowed ('extra' was unexpected)

@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The recorded RPN does not equal severity x detectability x occurrence
+# (9 x 6 x 0.002 = 0.108, not 0.5).
+format: fmea-1.0
+item:
+  name: pump
+failureMode:
+  kind: LossOfFunction
+  detectability: 6
+causes:
+  seal-wear:
+    occurrence: 0.002
+effects:
+  flameout:
+    severity: 9
+rpn:
+  RPN: 0.5

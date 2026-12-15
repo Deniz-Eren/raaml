@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# Support file for the transfer-not-fta fixture: a standalone
+# situations document, not an FTA document.
+situations:
+  some-fault:
+    kind: Fault
+    description: A fault used only as a transfer target that must be rejected

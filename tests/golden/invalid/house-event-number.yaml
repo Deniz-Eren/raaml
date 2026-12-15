@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# A HouseEvent with a numeric probability; the schema requires the
+# HouseEventProbability enumeration (OCCURS or NOT_OCCUR).
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  switch:
+    kind: HouseEvent
+    probability: 1.0
+gates:
+  g:
+    kind: OR
+    inputs: [switch]
+    output: top

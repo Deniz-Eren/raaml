@@ -1,0 +1,4 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The YAML does not parse: the flow sequence is not closed.
+format: [unclosed

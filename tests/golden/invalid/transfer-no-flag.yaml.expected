@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for transfer-no-flag.yaml: one rendered finding per line.
+- gates.g.inputs.0.tree: TypeIsTransferOut: the referenced file must set tree.transferOut to true

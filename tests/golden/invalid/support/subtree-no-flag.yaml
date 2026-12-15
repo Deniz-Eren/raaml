@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# Support file for the transfer-no-flag fixture: a valid FTA document
+# that does not set tree.transferOut.
+format: fta-1.0
+tree:
+  name: sub
+  topEvent: sub-top
+events:
+  sub-top:
+    kind: TopEvent

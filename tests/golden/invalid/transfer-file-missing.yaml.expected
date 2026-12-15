@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for transfer-file-missing.yaml: one rendered finding per line.
+- gates.g.inputs.0.tree: file not found: support/missing.yaml

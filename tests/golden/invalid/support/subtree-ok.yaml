@@ -1,0 +1,12 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# Support file for the inhibit-transfer-input fixture: a valid FTA
+# document with tree.transferOut set to true.
+format: fta-1.0
+tree:
+  name: sub
+  transferOut: true
+  topEvent: sub-top
+events:
+  sub-top:
+    kind: TopEvent

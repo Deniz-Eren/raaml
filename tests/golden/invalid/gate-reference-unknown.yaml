@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# A gate input and a gate output name events outside the events map.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+gates:
+  g:
+    kind: OR
+    inputs: [ghost]
+    output: phantom

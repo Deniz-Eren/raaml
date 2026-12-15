@@ -1,0 +1,6 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for gate-reference-unknown.yaml: one rendered finding per line.
+- gates.g.inputs.0: names unknown event 'ghost'
+- gates.g.output: names unknown event 'phantom'

@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for no-format.yaml: one rendered finding per line.
+- (document): the document has no 'format' key and no 'situations' block; not a recognized raaml document

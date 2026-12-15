@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The referenced file is not an FTA document.
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+gates:
+  g:
+    kind: AND
+    inputs:
+      - tree: support/situations.yaml
+    output: top

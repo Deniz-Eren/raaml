@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The referenced subtree: it sets tree.transferOut to true, as the
+# TypeIsTransferOut constraint of the transfer node requires.
+format: fta-1.0
+tree:
+  name: ignition-failure
+  transferOut: true
+  topEvent: ignition-fail
+events:
+  ignition-fail:
+    kind: TopEvent
+    description: The ignition system does not fire
