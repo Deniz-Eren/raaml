@@ -15,6 +15,30 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-20 (2026-12-15): Place the example analyses in examples/ and validate them in the hermetic test suite
+
+### Context
+
+The target result in docs/VISION.md states that the skill creates, for a given software project, FTA and FMEA analyses of that project that reference its elements. The task in docs/TASKS.md needs example FTA and FMEA YAML files that analyze a small software project. The golden corpus in `tests/golden/` is the validator fixture set with exact expected findings, and the format documents carry their normative examples inline; the examples need a location, a subject project, and a verification.
+
+### Decision
+
+The examples live in `examples/` at the repository root: `ledger-sync-fta.yaml` and `ledger-sync-fmea.yaml` analyze "ledger-sync", a small fictional command line tool that synchronizes a local expense ledger with a remote accounting server. `examples/README.md` describes the target project and its elements (`config-loader`, `local-store`, `sync-scheduler`, `http-client`, `token-manager`, `retry-policy`, `conflict-resolver`, `backup-writer`) and which analysis references which element. The FTA demonstrates OR and INHIBIT gates, a house event as the inhibit condition, and the per-kind probability rules; the FMEA demonstrates the failure mode, the cause, the effect, and a recorded RPN that satisfies `RPN = SEV * DET * OCC` exactly (7 x 5 x 0.004 = 0.14).
+
+The new test module `tests/test_examples.py` validates every `examples/*.yaml` with the instance validator on every run. The tests run without a metamodel index, so they are hermetic like the golden tests. The kind values of the examples are metamodel element names, so the kind check of `raaml validate` passes when the reference files are fetched and skips with a note otherwise.
+
+### Alternatives
+
+- Place the examples under `docs/examples/`. Rejected: the examples are YAML analysis files, not documentation, and the repository root is where a user looks for them.
+- Reuse golden files as examples. Rejected: the golden corpus carries exact expected findings for the invalid fixtures and serves the validator tests; the examples are user-facing and must read as complete analyses.
+- Verify the examples only through the CLI in the pre-commit hook. Rejected: a test module makes the verification part of every test run and falsifiable, and it fails when an example drifts from the schemas.
+
+### Consequences
+
+- An example must pass `raaml validate` and the test suite on every change to a format or a schema; drift breaks the build.
+- `examples/` is a deliverable directory; it appears in the ARCHITECTURE.md tree and the component table, and the YAML naming convention of CONVENTIONS.md applies to its files.
+- The RPN of the FMEA example is an exact product, so the validator formula check is decidable and passes.
+
 ## ADR-19 (2026-12-15): Expose the analysis workflow as raaml subcommands and ship the templates as package data
 
 ### Context

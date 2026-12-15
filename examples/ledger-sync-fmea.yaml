@@ -1,0 +1,28 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The example FMEA of the ledger-sync project (examples/README.md): the
+# http-client loses its function when the token-manager does not refresh
+# an expired token. The recorded RPN is 7 x 5 x 0.004 = 0.14.
+format: fmea-1.0
+item:
+  name: http-client
+  description: The HTTP client of ledger-sync that calls the remote accounting API
+  id: LS-HTTP
+failureMode:
+  kind: LossOfFunction
+  description: The client performs no request during the whole sync run
+  detectability: 5
+  premitigationDetectabilities: [7]
+causes:
+  token-not-refreshed:
+    description: The token-manager does not refresh the expired access token before the request
+    occurrence: 0.004
+    premitigationOccurrences: [0.01]
+effects:
+  run-aborts:
+    description: Every API request in the sync run fails and the run aborts before the merge commits
+    severity: 7
+    premitigationSeverities: [8]
+rpn:
+  RPN: 0.14
+  previousRPNValues: [0.56]

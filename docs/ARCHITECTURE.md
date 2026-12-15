@@ -33,6 +33,7 @@ The project is in its early stage. The current components are the command line i
 ├── SKILL.md                ← The raaml skill (root): the create, read, and validate workflow
 ├── .agent-scaffolding.yml  ← Scaffolding configuration
 ├── pyproject.toml          ← Package metadata, tool pins, ruff and pytest config
+├── examples/               ← Example analyses of the ledger-sync project (ADR-20)
 ├── src/raaml/              ← The raaml package (CLI, metamodel parser, conformance checker, instance validator)
 │   ├── metamodel.py        ← XMI parser that produces the metamodel index
 │   ├── conformance.py      ← Schema-to-metamodel conformance check
@@ -68,6 +69,7 @@ The project is in its early stage. The current components are the command line i
 | Component | Purpose |
 |---|---|
 | `SKILL.md` | The raaml skill at the repository root: the workflow to create, read, and validate FTA and FMEA YAML files with the project tools |
+| `examples/` | The example FTA and FMEA analyses of the ledger-sync project; `tests/test_examples.py` validates them on every run (see ADR-20) |
 | `src/raaml/cli.py` | Command line interface: `raaml new {fta,fmea}` writes a template analysis file; `raaml validate` and `raaml conformance` delegate to the module commands (see ADR-19); `raaml` prints usage and version |
 | `src/raaml/templates/` | The template FTA and FMEA YAML files written by `raaml new`; shipped as package data (see ADR-19) |
 | `src/raaml/__main__.py` | `python -m raaml` runner |

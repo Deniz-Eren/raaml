@@ -19,6 +19,10 @@ raaml conformance           # run the schema-to-metamodel conformance check
 
 `raaml conformance` needs the fetched OMG reference files: run `scripts/fetch-omg-specs.sh` first. `raaml validate` runs without them and skips the metamodel kind check with a note.
 
+## Examples
+
+The [examples/](examples/) directory holds example FTA and FMEA YAML files that analyze a small software project and reference its elements. See [examples/README.md](examples/README.md).
+
 ```bash
 scripts/build-agent.sh      # build, test, and static analysis
 scripts/formatter-agent.sh  # format and lint check

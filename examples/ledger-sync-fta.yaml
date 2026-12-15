@@ -1,0 +1,70 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# The example FTA of the ledger-sync project (examples/README.md): the
+# local ledger loses records through unrecoverable store damage or
+# through a sync abort that drops uncommitted local deletions.
+format: fta-1.0
+tree:
+  name: ledger-sync-data-loss
+  description: Loss of the local ledger records in the ledger-sync tool
+  transferOut: false
+  topEvent: ledger-data-lost
+events:
+  ledger-data-lost:
+    kind: TopEvent
+    description: The local ledger permanently loses records that exist only on the workstation
+  unrecoverable-loss:
+    kind: IntermediateEvent
+    description: The damaged local store cannot be restored from any backup
+  store-damage:
+    kind: IntermediateEvent
+    description: The local store file is damaged beyond repair
+  sync-abort:
+    kind: IntermediateEvent
+    description: A sync run aborts before it commits the merged state and the in-progress local deletions are lost
+  db-corrupt:
+    kind: BasicEvent
+    description: The local-store file is left inconsistent by a power loss during a write transaction
+    probability: 0.0005
+  kill-during-write:
+    kind: BasicEvent
+    description: The operating system kills the sync process in the middle of a write transaction
+    probability: 0.002
+  disk-full:
+    kind: BasicEvent
+    description: The disk that holds the local-store fills up during a write
+    probability: 0.01
+  token-expired:
+    kind: BasicEvent
+    description: The token-manager does not refresh the access token while the http-client holds an open request
+    probability: 0.05
+  remote-unreachable:
+    kind: BasicEvent
+    description: The remote accounting API is unavailable for the whole run
+    probability: 0.02
+  backups-disabled:
+    kind: HouseEvent
+    description: The operator has turned off the backup-writer schedule in the configuration
+    probability: OCCURS
+gates:
+  damage-gate:
+    kind: OR
+    description: Any single write failure damages the local store
+    inputs: [db-corrupt, kill-during-write, disk-full]
+    output: store-damage
+  loss-gate:
+    kind: INHIBIT
+    description: The store damage becomes unrecoverable only while the backups are disabled
+    inputs: [store-damage]
+    condition: [backups-disabled]
+    output: unrecoverable-loss
+  abort-gate:
+    kind: OR
+    description: A token expiry or an unreachable API aborts the sync run
+    inputs: [token-expired, remote-unreachable]
+    output: sync-abort
+  top-gate:
+    kind: OR
+    description: Unrecoverable damage or a dropped merge loses the local records
+    inputs: [unrecoverable-loss, sync-abort]
+    output: ledger-data-lost

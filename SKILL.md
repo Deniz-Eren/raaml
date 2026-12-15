@@ -152,7 +152,10 @@ The script wrapper `scripts/check-conformance.py` runs the same check.
 - Format definitions: `docs/formats/fta-yaml.md`,
   `docs/formats/fmea-yaml.md`, `docs/formats/shared-yaml.md`,
   `docs/formats/json-schemas.md`
-- Decisions: `docs/DECISIONS.md` (ADR-11 to ADR-18 cover the formats,
-  the schemas, the validator, and the claim wording)
+- Decisions: `docs/DECISIONS.md` (ADR-11 to ADR-20 cover the formats,
+  the schemas, the validator, the claim wording, the CLI, and the
+  examples)
 - Golden corpus: `tests/golden/valid/` and `tests/golden/invalid/`
+- Examples: `examples/` — complete analyses of the ledger-sync project
+  that the test suite validates
 - Governance: `AGENTS.md`
