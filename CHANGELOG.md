@@ -36,6 +36,7 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Fixed
 
+- Corrected the FMEA schema: the description of the `rpn` block attributed the `calculation` association to `AbstractFMEAItem`; the FMEA Library declares it on `FMEAItem` only. The adversarial review surfaced the remaining instance of the error the conformance checker task fixed in the format document.
 - Corrected the FMEA format document: the `calculation` association belongs to `FMEAItem` only, not to `AbstractFMEAItem`, as the FMEALib.xmi files declare. The conformance checker surfaced the drift.
 - The `state-management` skill now loads without a warning: its description value is quoted, so the colon in it no longer breaks the YAML frontmatter.
 - Repaired the CHANGELOG.md structure: the edit that recorded the license attribution fix had spliced the Unreleased entries into the Structure section and cut the category list. The Changed and Fixed entries are back in the `## [Unreleased]` section in their category order, and the category list is whole again.

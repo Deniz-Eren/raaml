@@ -124,7 +124,7 @@
     },
     "rpn": {
       "type": "object",
-      "description": "The RPNCalculation block (AbstractFMEAItem.calculation) with the recorded risk priority number and its history. The formula RPN=SEV*DET*OCC is checked by the instance validator where it is decidable.",
+      "description": "The RPNCalculation block (FMEAItem.calculation) with the recorded risk priority number and its history. The formula RPN=SEV*DET*OCC is checked by the instance validator where it is decidable.",
       "additionalProperties": false,
       "properties": {
         "RPN": {
