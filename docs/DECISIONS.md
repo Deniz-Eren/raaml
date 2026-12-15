@@ -15,6 +15,42 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-18 (2026-12-15): Claim "based on this specification" only, never conformance or compliance with OMG RAAML
+
+### Context
+
+The vendoring task in docs/TASKS.md needs the conformance claim wording required by the COMPLIANCE clause of the RAAML specification. The license-level COMPLIANCE clause (RAAML-1.1.pdf, copyright page, page iii) states that software may claim compliance or conformance with the specification if and only if the compliance is of a nature fully matching the applicable compliance points; software that only partially matches may claim only that it was based on this specification, and may not claim compliance or conformance. Chapter 2 of the specification states the applicable compliance points. Type 1 Conformance is RAAML model interchange conformance: a tool that imports and exports conformant XMI for all valid RAAML models. Type 2 Conformance is RAAML View specification conformance: a tool that implements the views specified in RAAML. A tool vendor may choose one method supported by the specification (FMEA, FTA, STPA, GSN, ISO 26262, or RBD) and claim conformance to it. The clause also states that if OMG implements or approves testing suites, a conformance claim requires satisfactorily completing them.
+
+The project matches neither compliance point fully. It has no XMI import or export, so Type 1 does not hold. The YAML formats are metamodel-aligned serializations, not the views the specification specifies, and the formats deliberately exclude metamodel elements (the FMEA hazard element per ADR-12, the gate probability calculation bodies and the constraint blocks per ADR-11), so Type 2 does not hold either. ADR-8 already fixed the direction: the project states that it is based on the RAAML specification and claims compliance only where it fully matches the applicable compliance points. This task fixes the wording and where it applies.
+
+### Decision
+
+raaml claims only that it is "based on" the OMG RAAML specification. It never claims conformance or compliance with the specification. The canonical wording, used in README.md and in all user-facing documents, is:
+
+> raaml is based on the OMG RAAML 1.1 specification. It does not claim conformance or compliance with the specification: it implements neither the XMI model interchange of Type 1 conformance nor the view specification of Type 2 conformance.
+
+The wording rules:
+
+- "based on", "aligned with", and "alignment is proven" are permitted claims. They state the metamodel alignment that the conformance checker proves (ADR-16).
+- "conforms to", "is compliant with", "RAAML-conformant", and certification-mark style designations are not permitted claims about the project. They appear only in direct quotations of the specification COMPLIANCE clause or of the license terms.
+- The internal names "conformance checker" and "conformance claim" denote the design-time schema-to-metamodel alignment proof. They are not claims of specification conformance, and user-facing documents keep "conformance" out of any sentence that could read as a claim about the project.
+- The trademark notice in docs/THIRD-PARTY-NOTICES.md stays: the project is not endorsed by or affiliated with OMG.
+
+A superseding ADR may revisit this decision if the project later adds an XMI import and export that covers all valid RAAML models (Type 1) or implements the specified views in full (Type 2). If OMG implements or approves a testing suite, completing it satisfactorily is an additional condition for any conformance claim.
+
+### Alternatives
+
+- Claim Type 1 conformance on the ground that the YAML formats capture the metamodel. Rejected: Type 1 requires importing and exporting conformant XMI for all valid RAAML models; the project has neither, and the license clause admits a conformance claim only for a full match.
+- Claim Type 2 conformance for the FTA and FMEA methods. Rejected: the specification states the views it specifies as its notation views; the YAML formats are metamodel-aligned serializations that deliberately exclude elements (ADR-11, ADR-12). A partial match admits only the "based on" claim.
+- Use "conformant" loosely in the README as a synonym for "aligned". Rejected: the COMPLIANCE clause reserves the words "compliance" and "conformance" for full matches, and a loose use of the reserved words is exactly what the clause forbids.
+
+### Consequences
+
+- README.md states the canonical wording; every future user-facing document follows the wording rules of this ADR.
+- The conformance checker and the instance validator keep their names; their output describes the alignment proof, not a conformance claim.
+- The OMG RAAML entry in docs/THIRD-PARTY-NOTICES.md records the COMPLIANCE clause constraint next to the license summary.
+- A future XMI interchange or view-implementation feature reopens this decision with a superseding ADR.
+
 ## ADR-17 (2026-12-15): Validate the analysis files in layers: JSON Schema first, then the well-formedness rules, then the metamodel kind check
 
 ### Context

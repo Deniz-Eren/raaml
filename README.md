@@ -4,6 +4,8 @@ Fault Tree Analysis (FTA) and Failure Mode and Effects Analysis (FMEA) in YAML, 
 
 The project reads and writes YAML analysis files that break down the failure modes and risks of undesired events in a target software project. The YAML formats are designed to align with the OMG RAAML 1.1 metamodels, and that alignment is checked and proven by scripts against the OMG specification files.
 
+raaml is based on the OMG RAAML 1.1 specification. It does not claim conformance or compliance with the specification: it implements neither the XMI model interchange of Type 1 conformance nor the view specification of Type 2 conformance (see [ADR-18](docs/DECISIONS.md)).
+
 ## Commands
 
 ```bash
