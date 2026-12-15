@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# Template FTA tree: one top event, one basic event, and one OR gate.
+# Replace the names and the descriptions, then validate the file with:
+#   raaml validate <this-file>
+format: fta-1.0
+tree:
+  name: my-tree
+  description: The undesired event this tree analyzes
+  topEvent: top-event
+events:
+  top-event:
+    kind: TopEvent
+    description: The undesired event at the top of the tree
+  basic-failure:
+    kind: BasicEvent
+    description: A basic failure that needs no further development
+    probability: 0.001
+gates:
+  top-gate:
+    kind: OR
+    description: The gate that combines the inputs into the top event
+    inputs: [basic-failure]
+    output: top-event

@@ -6,6 +6,9 @@
 import subprocess
 import sys
 from importlib.metadata import version
+from pathlib import Path
+
+GOLDEN = Path(__file__).parent / "golden"
 
 
 def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
@@ -40,3 +43,61 @@ def test_no_args_prints_help() -> None:
 def test_unknown_option_fails() -> None:
     result = run_cli("--nope")
     assert result.returncode == 2
+
+
+def test_unknown_command_fails() -> None:
+    result = run_cli("nope")
+    assert result.returncode == 2
+    assert "invalid choice" in result.stderr
+
+
+def test_new_without_format_fails() -> None:
+    result = run_cli("new")
+    assert result.returncode == 2
+    assert "required" in result.stderr
+
+
+def test_new_fta_writes_a_template_that_validates(tmp_path: Path) -> None:
+    target = tmp_path / "example-fta.yaml"
+    result = run_cli("new", "fta", str(target))
+    assert result.returncode == 0
+    assert "NEW: PASS" in result.stdout
+    assert target.exists()
+    check = run_cli("validate", str(target))
+    assert check.returncode == 0, check.stdout + check.stderr
+
+
+def test_new_fmea_writes_a_template_that_validates(tmp_path: Path) -> None:
+    target = tmp_path / "example-fmea.yaml"
+    result = run_cli("new", "fmea", str(target))
+    assert result.returncode == 0
+    assert "NEW: PASS" in result.stdout
+    assert target.exists()
+    check = run_cli("validate", str(target))
+    assert check.returncode == 0, check.stdout + check.stderr
+
+
+def test_new_refuses_to_overwrite(tmp_path: Path) -> None:
+    target = tmp_path / "example-fta.yaml"
+    target.write_text("keep me\n", encoding="utf-8")
+    result = run_cli("new", "fta", str(target))
+    assert result.returncode == 1
+    assert "refusing to overwrite" in result.stderr
+    assert target.read_text(encoding="utf-8") == "keep me\n"
+
+
+def test_validate_accepts_a_valid_golden_file() -> None:
+    result = run_cli("validate", str(GOLDEN / "valid" / "minimal-fta.yaml"))
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_validate_rejects_an_invalid_golden_file() -> None:
+    result = run_cli("validate", str(GOLDEN / "invalid" / "two-top-events.yaml"))
+    assert result.returncode == 1
+    assert "two-top-events" in result.stdout
+
+
+def test_conformance_reports_skip_without_the_vendor_files(tmp_path: Path) -> None:
+    result = run_cli("conformance", "--vendor-dir", str(tmp_path / "no-vendor"))
+    assert result.returncode == 2
+    assert "SKIP" in result.stderr

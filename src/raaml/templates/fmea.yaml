@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# Template FMEA item: one failure mode with one cause and one effect.
+# Replace the names and the descriptions, add the ratings and the rpn
+# block when you quantify the item, then validate the file with:
+#   raaml validate <this-file>
+format: fmea-1.0
+item:
+  name: my-item
+  description: The item this analysis studies
+failureMode:
+  kind: LossOfFunction
+  description: The failure mode of the item
+causes:
+  my-cause:
+    description: A cause of the failure mode
+effects:
+  my-effect:
+    description: An effect of the failure mode

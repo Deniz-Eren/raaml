@@ -32,37 +32,41 @@ python3 -m venv .venv
 ```
 
 The dev-environment skill (`docs/skills/dev-environment/SKILL.md`) gives
-the full procedure.
+the full procedure. After the install, the `raaml` command is on the
+environment path.
 
 ## Create an FTA YAML file
 
-1. Read the format definition `docs/formats/fta-yaml.md`. It states the
+1. Optionally write the template: `raaml new fta my-analysis.yaml`. The
+   template passes the validator; edit the names and the descriptions.
+2. Read the format definition `docs/formats/fta-yaml.md`. It states the
    document structure, the event kinds, the gate kinds, the transfer
    nodes, the probability rules, the well-formedness rules, and the
    mapping table to the OMG metamodel.
-2. Start from the normative example `tests/golden/valid/fuel-supply-fta.yaml`,
+3. Start from the normative example `tests/golden/valid/fuel-supply-fta.yaml`,
    or the minimal example `tests/golden/valid/minimal-fta.yaml`.
-3. Set `format: fta-1.0`. The required top-level keys are `format`,
+4. Set `format: fta-1.0`. The required top-level keys are `format`,
    `tree`, and `events`. The key `gates` is optional; a tree with a
    single event needs no gates. No other keys are permitted.
-4. Give every event and gate a unique kebab-case name. Every reference
+5. Give every event and gate a unique kebab-case name. Every reference
    between elements uses the exact name as the key.
-5. Put exactly one event of `kind: TopEvent` in `events`, and name it as
+6. Put exactly one event of `kind: TopEvent` in `events`, and name it as
    `tree.topEvent`.
-6. Carry the copyright header as a YAML comment, as the example files do.
+7. Carry the copyright header as a YAML comment, as the example files do.
 
 ## Create an FMEA YAML file
 
-1. Read the format definition `docs/formats/fmea-yaml.md`.
-2. Start from the normative example
+1. Optionally write the template: `raaml new fmea my-analysis.yaml`.
+2. Read the format definition `docs/formats/fmea-yaml.md`.
+3. Start from the normative example
    `tests/golden/valid/fuel-pump-fmea.yaml`.
-3. Set `format: fmea-1.0`. The required top-level keys are `format`,
+4. Set `format: fmea-1.0`. The required top-level keys are `format`,
    `item`, and `failureMode`. The keys `causes`, `effects`, and `rpn`
    are optional; `causes` and `effects` are not empty when present.
    No other keys are permitted.
-4. Use one of the seven function failure kinds of the FMEA Library as
+5. Use one of the seven function failure kinds of the FMEA Library as
    the failure mode `kind` value.
-5. When you record an RPN, obey the formula `RPN = SEV * DET * OCC`.
+6. When you record an RPN, obey the formula `RPN = SEV * DET * OCC`.
    The validator checks the formula where it is decidable.
 
 ## Use the shared situation vocabulary
@@ -92,8 +96,11 @@ rules the validator enforces: a cause must name a situation in the same
 Run the instance validator on one or more YAML files:
 
 ```bash
-scripts/validate.py analysis.yaml
+raaml validate analysis.yaml
 ```
+
+The script wrapper `scripts/validate.py FILE...` runs the same
+validator with the repository vendor directory as the default.
 
 The validator checks three layers (ADR-17):
 
@@ -109,7 +116,7 @@ To enable the kind cross-check, fetch the reference files first:
 
 ```bash
 scripts/fetch-omg-specs.sh
-scripts/validate.py analysis.yaml
+raaml validate analysis.yaml
 ```
 
 Exit code: 0 when every file passes, 1 when any file reports findings,
@@ -124,8 +131,10 @@ and the specification; it never runs against a model file:
 
 ```bash
 scripts/fetch-omg-specs.sh
-scripts/check-conformance.py
+raaml conformance
 ```
+
+The script wrapper `scripts/check-conformance.py` runs the same check.
 
 ## Boundaries
 

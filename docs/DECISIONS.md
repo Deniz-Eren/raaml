@@ -15,6 +15,34 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-19 (2026-12-15): Expose the analysis workflow as raaml subcommands and ship the templates as package data
+
+### Context
+
+The validator and the conformance checker are importable module commands (`raaml.validator.main`, `raaml.conformance.main`) with thin wrappers in `scripts/` (ADR-16, ADR-17). The CLI task in docs/TASKS.md needs the three workflow commands in the package: generate a template FTA or FMEA YAML file, validate analysis files, and report conformance. The command surface, the template location, and the overwrite behavior are decisions of this task.
+
+### Decision
+
+The `raaml` command has three subcommands:
+
+1. `raaml new {fta,fmea} PATH` writes the template of the format to PATH. The templates are package data in `src/raaml/templates/fta.yaml` and `src/raaml/templates/fmea.yaml`, shipped through the `package-data` entry of `pyproject.toml`. The command refuses to overwrite an existing file. The templates pass the instance validator as they are (the metamodel kind check skips without the fetched reference files).
+2. `raaml validate FILE...` delegates the whole argument list to `raaml.validator.main`.
+3. `raaml conformance` delegates the whole argument list to `raaml.conformance.main`.
+
+The delegation keeps the flags in one place: the module parsers own `--vendor-dir`, `--schemas`, `--mapping`, and `--no-metamodel-check`. The CLI does not restate them. argparse.REMAINDER does not capture leading options, so the CLI slices the argument list before its own parser runs. The exit codes of the delegated commands are the module exit codes: 0 when the check passes, 1 when it reports findings (an unreadable analysis file is a finding, not an input error), and 2 when a schema, mapping, or reference input is missing or malformed. `raaml new` exits 0 on success, 1 when it refuses to overwrite, and 2 when the template is missing or the write fails. Running `raaml` with no arguments still prints the help and exits 0.
+
+### Alternatives
+
+- Restate the validation flags on the CLI parser. Rejected: the flags would exist in two parsers and could drift; the module parsers are the single source.
+- Generate the templates from code strings. Rejected: the templates are data the user edits like every other YAML deliverable; package data keeps them reviewable and ships them with the wheel.
+- Allow overwriting with a `--force` flag. Rejected: not needed yet; the user can remove the file. Adding the flag later does not break the surface.
+
+### Consequences
+
+- `scripts/validate.py` and `scripts/check-conformance.py` remain; they pass the repository vendor directory as the default, while the CLI uses the cwd-relative default of the module commands.
+- The templates carry the copyright header required by CONVENTIONS.md and point to `raaml validate`.
+- The installed package needs the `templates/*.yaml` package-data entry; the editable install reads the files from `src/raaml/` directly.
+
 ## ADR-18 (2026-12-15): Claim "based on this specification" only, never conformance or compliance with OMG RAAML
 
 ### Context

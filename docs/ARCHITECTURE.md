@@ -38,7 +38,8 @@ The project is in its early stage. The current components are the command line i
 │   ├── conformance.py      ← Schema-to-metamodel conformance check
 │   ├── conformance-mapping.yaml ← Field mapping and exclusion records
 │   ├── validator.py        ← Instance validation of the analysis YAML files
-│   └── schemas/            ← The JSON Schema documents of the analysis formats
+│   ├── schemas/            ← The JSON Schema documents of the analysis formats
+│   └── templates/          ← The template analysis files written by `raaml new`
 ├── tests/                  ← pytest tests
 ├── scripts/
 │   ├── build-agent.sh      ← Build, test, and static analysis
@@ -67,7 +68,8 @@ The project is in its early stage. The current components are the command line i
 | Component | Purpose |
 |---|---|
 | `SKILL.md` | The raaml skill at the repository root: the workflow to create, read, and validate FTA and FMEA YAML files with the project tools |
-| `src/raaml/cli.py` | Command line interface: `raaml` prints usage and version; analysis subcommands are planned |
+| `src/raaml/cli.py` | Command line interface: `raaml new {fta,fmea}` writes a template analysis file; `raaml validate` and `raaml conformance` delegate to the module commands (see ADR-19); `raaml` prints usage and version |
+| `src/raaml/templates/` | The template FTA and FMEA YAML files written by `raaml new`; shipped as package data (see ADR-19) |
 | `src/raaml/__main__.py` | `python -m raaml` runner |
 | `src/raaml/metamodel.py` | XMI parser module: reads the fetched OMG RAAML XMI files and produces the metamodel index; the conformance checker and the instance validator build on it (see ADR-15) |
 | `src/raaml/conformance.py` | Conformance checker: proves against the metamodel index that every schema field has a mapping entry, every target resolves, and every in-scope element is mapped or excluded with a reason (see ADR-16) |
@@ -90,4 +92,4 @@ The project is in its early stage. The current components are the command line i
 | `scripts/install-git-hooks.sh` | `scripts/hooks/pre-commit`, `scripts/hooks/commit-msg` | Local git hooks directory |
 | `.agents/skills` | `docs/skills` (symlink) | Agent platforms (skill discovery) |
 | `scripts/hooks/pre-commit` | `vendor/omg-raaml/CHECKSUMS.sha256`, `scripts/build-agent.sh`, `scripts/formatter-agent.sh` | Every commit |
-| `src/raaml/validator.py` | The package schemas, `raaml.metamodel` (the optional kind cross-check) | `scripts/validate.py` |
+| `src/raaml/validator.py` | The package schemas, `raaml.metamodel` (the optional kind cross-check) | `scripts/validate.py`, `src/raaml/cli.py` (`raaml validate` delegation) |
