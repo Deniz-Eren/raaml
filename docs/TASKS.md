@@ -47,4 +47,4 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 
 <!-- [CAT] Documentation -->
 
-- [ ] docs: write the FTA and FMEA YAML format reference in docs/ with the per-field mapping to the OMG metamodel elements
+- [x] COMPLETE 2026-12-15 docs: write the FTA and FMEA YAML format reference in docs/ with the per-field mapping to the OMG metamodel elements
