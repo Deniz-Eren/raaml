@@ -322,6 +322,15 @@ def test_ambiguous_element_names_are_reported() -> None:
     assert findings and "ambiguous" in findings[0]
     keys, findings = resolve_target({"association": "link", "file": "GadgetLib.xmi"}, index, "test")
     assert not findings and keys == ["assoc:link"]
+    index["enumerations"].append(
+        {"name": "WidgetGrade", "file": "OtherLib.xmi", "literals": [{"name": "C"}]}
+    )
+    _, findings = resolve_target({"enumeration": "WidgetGrade"}, index, "test")
+    assert findings and "ambiguous" in findings[0]
+    keys, findings = resolve_target(
+        {"enumeration": "WidgetGrade", "file": "GadgetLib.xmi"}, index, "test"
+    )
+    assert not findings and keys[0] == "enum:WidgetGrade"
 
 
 def test_ambiguous_attribute_exclusion_is_reported() -> None:
@@ -330,7 +339,12 @@ def test_ambiguous_attribute_exclusion_is_reported() -> None:
     mapping = synthetic_mapping()
     mapping["excluded"].append({"attribute": "Widget.size", "reason": "test: ambiguous"})
     report = check(mapping, SCHEMAS, index)
-    assert any("matches 2 attributes" in item for item in report.broken)
+    # Assert the exclusion-specific finding: the links[].target mapping of
+    # the synthetic mapping emits a generic "matches 2 attributes" finding
+    # of its own, which must not satisfy this assertion.
+    assert any(
+        "exclusion attribute 'Widget.size' matches 2 attributes" in item for item in report.broken
+    )
 
 
 # ---------------------------------------------------------------------------

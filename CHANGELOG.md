@@ -36,6 +36,7 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Fixed
 
+- Fixed a non-falsifiable test in the conformance suite: the exclusion ambiguity test asserted a finding that the mapping path emitted as well, so it passed with the exclusion guard deleted. It now asserts the exclusion-specific finding, and the element ambiguity test covers the enumeration guard. Mutation runs confirm both guards fail their tests when deleted.
 - Hardened the conformance checker after the adversarial review: association and enumeration mapping targets honor the file constraint and report ambiguity, attribute exclusions resolve their owner class through the same guards as mappings, and named-element targets accept only the documented `name` and `documentation` values. Four new tests cover the guards.
 - Corrected the FMEA schema: the description of the `rpn` block attributed the `calculation` association to `AbstractFMEAItem`; the FMEA Library declares it on `FMEAItem` only. The adversarial review surfaced the remaining instance of the error the conformance checker task fixed in the format document.
 - Corrected the FMEA format document: the `calculation` association belongs to `FMEAItem` only, not to `AbstractFMEAItem`, as the FMEALib.xmi files declare. The conformance checker surfaced the drift.
