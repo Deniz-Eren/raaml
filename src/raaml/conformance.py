@@ -86,6 +86,10 @@ _TARGET_KINDS = (
 #: Field entry keys accepted in the mapping document.
 _FIELD_KEYS = frozenset({"maps_to", "values", "values_enumeration", "document_identification"})
 
+#: The valid values of a named-element target: the UML NamedElement concepts
+#: the format documents map name and description fields to.
+NAMED_ELEMENTS = frozenset({"name", "documentation"})
+
 #: Exclusion entry keys accepted in the mapping document.
 _EXCLUSION_KEYS = frozenset(
     {
@@ -509,22 +513,50 @@ def resolve_target(target: dict, index: dict, where: str) -> tuple[dict, list[st
         keys.append(f"stereo:{spec['stereotype']}")
     elif kind == "association":
         name = target["association"]
-        matches = [rec for rec in index.get("associations", []) if rec.get("name") == name]
+        wanted_file = target.get("file")
+        matches = [
+            rec
+            for rec in index.get("associations", [])
+            if rec.get("name") == name and (not wanted_file or rec.get("file") == wanted_file)
+        ]
         if not matches:
-            return [], [f"{where}: association '{name}' not found"]
+            return [], [
+                f"{where}: association '{name}' not found"
+                + (f" in {wanted_file}" if wanted_file else "")
+            ]
+        if len(matches) > 1:
+            files = sorted({rec.get("file", "?") for rec in matches})
+            return [], [f"{where}: association '{name}' is ambiguous across {files}; set file"]
         keys.append(f"assoc:{name}")
     elif kind == "enumeration":
         name = target["enumeration"]
-        matches = [rec for rec in index.get("enumerations", []) if rec.get("name") == name]
+        wanted_file = target.get("file")
+        matches = [
+            rec
+            for rec in index.get("enumerations", [])
+            if rec.get("name") == name and (not wanted_file or rec.get("file") == wanted_file)
+        ]
         if not matches:
-            return [], [f"{where}: enumeration '{name}' not found"]
+            return [], [
+                f"{where}: enumeration '{name}' not found"
+                + (f" in {wanted_file}" if wanted_file else "")
+            ]
+        if len(matches) > 1:
+            files = sorted({rec.get("file", "?") for rec in matches})
+            return [], [f"{where}: enumeration '{name}' is ambiguous across {files}; set file"]
         keys.append(f"enum:{name}")
         for literal in matches[0].get("literals", []):
             if literal.get("name"):
                 keys.append(f"enumlit:{name}.{literal['name']}")
     elif kind == "named-element":
         # UML NamedElement name and documentation: outside the RAAML
-        # packages, accepted as external by design (ADR-10).
+        # packages, accepted as external by design (ADR-10). Only the two
+        # documented values are valid; anything else is a mapping defect.
+        value = target["named-element"]
+        if value not in NAMED_ELEMENTS:
+            return [], [
+                f"{where}: unknown named-element '{value}'; use one of {sorted(NAMED_ELEMENTS)}"
+            ]
         return ["external"], []
     return keys, []
 
@@ -612,12 +644,9 @@ def _exclusion_keys(item: dict, index: dict, where: str) -> tuple[set[str], list
     elif "attribute" in item:
         spec = item["attribute"]
         owner_name, _, attr_name = spec.rpartition(".")
-        owner = next(
-            (rec for rec in _classes_named(index, owner_name) if rec.get("name") == owner_name),
-            None,
-        )
+        owner, error = _resolve_class({"class": owner_name, "file": item.get("file")}, index, where)
         if owner is None:
-            return set(), [f"{where}: exclusion class '{owner_name}' not found"]
+            return set(), [error or where]
         matches = [
             a
             for a in owner.get("attributes", [])
@@ -625,8 +654,12 @@ def _exclusion_keys(item: dict, index: dict, where: str) -> tuple[set[str], list
         ]
         if not matches:
             return set(), [f"{where}: exclusion attribute '{spec}' not found"]
-        for attr in matches:
-            keys.add(f"attr:{owner['name']}.{attr['name']}")
+        if len(matches) > 1:
+            return set(), [
+                f"{where}: exclusion attribute '{spec}' matches {len(matches)} "
+                "attributes; be specific"
+            ]
+        keys.add(f"attr:{owner['name']}.{matches[0]['name']}")
     elif "stereotype" in item:
         record, error = _resolve_stereotype(item, index, where)
         if record is None:

@@ -289,6 +289,50 @@ def test_resolve_target_named_element_is_external() -> None:
     assert not findings
 
 
+def test_resolve_target_rejects_unknown_named_element_values() -> None:
+    _, findings = resolve_target({"named-element": "documentation2"}, synthetic_index(), "test")
+    assert findings and "unknown named-element" in findings[0]
+
+
+def test_association_and_enumeration_targets_honor_the_file_constraint() -> None:
+    index = synthetic_index()
+    keys, findings = resolve_target({"association": "link", "file": "GadgetLib.xmi"}, index, "test")
+    assert not findings and keys == ["assoc:link"]
+    _, findings = resolve_target({"association": "link", "file": "Wrong.xmi"}, index, "test")
+    assert findings and "not found in Wrong.xmi" in findings[0]
+    keys, findings = resolve_target(
+        {"enumeration": "WidgetGrade", "file": "GadgetLib.xmi"}, index, "test"
+    )
+    assert not findings and keys[0] == "enum:WidgetGrade"
+    _, findings = resolve_target({"enumeration": "WidgetGrade", "file": "Wrong.xmi"}, index, "test")
+    assert findings and "not found in Wrong.xmi" in findings[0]
+
+
+def test_ambiguous_element_names_are_reported() -> None:
+    index = synthetic_index()
+    index["classes"].append(
+        {"name": "Widget", "file": "OtherLib.xmi", "attributes": [], "generalizations": []}
+    )
+    _, findings = resolve_target({"class": "Widget"}, index, "test")
+    assert findings and "ambiguous" in findings[0]
+    keys, findings = resolve_target({"class": "Widget", "file": "GadgetLib.xmi"}, index, "test")
+    assert not findings and keys == ["class:Widget"]
+    index["associations"].append({"name": "link", "file": "OtherLib.xmi"})
+    _, findings = resolve_target({"association": "link"}, index, "test")
+    assert findings and "ambiguous" in findings[0]
+    keys, findings = resolve_target({"association": "link", "file": "GadgetLib.xmi"}, index, "test")
+    assert not findings and keys == ["assoc:link"]
+
+
+def test_ambiguous_attribute_exclusion_is_reported() -> None:
+    index = synthetic_index()
+    index["classes"][0]["attributes"].append({"name": "size Extra", "association": None})
+    mapping = synthetic_mapping()
+    mapping["excluded"].append({"attribute": "Widget.size", "reason": "test: ambiguous"})
+    report = check(mapping, SCHEMAS, index)
+    assert any("matches 2 attributes" in item for item in report.broken)
+
+
 # ---------------------------------------------------------------------------
 # The check
 # ---------------------------------------------------------------------------

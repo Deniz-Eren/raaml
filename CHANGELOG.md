@@ -36,6 +36,7 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Fixed
 
+- Hardened the conformance checker after the adversarial review: association and enumeration mapping targets honor the file constraint and report ambiguity, attribute exclusions resolve their owner class through the same guards as mappings, and named-element targets accept only the documented `name` and `documentation` values. Four new tests cover the guards.
 - Corrected the FMEA schema: the description of the `rpn` block attributed the `calculation` association to `AbstractFMEAItem`; the FMEA Library declares it on `FMEAItem` only. The adversarial review surfaced the remaining instance of the error the conformance checker task fixed in the format document.
 - Corrected the FMEA format document: the `calculation` association belongs to `FMEAItem` only, not to `AbstractFMEAItem`, as the FMEALib.xmi files declare. The conformance checker surfaced the drift.
 - The `state-management` skill now loads without a warning: its description value is quoted, so the colon in it no longer breaks the YAML frontmatter.
