@@ -1,0 +1,326 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Machine-readable projection of the field mapping tables in
+# docs/formats/fta-yaml.md, docs/formats/fmea-yaml.md, and
+# docs/formats/shared-yaml.md. The conformance checker
+# (src/raaml/conformance.py) proves against the live metamodel index that
+# every schema field has an entry here, every target resolves, and every
+# in-scope metamodel element is mapped or excluded with a reason.
+#
+# Target kinds:
+#   class / attribute / stereotype / extension-property / association /
+#   enumeration  resolve against the metamodel index (vendor XMI files).
+#   named-element  UML NamedElement name or documentation; external to the
+#                  RAAML packages by design (ADR-10).
+# An attribute target "Owner.name" also matches the XMI notation
+# "<name> <Type>" used for association-end properties (for example
+# "Gate.source" matches "source Event").
+#
+# The excluded section lists elements without a YAML field, with the reason
+# and the document section that states it. Exclusions win over coverage,
+# including coverage through class inheritance.
+
+version: 1
+
+schemas:
+  fta-1.0:
+    doc: docs/formats/fta-yaml.md
+    fields:
+      format:
+        document_identification: true
+      tree:
+        maps_to:
+          - {class: FTATree, file: FTALib.xmi}
+          - {stereotype: Tree, file: FTA.xmi}
+      tree.name:
+        maps_to: [{named-element: name}]
+      tree.description:
+        maps_to: [{named-element: documentation}]
+      tree.transferOut:
+        maps_to: [{stereotype: TransferOut, file: FTA.xmi}]
+      tree.topEvent:
+        maps_to: [{attribute: FTATree.topEvent}]
+      events.*:
+        maps_to:
+          - {class: Event, file: FTALib.xmi}
+          - {stereotype: Event, file: FTA.xmi}
+      events.*.kind:
+        maps_to:
+          - {class: TopEvent, file: FTALib.xmi}
+          - {class: BasicEvent, file: FTALib.xmi}
+          - {class: ConditionalEvent, file: FTALib.xmi}
+          - {class: DormantEvent, file: FTALib.xmi}
+          - {class: HouseEvent, file: FTALib.xmi}
+          - {class: IntermediateEvent, file: FTALib.xmi}
+          - {class: UndevelopedEvent, file: FTALib.xmi}
+          - {class: ZeroEvent, file: FTALib.xmi}
+          - {stereotype: TopEvent, file: FTA.xmi}
+          - {stereotype: IntermediateEvent, file: FTA.xmi}
+          - {stereotype: DormantEvent, file: FTA.xmi}
+          - {stereotype: BasicEvent, file: FTA.xmi}
+          - {stereotype: ConditionalEvent, file: FTA.xmi}
+          - {stereotype: HouseEvent, file: FTA.xmi}
+          - {stereotype: ZeroEvent, file: FTA.xmi}
+        values:
+          - TopEvent
+          - BasicEvent
+          - ConditionalEvent
+          - DormantEvent
+          - HouseEvent
+          - IntermediateEvent
+          - UndevelopedEvent
+          - ZeroEvent
+      events.*.description:
+        maps_to: [{named-element: documentation}]
+      events.*.probability:
+        maps_to:
+          - {attribute: FTAElement.probability}
+          - {attribute: HouseEvent.probability}
+          - {attribute: TopEvent.probability}
+          - {attribute: IntermediateEvent.probability}
+          - {attribute: ZeroEvent.probability}
+          - {enumeration: HouseEventProbability, file: FTALib.xmi}
+        values_enumeration: HouseEventProbability
+      events.*.priority:
+        maps_to: [{attribute: Event.priority}]
+      gates.*:
+        maps_to:
+          - {class: Gate, file: FTALib.xmi}
+          - {stereotype: Gate, file: FTA.xmi}
+      gates.*.kind:
+        maps_to:
+          - {class: AND, file: FTALib.xmi}
+          - {class: OR, file: FTALib.xmi}
+          - {class: XOR, file: FTALib.xmi}
+          - {class: SEQ, file: FTALib.xmi}
+          - {class: INHIBIT, file: FTALib.xmi}
+          - {class: MAJORITY_VOTE, file: FTALib.xmi}
+          - {class: NOT, file: FTALib.xmi}
+          - {stereotype: AND, file: FTA.xmi}
+          - {stereotype: OR, file: FTA.xmi}
+          - {stereotype: XOR, file: FTA.xmi}
+          - {stereotype: SEQ, file: FTA.xmi}
+          - {stereotype: INHIBIT, file: FTA.xmi}
+          - {stereotype: MAJORITY_VOTE, file: FTA.xmi}
+          - {stereotype: NOT, file: FTA.xmi}
+        values:
+          - AND
+          - OR
+          - XOR
+          - SEQ
+          - INHIBIT
+          - MAJORITY_VOTE
+          - NOT
+      gates.*.description:
+        maps_to: [{named-element: documentation}]
+      gates.*.inputs:
+        maps_to: [{attribute: Gate.source}]
+      gates.*.inputs[]:
+        maps_to: [{stereotype: TransferIn, file: FTA.xmi}]
+      gates.*.inputs[].tree:
+        maps_to: [{class: FTATree, file: FTALib.xmi}]
+      gates.*.output:
+        maps_to: [{attribute: Gate.target}]
+      gates.*.condition:
+        maps_to: [{attribute: INHIBIT.condition}]
+      gates.*.m:
+        maps_to: [{attribute: MAJORITY_VOTE.m}]
+
+  fmea-1.0:
+    doc: docs/formats/fmea-yaml.md
+    fields:
+      format:
+        document_identification: true
+      item:
+        maps_to:
+          - {class: FMEAItem, file: FMEALib.xmi}
+          - {stereotype: FMEAItem, file: FMEA.xmi}
+          - {stereotype: Item, file: GeneralRAAML.xmi}
+      item.name:
+        maps_to: [{named-element: name}]
+      item.description:
+        maps_to: [{named-element: documentation}]
+      item.id:
+        maps_to: [{extension-property: {stereotype: IDCarrier, name: Id}}]
+      failureMode:
+        maps_to:
+          - {attribute: AbstractFMEAItem.failureMode}
+          - {class: FailureMode, file: GeneralRAAMLLib.xmi}
+          - {stereotype: FailureMode, file: GeneralRAAML.xmi}
+      failureMode.kind:
+        maps_to:
+          - {class: LossOfFunction, file: FMEALib.xmi}
+          - {class: PartialFunction, file: FMEALib.xmi}
+          - {class: IntermittentFunction, file: FMEALib.xmi}
+          - {class: DelayedFunction, file: FMEALib.xmi}
+          - {class: ExceedingFunction, file: FMEALib.xmi}
+          - {class: DegradationOfFunction, file: FMEALib.xmi}
+          - {class: UnintendedFunction, file: FMEALib.xmi}
+        values:
+          - LossOfFunction
+          - PartialFunction
+          - IntermittentFunction
+          - DelayedFunction
+          - ExceedingFunction
+          - DegradationOfFunction
+          - UnintendedFunction
+      failureMode.description:
+        maps_to: [{named-element: documentation}]
+      failureMode.detectability:
+        maps_to: [{attribute: FailureMode.detectability}]
+      failureMode.premitigationDetectabilities:
+        maps_to: [{attribute: FailureMode.premitigationDetectabilities}]
+      causes.*:
+        maps_to:
+          - {attribute: AbstractFMEAItem.cause}
+          - {class: Cause, file: GeneralRAAMLLib.xmi}
+      causes.*.description:
+        maps_to: [{named-element: documentation}]
+      causes.*.occurrence:
+        maps_to: [{attribute: Cause.occurrence}]
+      causes.*.premitigationOccurrences:
+        maps_to: [{attribute: Cause.premitigationOccurrences}]
+      effects.*:
+        maps_to:
+          - {attribute: AbstractFMEAItem.finalEffect}
+          - {class: Effect, file: GeneralRAAMLLib.xmi}
+          - {class: Loss, file: GeneralRAAMLLib.xmi}
+      effects.*.description:
+        maps_to: [{named-element: documentation}]
+      effects.*.severity:
+        maps_to: [{attribute: Effect.severity}]
+      effects.*.premitigationSeverities:
+        maps_to: [{attribute: Effect.premitigationSeverities}]
+      rpn:
+        maps_to:
+          - {attribute: FMEAItem.calculation}
+          - {class: RPNCalculation, file: FMEALib.xmi}
+      rpn.RPN:
+        maps_to:
+          - {attribute: RPNCalculation.RPN}
+          - {attribute: FMEAItem.RPN}
+      rpn.previousRPNValues:
+        maps_to: [{attribute: FMEAItem.previousRPNValues}]
+
+  raaml-common-1.0:
+    doc: docs/formats/shared-yaml.md
+    fields:
+      situations.*:
+        maps_to:
+          - {class: AnySituation, file: CoreRAAMLLib.xmi}
+          - {stereotype: Situation, file: CoreRAAML.xmi}
+      situations.*.kind:
+        # shared-yaml.md: FailureMode and Hazard exist in both forms, the
+        # stereotype that marks the situation and the library class that
+        # defines its semantics; the table gives both.
+        maps_to:
+          - {stereotype: FailureMode, file: GeneralRAAML.xmi}
+          - {class: FailureMode, file: GeneralRAAMLLib.xmi}
+          - {stereotype: Fault, file: GeneralRAAML.xmi}
+          - {stereotype: Error, file: GeneralRAAML.xmi}
+          - {stereotype: Hazard, file: GeneralRAAML.xmi}
+          - {class: Hazard, file: GeneralRAAMLLib.xmi}
+          - {class: UndesiredState, file: GeneralRAAMLLib.xmi}
+          - {class: Scenario, file: GeneralRAAMLLib.xmi}
+          - {class: Loss, file: GeneralRAAMLLib.xmi}
+        values:
+          - FailureMode
+          - Fault
+          - Error
+          - Hazard
+          - UndesiredState
+          - Scenario
+          - Loss
+      situations.*.description:
+        maps_to: [{named-element: documentation}]
+      situations.*.id:
+        maps_to: [{extension-property: {stereotype: IDCarrier, name: Id}}]
+      situations.*.causes:
+        maps_to:
+          - {attribute: AnySituation.from}
+          - {association: Causality, file: CoreRAAMLLib.xmi}
+      situations.*.relevantTo:
+        maps_to: [{stereotype: RelevantTo, file: CoreRAAML.xmi}]
+      situations.*.violates:
+        maps_to: [{stereotype: Violates, file: CoreRAAML.xmi}]
+      situations.*.controllingMeasures.*:
+        maps_to: [{stereotype: ControllingMeasure, file: CoreRAAML.xmi}]
+      situations.*.controllingMeasures.*.kind:
+        maps_to:
+          - {stereotype: Prevention, file: GeneralRAAML.xmi}
+          - {stereotype: Mitigation, file: GeneralRAAML.xmi}
+          - {stereotype: Detection, file: GeneralRAAML.xmi}
+          - {stereotype: Recommendation, file: GeneralRAAML.xmi}
+        values:
+          - Prevention
+          - Mitigation
+          - Detection
+          - Recommendation
+      situations.*.controllingMeasures.*.description:
+        maps_to: [{named-element: documentation}]
+      situations.*.controllingMeasures.*.affects:
+        maps_to: [{extension-property: {stereotype: ControllingMeasure, name: affects}}]
+
+excluded:
+  # FTA Library: internal gate computation, no YAML counterpart
+  # (docs/formats/fta-yaml.md).
+  - {class: ANDConstraintBlock, reason: internal gate computation; no YAML counterpart}
+  - {class: ORConstraintBlock, reason: internal gate computation; no YAML counterpart}
+  - {class: SEQConstraintBlock, reason: internal gate computation; no YAML counterpart}
+  - {class: XORConstraintBlock, reason: internal gate computation; no YAML counterpart}
+  - {class: INHIBITConstraintBlock, reason: internal gate computation; no YAML counterpart}
+  - {class: MAJORITY_VOTEConstraintBlock, reason: internal gate computation; no YAML counterpart}
+  - {class: NOTConstraintBlock, reason: internal gate computation; no YAML counterpart}
+  # FTA Library: the event side of every edge; the format states each edge
+  # once through the gate inputs and output (ADR-11).
+  - {attribute: Event.source, reason: derived from gates inputs and output; the edge is stated once (ADR-11)}
+  - {attribute: Event.target, reason: derived from gates inputs and output; the edge is stated once (ADR-11)}
+  # Core Library: the to end of the Causality association; the format
+  # states each causality once through situations causes (ADR-13).
+  - {attribute: AnySituation.to, reason: derived from situations causes; the edge is stated once (ADR-13)}
+  # General Concepts Library: untyped placeholder attributes; the format
+  # targets the typed redefinitions (docs/formats/fmea-yaml.md).
+  - {attribute: AbstractEvent.likelihood, reason: untyped placeholder; no YAML field (fmea-yaml.md)}
+  - {attribute: AbstractRisk.score, reason: untyped placeholder; no YAML field (fmea-yaml.md)}
+  - {attribute: AbstractRisk.trigger, reason: untyped placeholder; no YAML field (fmea-yaml.md)}
+  - {attribute: AbstractRisk.harm, reason: untyped placeholder; no YAML field (fmea-yaml.md)}
+  - {attribute: AbstractRisk.harmPotential, reason: untyped placeholder; no YAML field (fmea-yaml.md)}
+  - {attribute: AbstractCause.occurrence, reason: untyped placeholder; the format targets Cause.occurrence}
+  - {attribute: AbstractCause.premitigationOccurrences, reason: untyped placeholder; the format targets Cause.premitigationOccurrences}
+  - {attribute: AbstractEffect.severity, reason: untyped placeholder; the format targets Effect.severity}
+  - {attribute: AbstractEffect.premitigationSeverities, reason: untyped placeholder; the format targets Effect.premitigationSeverities}
+  - {attribute: AbstractFailureMode.detectability, reason: untyped placeholder; the format targets FailureMode.detectability}
+  - {attribute: AbstractFailureMode.premitigationDetectabilities, reason: untyped placeholder; the format targets FailureMode.premitigationDetectabilities}
+  - {attribute: Scenario.scenarioStep, reason: no YAML field; the step sequence is tool-specific (fmea-yaml.md)}
+  # General Concepts Library: situation classes that are not kind values in
+  # this format version (docs/formats/shared-yaml.md).
+  - {class: Factor, reason: not a kind value in this format version (shared-yaml.md)}
+  - {class: Limitation, reason: not a kind value in this format version (shared-yaml.md)}
+  # General Concepts Library: associations covered by the generic causes
+  # edge (docs/formats/fmea-yaml.md).
+  - {association: ErrorPropagation, reason: covered by the generic causes edge (fmea-yaml.md)}
+  - {association: Activation, reason: covered by the generic causes edge (fmea-yaml.md)}
+  - {association: ErrorRealization, reason: covered by the generic causes edge (fmea-yaml.md)}
+  # General Concepts Profile: stereotypes without a YAML field
+  # (docs/formats/shared-yaml.md and docs/formats/fmea-yaml.md).
+  - {stereotype: PresentIn, reason: no YAML field (shared-yaml.md)}
+  - {stereotype: FailureState, reason: no YAML field (shared-yaml.md)}
+  - {stereotype: Undeveloped, reason: no YAML field (shared-yaml.md)}
+  - {stereotype: SingleElementItem, reason: item decomposition helper; no YAML field (fmea-yaml.md)}
+  - {stereotype: ElementGroupBasedItem, reason: item decomposition helper; no YAML field (fmea-yaml.md)}
+  # The Item stereotype is mapped; only its extension properties are not
+  # used by the format (docs/formats/shared-yaml.md).
+  - {extension-property: {stereotype: Item, name: member}, reason: no YAML field (shared-yaml.md)}
+  - {extension-property: {stereotype: Item, name: boundaryMember}, reason: no YAML field (shared-yaml.md)}
+  # FMEA Library: the concrete redefinitions and the abstract declarations
+  # the format states once elsewhere (docs/formats/fmea-yaml.md).
+  - {attribute: FMEAItem.failureMode, reason: concrete redefinition; the field is stated once at AbstractFMEAItem.failureMode}
+  - {attribute: FMEAItem.cause, reason: concrete redefinition; the field is stated once at AbstractFMEAItem.cause}
+  - {attribute: FMEAItem.finalEffect, reason: concrete redefinition; the field is stated once at AbstractFMEAItem.finalEffect}
+  - {attribute: AbstractFMEAItem.RPN, reason: abstract declaration; the format targets FMEAItem.RPN and RPNCalculation.RPN}
+  - {attribute: AbstractFMEAItem.previousRPNValues, reason: abstract declaration; the format targets FMEAItem.previousRPNValues}
+  - {attribute: AbstractFMEAItem.harmPotential, reason: redefined with multiplicity zero and unused (ADR-12)}
+  - {attribute: RPNCalculation.SEV, reason: the formula inputs are stated once at Effect.severity (fmea-yaml.md)}
+  - {attribute: RPNCalculation.OCC, reason: the formula inputs are stated once at Cause.occurrence (fmea-yaml.md)}
+  - {attribute: RPNCalculation.DET, reason: the formula inputs are stated once at FailureMode.detectability (fmea-yaml.md)}

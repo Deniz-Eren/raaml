@@ -20,7 +20,7 @@ The document has a system overview, the directory structure, component descripti
 
 raaml produces and checks Fault Tree Analysis (FTA) and Failure Mode and Effects Analysis (FMEA) files in YAML format. The YAML formats align with the OMG RAAML 1.1 metamodels. The alignment is proven by scripts that parse the OMG XMI reference files and compare them with the YAML schema definitions.
 
-The project is in its early stage. The current components are the command line interface, the JSON Schema documents of the analysis formats, the build and format agents, the specification fetch script, and the metamodel index extractor. The conformance checker and the instance validator are planned; see [docs/TASKS.md](TASKS.md).
+The project is in its early stage. The current components are the command line interface, the JSON Schema documents of the analysis formats, the conformance checker, the build and format agents, the specification fetch script, and the metamodel index extractor. The instance validator is planned; see [docs/TASKS.md](TASKS.md).
 
 ## Directory Structure
 
@@ -32,8 +32,10 @@ The project is in its early stage. The current components are the command line i
 ├── LICENSE.md              ← MIT License
 ├── .agent-scaffolding.yml  ← Scaffolding configuration
 ├── pyproject.toml          ← Package metadata, tool pins, ruff and pytest config
-├── src/raaml/              ← The raaml package (CLI, metamodel parser)
+├── src/raaml/              ← The raaml package (CLI, metamodel parser, conformance checker)
 │   ├── metamodel.py        ← XMI parser that produces the metamodel index
+│   ├── conformance.py      ← Schema-to-metamodel conformance check
+│   ├── conformance-mapping.yaml ← Field mapping and exclusion records
 │   └── schemas/            ← The JSON Schema documents of the analysis formats
 ├── tests/                  ← pytest tests
 ├── scripts/
@@ -41,6 +43,7 @@ The project is in its early stage. The current components are the command line i
 │   ├── formatter-agent.sh  ← Format and lint check
 │   ├── fetch-omg-specs.sh  ← Fetches the OMG reference files on demand
 │   ├── extract-metamodel-index.py ← Extracts the metamodel index from the fetched XMI files
+│   ├── check-conformance.py ← Runs the schema-to-metamodel conformance check
 │   ├── install-git-hooks.sh
 │   └── hooks/              ← Tracked pre-commit and commit-msg hooks
 ├── vendor/omg-raaml/       ← OMG reference files (fetched, never committed)
@@ -63,9 +66,12 @@ The project is in its early stage. The current components are the command line i
 | `src/raaml/cli.py` | Command line interface: `raaml` prints usage and version; analysis subcommands are planned |
 | `src/raaml/__main__.py` | `python -m raaml` runner |
 | `src/raaml/metamodel.py` | XMI parser module: reads the fetched OMG RAAML XMI files and produces the metamodel index; the conformance checker and the instance validator build on it (see ADR-15) |
+| `src/raaml/conformance.py` | Conformance checker: proves against the metamodel index that every schema field has a mapping entry, every target resolves, and every in-scope element is mapped or excluded with a reason (see ADR-16) |
+| `src/raaml/conformance-mapping.yaml` | Machine-readable projection of the format mapping tables: field paths, mapping targets, value enums, and exclusion records; shipped as package data |
 | `src/raaml/schemas/` | The JSON Schema documents: the FTA format, the FMEA format, and the common meta-schema for the shared RAAML concepts; shipped as package data (see ADR-14) |
 | `scripts/fetch-omg-specs.sh` | Downloads the OMG RAAML reference files into the local, git-ignored `vendor/omg-raaml/` and verifies their SHA-256 checksums |
 | `scripts/extract-metamodel-index.py` | Thin command wrapper around `src/raaml/metamodel.py`; writes the machine-readable metamodel index `vendor/omg-raaml/metamodel-index.json` (derived artifact, never committed; see ADR-9) |
+| `scripts/check-conformance.py` | Thin command wrapper around `src/raaml/conformance.py`; exits 0 on pass, 1 on findings, 2 on missing inputs |
 | `scripts/build-agent.sh` | Installs the package, runs the tests, and runs ruff |
 | `scripts/formatter-agent.sh` | Runs the ruff format and lint checks |
 | `vendor/omg-raaml/` | The fetched OMG reference files and their provenance README and checksum anchor; the specification files are never committed |

@@ -15,6 +15,32 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-16 (2026-12-15): Prove schema-to-metamodel alignment with a mapping document and a coverage-based conformance check
+
+### Context
+
+The format documents ([fta-yaml.md](formats/fta-yaml.md), [fmea-yaml.md](formats/fmea-yaml.md), [shared-yaml.md](formats/shared-yaml.md)) carry human-readable per-field mapping tables to the OMG RAAML metamodel, and the JSON Schemas (ADR-14) implement those formats. The tables can drift from the schemas and from the specification: the checker for the first task of this kind found that [fmea-yaml.md](formats/fmea-yaml.md) attributed the `calculation` association to `AbstractFMEAItem`, while the XMI files declare it on `FMEAItem` only. The alignment must be a repeatable proof, not a reading, and the proof must fail when a schema field loses its metamodel counterpart or when the metamodel gains an element the formats do not account for.
+
+### Decision
+
+The conformance proof lives in three places. `src/raaml/conformance-mapping.yaml` is the machine-readable projection of the mapping tables, shipped as package data, with one entry per field path: `maps_to` targets, `values` for enum-like fields whose values are element names verbatim, `values_enumeration` for fields constrained by a metamodel enumeration, and `document_identification` for the `format` keys that have no metamodel counterpart. `src/raaml/conformance.py` proves three claims against the index built in memory from the vendor XMI files by `raaml.metamodel.build_index`: every field path the schemas define has a mapping entry, every target resolves to a real metamodel element (classes, attributes, stereotypes, extension properties, associations, enumerations), and every in-scope metamodel element is mapped or explicitly excluded with a reason in the document's `excluded` list. `scripts/check-conformance.py` is the command wrapper. The index is never read from or written to disk by the checker (ADR-9): the proof runs against the specification files themselves.
+
+Coverage rules: an attribute target covers the attribute, its owner class, and its named association; a stereotype or extension-property target covers the element and its carrier; an enumeration target covers the enumeration and all of its literals; a class is covered when any transitive subclass is covered, because a subclass instance is an ancestor instance. An element is in scope when it is a named class, a named class attribute, a named stereotype, a non-`base_` extension property, a named enumeration with its literals, or a named association; unnamed elements carry no name and cannot be referenced, so they are out of scope. Exclusions win over inherited coverage, and a contradiction is reported only when a direct mapping claim meets an exclusion. The XMI files write association-end properties as "<role> <Type>"; a mapping target "Gate.source" resolves to the attribute named "source" or starting with "source ", so the notation of the format documents and of the XMI files meet in one rule. UML `NamedElement` name and documentation are external to the RAAML packages and are accepted as `named-element` targets (ADR-10).
+
+The check is a design-time proof over the schemas and the specification; it never runs against a model file. The instance validation of a user's FTA or FMEA file stays a separate task (ADR-14).
+
+### Alternatives
+
+- Parse the mapping tables out of the Markdown format documents. Rejected: Markdown tables are not a stable interface; a machine-readable projection keeps one normative source per target and lets the proof read it without text mining.
+- Read the derived `metamodel-index.json` from disk. Rejected: the index is a derived artifact that may be stale; building in memory from the checksum-verified vendor files keeps the proof anchored to the specification.
+- Report uncovered elements without an exclusion mechanism. Rejected: many metamodel elements legitimately have no YAML field (constraint blocks, the abstract declarations, the redefined attributes); without recorded exclusions the check would drown in false findings, and the exclusion reason would keep the rationale next to the evidence.
+
+### Consequences
+
+- The first real run passes: 52 field paths mapped, 113 targets resolved, 62 recorded exclusions, zero findings, and it fixed the `calculation` owner error in the FMEA format document.
+- A schema field or a metamodel element added later breaks the check until the mapping document is updated, which is the intended drift alarm.
+- The instance validator (next task) can reuse the same index and the same resolution rules for element names.
+
 ## ADR-15 (2026-12-14): Move the XMI parsing logic into the raaml package as the metamodel module
 
 ### Context

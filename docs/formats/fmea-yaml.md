@@ -35,7 +35,7 @@ The document has six top-level keys. Unknown keys are not permitted; the format 
 | `failureMode` | yes | `AbstractFMEAItem.failureMode` (composite association, type `FailureMode`) | The failure mode of the item that is reached if the system element fails |
 | `causes` | no | `AbstractFMEAItem.cause` (composite association, type `Cause`, 0 to many, ordered) | Map from cause name to cause definition; optional when no cause is recorded |
 | `effects` | no | `AbstractFMEAItem.finalEffect` (composite association, type `Effect`, 0 to many) | Map from effect name to effect definition; optional when no effect is recorded |
-| `rpn` | no | `AbstractFMEAItem.calculation` (composite association, type `RPNCalculation`) and `FMEAItem.RPN` | The recorded risk priority number and its history |
+| `rpn` | no | `FMEAItem.calculation` (composite association, type `RPNCalculation`) and `FMEAItem.RPN` | The recorded risk priority number and its history |
 
 The `causes` entries keep their document order; the `cause` association is ordered (`isOrdered`), and the format preserves that order.
 
@@ -143,7 +143,7 @@ The mapping table lists every YAML field and its metamodel element. The element 
 | `effects.*.description` | element documentation (UML `NamedElement`) | UML.xmi |
 | `effects.*.severity` | `Effect.severity` (Real) | GeneralRAAMLLib.xmi |
 | `effects.*.premitigationSeverities` | `Effect.premitigationSeverities` (Real, 0 to many) | GeneralRAAMLLib.xmi |
-| `rpn` | `AbstractFMEAItem.calculation` (composite association, type `RPNCalculation`) | FMEALib.xmi |
+| `rpn` | `FMEAItem.calculation` (composite association, type `RPNCalculation`) | FMEALib.xmi |
 | `rpn.RPN` | `RPNCalculation.RPN` / `FMEAItem.RPN` (Real); specializes `AbstractRisk.score` | FMEALib.xmi, GeneralRAAMLLib.xmi |
 | `rpn.previousRPNValues` | `FMEAItem.previousRPNValues` (Real, 0 to many, ordered) | FMEALib.xmi |
 | `format` | document identification; no metamodel counterpart | — |
