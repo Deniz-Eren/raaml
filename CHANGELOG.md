@@ -31,6 +31,7 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Changed
 
+- The Pre-Commit checklist in AGENTS.md now requires the adversarial review agent (`docs/agents/review.md`) to report `REVIEW: PASS` after the build and the format checks pass, before each commit.
 - `scripts/fetch-omg-specs.sh`: `--check` now reports files that are not fetched yet instead of failing on them; the fetch behavior and the browser user agent are unchanged
 - Pre-commit vendor check now verifies only the reference files that are present locally and notes missing ones
 

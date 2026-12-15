@@ -94,6 +94,7 @@ Before each commit, verify:
 - [ ] `docs/THIRD-PARTY-NOTICES.md` has attribution for each new third-party component
 - [ ] All new and changed source files have the copyright header
 - [ ] You did not change an IMMUTABLE document
+- [ ] The adversarial review agent (`docs/agents/review.md`) reports `REVIEW: PASS` after the build and the format checks pass
 
 For the update procedures, see the [state-management skill](docs/skills/state-management/SKILL.md).
 
