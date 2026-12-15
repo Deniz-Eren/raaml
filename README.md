@@ -6,6 +6,8 @@ The project reads and writes YAML analysis files that break down the failure mod
 
 raaml is based on the OMG RAAML 1.1 specification. It does not claim conformance or compliance with the specification: it implements neither the XMI model interchange of Type 1 conformance nor the view specification of Type 2 conformance (see [ADR-18](docs/DECISIONS.md)).
 
+This project is itself an agent skill. The root [SKILL.md](SKILL.md) gives the workflow to create, read, and validate FTA and FMEA YAML files with the project tools.
+
 ## Commands
 
 ```bash

@@ -41,7 +41,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 
 <!-- [CAT] Skill Implementation -->
 
-- [ ] skill: create the raaml skill as the root SKILL.md of this project (this project IS the raaml skill; it is not a nested skill in docs/skills/) with the workflow to create, read, and validate FTA and FMEA YAML files with the project tools
+- [x] COMPLETE 2026-12-15 skill: create the raaml skill as the root SKILL.md of this project (this project IS the raaml skill; it is not a nested skill in docs/skills/) with the workflow to create, read, and validate FTA and FMEA YAML files with the project tools
 - [ ] build: CLI commands in src/raaml/ to generate template FTA and FMEA YAML files, validate them, and report conformance
 - [ ] docs: example FTA and FMEA YAML files that analyze a small software project and reference its elements
 

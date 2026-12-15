@@ -30,6 +30,7 @@ The project is in its early stage. The current components are the command line i
 ├── README.md               ← Entry point
 ├── CHANGELOG.md            ← Changes between versions
 ├── LICENSE.md              ← MIT License
+├── SKILL.md                ← The raaml skill (root): the create, read, and validate workflow
 ├── .agent-scaffolding.yml  ← Scaffolding configuration
 ├── pyproject.toml          ← Package metadata, tool pins, ruff and pytest config
 ├── src/raaml/              ← The raaml package (CLI, metamodel parser, conformance checker, instance validator)
@@ -65,6 +66,7 @@ The project is in its early stage. The current components are the command line i
 
 | Component | Purpose |
 |---|---|
+| `SKILL.md` | The raaml skill at the repository root: the workflow to create, read, and validate FTA and FMEA YAML files with the project tools |
 | `src/raaml/cli.py` | Command line interface: `raaml` prints usage and version; analysis subcommands are planned |
 | `src/raaml/__main__.py` | `python -m raaml` runner |
 | `src/raaml/metamodel.py` | XMI parser module: reads the fetched OMG RAAML XMI files and produces the metamodel index; the conformance checker and the instance validator build on it (see ADR-15) |
