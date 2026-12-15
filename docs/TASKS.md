@@ -35,7 +35,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 
 - [x] COMPLETE 2026-12-14 build: XMI parser module in src/raaml/ that reads the OMG XMI files and produces the metamodel index
 - [x] COMPLETE 2026-12-15 build: conformance checker that proves every YAML schema field maps to a RAAML metamodel element and reports unmapped fields and uncovered metamodel elements
-- [ ] build: instance validator that checks an FTA or FMEA YAML analysis file against the metamodel (types, multiplicities, OCL constraints where expressible)
+- [x] COMPLETE 2026-12-15 build: instance validator that checks an FTA or FMEA YAML analysis file against the metamodel (types, multiplicities, OCL constraints where expressible)
 - [ ] decide: conformance claim wording per the COMPLIANCE clause of the RAAML specification (full compliance points versus "based on this specification")
 - [ ] test: golden tests with sample valid FTA and FMEA YAML files and with invalid files that the validator must reject
 

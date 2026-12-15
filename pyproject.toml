@@ -16,6 +16,8 @@ maintainers = [{ name = "Deniz Eren", email = "deniz.eren@outlook.com" }]
 keywords = ["raaml", "fta", "fmea", "safety", "yaml", "omg"]
 dependencies = [
   "pyyaml>=6",
+  "jsonschema==4.26.0",
+  "referencing==0.37.0",
 ]
 
 [project.optional-dependencies]

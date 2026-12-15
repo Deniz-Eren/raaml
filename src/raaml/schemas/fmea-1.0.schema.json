@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "fmea-1.0.schema.json",
   "title": "FMEA YAML format (fmea-1.0)",
-  "description": "One FMEAItem instance per file. The normative format definition and the mapping to the OMG RAAML metamodel (FMEALib.xmi, FMEA.xmi, GeneralRAAMLLib.xmi, GeneralRAAML.xmi, CoreRAAML.xmi) are in docs/formats/fmea-yaml.md; the representation decisions are in ADR-12. The format is closed: unknown keys are not permitted at any level. Rules the JSON Schema cannot express (the RPN=SEV*DET*OCC formula check, the closed causal structure of the item) are checked by the instance validator; see the well-formedness rules in docs/formats/fmea-yaml.md.",
+  "description": "One FMEAItem instance per file. The normative format definition and the mapping to the OMG RAAML metamodel (FMEALib.xmi, FMEA.xmi, GeneralRAAMLLib.xmi, GeneralRAAML.xmi, CoreRAAML.xmi) are in docs/formats/fmea-yaml.md; the representation decisions are in ADR-12. The format is closed: unknown keys are not permitted at any level. Rules the JSON Schema cannot express (the RPN=SEV*DET*OCC formula check) are checked by the instance validator; see the well-formedness rules in docs/formats/fmea-yaml.md.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "item", "failureMode"],

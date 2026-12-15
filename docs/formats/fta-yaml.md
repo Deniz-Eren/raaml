@@ -144,7 +144,7 @@ The instance validator (see [TASKS.md](../TASKS.md)) checks these rules on every
 4. For a non-`HouseEvent` event, `probability` is a number between 0 and 1. For a `ZeroEvent`, it is 0 when present. A `HouseEvent` requires `probability` and the value is `OCCURS` or `NOT_OCCUR`; a number is rejected.
 5. `priority`, when present, is an integer 0 or greater.
 6. `gates` entries each have a `kind` from the gate table. `inputs` is not empty; every input entry names an event in `events` or is a transfer node. `output` names an event in `events`.
-7. Every event except the top event is the `output` of exactly one gate. The top event is not an input of any gate.
+7. An event is the `output` of at most one gate; leaf events that no gate produces (basic, house, and zero events) are valid, and the top event is exempt from this rule. The top event is not an input of any gate (ADR-17 records the interpretation of this rule).
 8. The event and gate graph is acyclic, within the file and across tree references.
 9. An `INHIBIT` gate has exactly one input event. A `MAJORITY_VOTE` gate requires `m` as an integer of 1 or greater. `condition` is permitted only on `INHIBIT`; `m` only on `MAJORITY_VOTE`.
 10. A transfer node `tree: <path>` resolves to an existing FTA YAML file whose `tree.transferOut` is `true` (constraint `TypeIsTransferOut`).

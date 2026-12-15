@@ -15,6 +15,40 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-17 (2026-12-15): Validate the analysis files in layers: JSON Schema first, then the well-formedness rules, then the metamodel kind check
+
+### Context
+
+The instance validator task (docs/TASKS.md) needs a runtime check of a user's FTA, FMEA, and situation YAML files. ADR-14 fixed the division: the JSON Schemas state the shape (types, multiplicities, closed structure, kind enums, conditional per-kind rules) and delegated the cross-document and cross-file rules to the instance validator, with the `jsonschema` library added as a pinned dependency by this task. ADR-15 moved the XMI parsing into `raaml.metamodel` so the validator can read the metamodel index. The well-formedness rules of the format documents state what the validator must check, and the normative examples of the format documents must pass.
+
+### Decision
+
+The validator (`src/raaml/validator.py`, command wrapper `scripts/validate.py`) checks three document shapes, dispatched by the `format` key: `fta-1.0`, `fmea-1.0`, and a standalone situations document (no `format` key, a `situations` block) checked against the common meta-schema. Validation runs in three layers:
+
+1. The JSON Schema layer, with the `jsonschema` library (pinned `jsonschema==4.26.0`, a runtime dependency recorded in THIRD-PARTY-NOTICES.md). The three schemas are registered from the package schemas directory through the `referencing` registry (pinned `referencing==0.37.0`), so the relative `$id` references resolve.
+2. The well-formedness layer, which runs only when the schema layer passes: reference integrity (the top event, the gate inputs, outputs, and INHIBIT conditions, and the situation causes resolve to names in the document), the single top event, the one-producer rule, the top event not an input, acyclicity of the event and gate graph within the file and of the transfer reference graph across files, the `TypeIsTransferOut` constraint of transfer nodes, the `RPN=SEV*DET*OCC` formula where it is decidable (one cause with an occurrence, one failure mode rating, one effect with a severity, and a recorded RPN; compared with `math.isclose`, relative tolerance 1e-9, absolute tolerance 1e-12), and duplicate YAML keys.
+3. The metamodel kind check: when the OMG reference files are fetched, every `kind` value is verified against the metamodel index (the FTA event kinds are classes of FTALib.xmi under `Event`; the gate kinds are classes under `Gate`; the FMEA failure mode kinds are classes of FMEALib.xmi under `FailureMode`; the situation kinds are stereotypes of GeneralRAAML.xmi under `Situation` or classes of GeneralRAAMLLib.xmi under `AnySituation`; the controlling measure kinds are `ControllingMeasure` sub-stereotypes of GeneralRAAML.xmi). The check skips with a note when the files are not fetched or `--no-metamodel-check` is given.
+
+FTA well-formedness rule 7 ("Every event except the top event is the `output` of exactly one gate") contradicts the normative example of fta-yaml.md, in which the basic and house events are not the output of any gate and the example is a valid document. The validator implements the minimal reading that keeps the example valid: an event is the output of at most one gate (uniqueness, not existence), and the top event is exempt from the rule and from being an input. The wording of rule 7 in fta-yaml.md and json-schemas.md is updated to this reading in this change.
+
+The transfer nodes of a file are checked for existence, format, and the `transferOut` flag; the referenced files are not validated in full, because they are validated when the user validates them; the cross-file cycle check follows the whole transfer chain. The YAML loader rejects duplicate mapping keys, because PyYAML silently collapses them and the formats require unique names. The multiplicities are enforced by the schemas (conformance-proven against the metamodel) and by the format rules, which are stricter where they differ from the metamodel bounds (for example `Gate.source` is 0 to many in the metamodel, but the format requires at least one input). The exit codes follow the conformance checker: 0 pass, 1 findings (including a missing input file), 2 missing or malformed schemas.
+
+### Alternatives
+
+- Validate without the `jsonschema` library, with hand-written schema enforcement. Rejected: the schemas are the machine-readable formats (ADR-14); a second enforcement would drift from them.
+- Require the fetched reference files for every validation. Rejected: the validator would be unusable without the on-demand fetch; the kind check skips with a note instead.
+- Validate the referenced transfer files in full. Rejected: duplicated findings and a slow cascade; each file is validated when the user validates it.
+- Implement rule 7 literally. Rejected: it would reject the normative example of fta-yaml.md, which two documents call valid.
+- Compute the gate probabilities in the validator. Rejected: probability computation is an evaluation feature, not a well-formedness check; the well-formedness rule list of fta-yaml.md is the contract.
+
+### Consequences
+
+- The `jsonschema` and `referencing` libraries are runtime dependencies, pinned in pyproject.toml and attributed in THIRD-PARTY-NOTICES.md. Their transitive dependencies (`attrs`, `jsonschema-specifications`, and `rpds-py`) are not separately attributed: Section 2 of THIRD-PARTY-NOTICES.md records the declared dependencies and build tools, following the existing entries for pytest and its transitive packages.
+- The FTA format schema description no longer claims that the gate probability calculations are checked by the instance validator, and the FMEA schema description no longer claims a closed causal structure check: neither is a well-formedness rule (ADR-17 rejects probability computation in the validator).
+- The validator is importable (`validate_file`, `validate_paths`, `main`) for the CLI validation command that a later task adds.
+- The tests run without the fetched reference files, except the kind-check test against the real index, which skips when the vendor directory is absent.
+- The wording of FTA well-formedness rule 7 in fta-yaml.md remains to be clarified by the format owner.
+
 ## ADR-16 (2026-12-15): Prove schema-to-metamodel alignment with a mapping document and a coverage-based conformance check
 
 ### Context

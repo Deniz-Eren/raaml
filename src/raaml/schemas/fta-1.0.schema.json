@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "fta-1.0.schema.json",
   "title": "FTA YAML format (fta-1.0)",
-  "description": "One FTATree instance per file. The normative format definition and the mapping to the OMG RAAML metamodel (FTALib.xmi, FTA.xmi) are in docs/formats/fta-yaml.md; the representation decisions are in ADR-11. The format is closed: unknown keys are not permitted at any level. Rules the JSON Schema cannot express (reference integrity, the single top event, acyclicity, cross-file TransferOut checks, the gate probability calculations) are checked by the instance validator; see the well-formedness rules in docs/formats/fta-yaml.md.",
+  "description": "One FTATree instance per file. The normative format definition and the mapping to the OMG RAAML metamodel (FTALib.xmi, FTA.xmi) are in docs/formats/fta-yaml.md; the representation decisions are in ADR-11. The format is closed: unknown keys are not permitted at any level. Rules the JSON Schema cannot express (reference integrity, the single top event, acyclicity, cross-file TransferOut checks) are checked by the instance validator; see the well-formedness rules in docs/formats/fta-yaml.md.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "tree", "events"],

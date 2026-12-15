@@ -59,6 +59,18 @@ The notices, terms, and links below give the attribution for their open-source l
 * **Source:** [pyyaml.org](https://pyyaml.org) / [github.com/yaml/pyyaml](https://github.com/yaml/pyyaml)
 * **License:** MIT License (`MIT`).
 
+### jsonschema
+
+* **Function:** JSON Schema draft 2020-12 validation of the analysis YAML documents in the instance validator.
+* **Source:** [github.com/python-jsonschema/jsonschema](https://github.com/python-jsonschema/jsonschema)
+* **License:** MIT License (`MIT`).
+
+### referencing
+
+* **Function:** JSON reference resolution that lets the instance validator register the package schemas and resolve their relative `$id` references.
+* **Source:** [github.com/python-jsonschema/referencing](https://github.com/python-jsonschema/referencing)
+* **License:** MIT License (`MIT`).
+
 ### pytest
 
 * **Function:** Test framework for the project test suite.
