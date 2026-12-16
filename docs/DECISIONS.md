@@ -15,6 +15,45 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-22 (2026-12-16): Create original symbol designs that implement the documented notation geometry without copying the OMG artwork
+
+### Context
+
+The diagram renderer (ADR-21) needs SVG symbols for the FTA event kinds, gate kinds, transfer nodes, and FMEA elements. The OMG RAAML specification carries the notation: the fetched XMI files embed 14 SVG stereotype icons as hex-encoded `uml:Image` content — 13 in FTA.xmi (five event kinds: BasicEvent, ConditionalEvent, DormantEvent, HouseEvent, and IntermediateEvent; all seven gate kinds: AND, OR, XOR, SEQ, INHIBIT, MAJORITY_VOTE, and NOT; and TransferIn), plus one Undeveloped icon in GeneralRAAML.xmi. All icons are drawn on a 96x96 canvas with stroke `#000000` and width 3, set either as a presentation attribute or in an embedded CSS class. TopEvent, IntermediateEvent, TransferOut, and every FMEA element carry no icon in the specification; FMEA is a tabular method in RAAML and has no graphical notation in the metamodel.
+
+The OMG Use of Specification license (vendor/omg-raaml/README.md) grants the right to use, copy, and distribute the specification as provided under the Copyright Act, but imposes three conditions: (1) the copyright and permission notices must appear on any copies, (2) the specification must not be copied or posted on any network computer, and (3) no modifications may be made to the specification. The license terms apply to the specification files, including the embedded SVG icon artwork. Committing the OMG icon artwork to the repository — even as extracted SVG files — would breach conditions 2 and 3: it would post the specification content on a network computer when the repository reaches a remote, and extracting the icons from the hex-encoded XMI content would constitute a modification of the specification.
+
+The diagram feature needs symbols that are committed with the package (ADR-21 decision 4), renderable offline, and hermetic (the golden tests run without the fetched OMG reference files). The symbol library cannot embed the OMG artwork, but the specification documents the notation geometry: the icons follow standard FTA and RAAML symbol conventions, and their geometry is visible in the specification figures and diagrams. The symbol library can implement original designs that match the documented geometry without copying the OMG artwork bytes.
+
+### Decision
+
+The symbol library in `src/raaml/symbols/` holds original SVG designs that implement the documented notation geometry of the specification, under four decisions:
+
+1. Original designs, not copies. Each symbol file is an original SVG authored for this project, licensed under the MIT License that covers the rest of the raaml package (LICENSE.md). The designs implement the documented geometry: the circle and cross of the basic event, the half-circle and dashed border of the dormant event, the house pentagon shape, the curved gate bodies of AND, OR, XOR, and SEQ, the bowtie NOT gate, the flat ellipse of the conditional event, the circular transfer-in node, and the remaining gate and event kinds. The symbol conformance check (scripts/check-symbols.py, a later task) verifies that each symbol's geometry matches the corresponding OMG stereotype icon when the reference files are fetched, comparing shape, stroke width, canvas dimensions, and the documented proportions. The check reads the OMG icons from the fetched XMI files at runtime and compares them to the project symbols; it does not copy or emit the OMG artwork.
+
+2. No OMG icon bytes in the repository. The repository commits only the original raaml symbol files. The OMG icon artwork stays inside the fetched XMI files in the git-ignored vendor directory, where the OMG license permits local informational use. The pre-commit hook verifies the XMI checksums but never extracts or commits the icon content.
+
+3. Documented raaml conventions for the kinds that carry no OMG icon. TopEvent, IntermediateEvent, TransferOut, and the FMEA elements (Item, FailureMode, Cause, Effect, RPN) have no OMG stereotype icon in the specification. The notation reference (docs/formats/diagram-notation.md, a later task) documents the raaml conventions for these symbols: the rounded rectangle with the thick border for the top event, the plain rectangle for the intermediate event, the dashed circle for the transfer-out node, and the FMEA chain node shapes that follow the left-to-right cause-item-effect layout (ADR-21 decision 2). These symbols are raaml conventions, not OMG notation; the notation reference states this explicitly and the legend in the rendered output marks them as raaml conventions, so the diagrams do not claim OMG conformance for the undocumented kinds.
+
+4. The 96x96 canvas and stroke conventions. The original symbol designs use the same 96x96 canvas and the stroke `#000000` with width 3 that the specification icons use, so the geometry comparison in the symbol conformance check is meaningful and the rendered diagrams carry the documented proportions. The canvas size and stroke conventions are recorded in the notation reference.
+
+### Alternatives
+
+- Extract the OMG icons from the hex-encoded XMI content and commit them as SVG files. Rejected: it would post the specification content on a network computer when the repository reaches a remote (license condition 2), and extracting the icons from the XMI would constitute a modification of the specification (license condition 3).
+- Derive the symbols at render time from the vendor XMI icons. Rejected: the renderer would stop working without the fetched reference files, breaking the hermetic test requirement and the offline rendering goal (ADR-21 decision 4); emitting the OMG artwork into the rendered output would breach the license conditions on copying and modification.
+- Use a third-party open-source symbol library. Rejected: no existing library implements the RAAML-specific notation (the house event, the seven gate kinds, the conditional event ellipse); the geometry would diverge from the documented RAAML notation, and the symbol conformance check would fail.
+- Render the undocumented kinds (TopEvent, IntermediateEvent, TransferOut, FMEA elements) without symbols. Rejected: the diagram would be incomplete and less readable; the raaml conventions give the user a clear visual language for the kinds that the specification leaves graphical, and the notation reference documents them.
+- Claim OMG conformance for the symbols without the symbol conformance check. Rejected: the ADR-18 based-on wording forbids conformance claims; the symbol conformance check provides the evidence that the original designs implement the documented geometry, and the notation reference records the provenance.
+
+### Consequences
+
+- The symbol library is MIT-licensed project code, committed with the package, and renderable without the fetched OMG reference files.
+- The OMG icon artwork stays in the git-ignored vendor directory; the repository never contains the OMG artwork bytes.
+- The symbol conformance check (a later task) compares the original designs to the OMG icons at runtime when the reference files are present, proving the geometry alignment without copying the artwork.
+- The notation reference documents the symbol geometry, the 96x96 canvas, the stroke conventions, and the raaml conventions for the undocumented kinds, marking them explicitly as raaml conventions and not OMG notation.
+- The ADR-18 based-on wording extends to the symbols: the project claims that the symbol designs implement the documented notation geometry, and the notation reference records the provenance and the raaml conventions.
+- The rendered diagrams carry the legend that marks the raaml-convention symbols, so the diagrams do not claim OMG conformance for the undocumented kinds.
+
 ## ADR-21 (2026-12-16): Render the analysis diagrams with a deterministic in-package renderer that emits HTML, Mermaid, and Markdown
 
 ### Context
