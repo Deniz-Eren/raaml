@@ -15,6 +15,37 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-21 (2026-12-16): Render the analysis diagrams with a deterministic in-package renderer that emits HTML, Mermaid, and Markdown
+
+### Context
+
+The Diagram Features task group in docs/TASKS.md needs diagrams of the FTA and FMEA analyses in Markdown and HTML, built from the validated YAML files with the correct symbols per the OMG specification. The specification carries the notation: the fetched XMI files embed 14 SVG stereotype icons as hex-encoded `uml:Image` content — 13 in FTA.xmi (five event kinds, all seven gate kinds, and TransferIn), plus one Undeveloped icon in GeneralRAAML.xmi — all drawn on a 96x96 canvas with stroke `#000000` and width 3, set either as a presentation attribute or in an embedded CSS class. TopEvent, IntermediateEvent, TransferOut, and every FMEA element carry no icon in the specification; FMEA is a tabular method in RAAML. The OMG Use of Specification license (vendor/omg-raaml/README.md) forbids copying or posting the specification on a network computer and forbids modifications, so the OMG icon artwork itself can never be committed; the symbol designs and their provenance are recorded in the companion ADR for the symbol licensing. The renderer needs a home in the package, an output surface, a layout contract, and a dependency posture that fits the hermetic test culture: the golden tests and the examples run without the fetched reference files.
+
+### Decision
+
+The diagram renderer is the package module `src/raaml/diagram.py`, exposed as the `raaml diagram` subcommand, under five decisions:
+
+1. Validation first. The renderer loads every analysis file through the instance validator (ADR-17) and refuses to render a file the validator rejects. A diagram is never drawn from an unvalidated analysis.
+2. Deterministic layout. Identical input produces byte-identical output. The FTA layout is a top-down layered tree: the top event at the root, gates between the levels, and the input events below each gate; sibling order follows the document order of the `events` and `gates` maps. The FMEA layout is a left-to-right chain: the causes in document order, the item node carrying its failure mode kind, the effects in document order, and the recorded RPN as an annotation on the item. Transfer nodes draw as their symbol labeled with the target reference; the renderer does not chase references into other files. No random seeds, no time-dependent identifiers, and no hash-order iteration anywhere in the layout.
+3. Three self-contained output formats behind `--format`. `html` emits a standalone HTML document with inline SVG: no JavaScript, no external assets, renders offline and in any browser, and carries the symbol legend and the analysis identification (name, description, source file). `mermaid` emits Mermaid flowchart code only: the package does not bundle mermaid.js, so there is no new runtime dependency. Standard Mermaid shapes cannot express the house event, the curved gate bodies of AND, OR, XOR, and SEQ, the bowtie NOT, or the flat ellipse of the conditional event, so the Mermaid emitter maps each kind to the closest standard shape and the exact symbol fidelity is carried by the HTML output; the notation reference (a later task) defines the mapping. `markdown` emits a self-contained Markdown document: the Mermaid block for Markdown renderers, the legend table, and the analysis identification; no external files.
+4. Symbol library as package data. The renderer draws from original SVG symbol files in `src/raaml/symbols/`, shipped through the `package-data` entry of `pyproject.toml` like the schemas and the templates (ADR-14, ADR-19). The renderer works without the fetched OMG reference files; the symbol conformance check (a later task) verifies the symbol geometry against the specification icons when the files are present, mirroring the kind cross-check pattern of the validator.
+5. CLI delegation and exit codes follow ADR-19: `raaml diagram FILE...` delegates its whole argument list to `raaml.diagram.main`; exit 0 on success, 1 when an analysis file fails validation, and 2 when a package input such as a schema or a symbol asset is missing or malformed, or when an output write fails as `raaml new` does.
+
+### Alternatives
+
+- Bundle or shell out to a JavaScript rendering stack (mermaid-cli, Puppeteer) or to Graphviz. Rejected: it adds a Node or system dependency, breaks the hermetic test runs, and makes the output non-deterministic; a JavaScript-dependent HTML document would not render on GitHub or offline.
+- Client-side JavaScript in the emitted HTML that draws the diagram from embedded data. Rejected: it requires JavaScript, breaks offline and GitHub rendering, and moves the layout logic out of the tested Python module.
+- Derive the symbols at render time from the vendor XMI icons. Rejected: the renderer would stop working without the fetched reference files, and emitting the OMG artwork would breach the license conditions on copying and modification; the companion provenance ADR records the full rationale.
+- Mermaid-only output. Rejected: the exact-symbol requirement fails on the house event, the gate bodies, and the FMEA annotation, which standard Mermaid cannot express.
+
+### Consequences
+
+- The renderer, the symbol library, and the layout are package code with package-data assets; a change to any of them shows up in the golden render snapshots (a later test task) and must keep the output byte-stable.
+- No new dependencies: the renderer reuses the validator stack (pyyaml, jsonschema, referencing) and the standard library, and `THIRD-PARTY-NOTICES.md` gains no entry for the renderer itself.
+- The diagram feature is hermetic like the golden tests: it runs without the fetched OMG reference files.
+- The ADR-18 based-on wording extends to the diagrams: the symbols follow the documented notation geometry of the specification, and the elements that carry no specification symbol use documented raaml conventions that are not claimed as OMG notation.
+- `docs/ARCHITECTURE.md`, the component table, and `SKILL.md` must gain the renderer component and the render-a-diagram workflow when the feature lands (later tasks).
+
 ## ADR-20 (2026-12-15): Place the example analyses in examples/ and validate them in the hermetic test suite
 
 ### Context
