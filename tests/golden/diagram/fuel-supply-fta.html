@@ -1,0 +1,85 @@
+<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>fuel-supply-failure</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  .diagram { border: 1px solid #ccc; margin: 20px 0; }
+  .legend table { border-collapse: collapse; }
+  .legend th, .legend td { border: 1px solid #ccc; padding: 8px;
+    text-align: left; }
+  .legend th { background-color: #f0f0f0; }
+  .analysis-info { margin: 20px 0; padding: 10px;
+    background-color: #f9f9f9; }
+  .node-label { font-family: sans-serif; font-size: 10px;
+    text-anchor: middle; fill: #000000; }
+</style>
+</head>
+<body>
+<h1>fuel-supply-failure</h1>
+<p>Loss of fuel supply to the engine during flight</p>
+<div class='diagram'>
+<svg width='216' height='720' viewBox='0 0 216 720' xmlns='http://www.w3.org/2000/svg'>
+<defs><marker id='arrowhead' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 10,3 0,6' fill='#000000' /></marker></defs>
+<line x1='108' y1='432' x2='48' y2='384' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<line x1='48' y1='576' x2='108' y2='528' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<line x1='168' y1='576' x2='108' y2='528' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<line x1='108' y1='144' x2='108' y2='96' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<line x1='48' y1='288' x2='108' y2='240' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<line x1='168' y1='288' x2='108' y2='240' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<svg x='60' y='0' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="8" ry="8" fill="none" stroke="#000000" stroke-width="3" />
+</svg>
+<svg x='60' y='144' width='96' height='96' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 20 80 L 20 44 A 28 28 0 0 1 76 44 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="80" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="80" stroke="#000000" stroke-width="3" />
+</svg>
+<svg x='0' y='288' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
+</svg>
+<svg x='120' y='288' width='96' height='96' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
+</svg>
+<svg x='60' y='432' width='96' height='96' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="76" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="76" stroke="#000000" stroke-width="3" />
+</svg>
+<svg x='0' y='576' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+</svg>
+<svg x='120' y='576' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+</svg>
+</svg>
+</div>
+<div class='legend'>
+<h2>Legend</h2>
+<table>
+<tr><th>Symbol</th><th>Kind</th><th>Provenance</th></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="8" ry="8" fill="none" stroke="#000000" stroke-width="3" />
+</svg></td><td>TopEvent</td><td>raaml convention (no OMG icon in the specification)</td></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 20 80 L 20 44 A 28 28 0 0 1 76 44 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="80" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="80" stroke="#000000" stroke-width="3" />
+</svg></td><td>AND</td><td>OMG RAAML notation geometry</td></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
+</svg></td><td>IntermediateEvent</td><td>raaml convention (no OMG icon in the specification)</td></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
+</svg></td><td>HouseEvent</td><td>OMG RAAML notation geometry</td></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="76" stroke="#000000" stroke-width="3" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="76" stroke="#000000" stroke-width="3" />
+</svg></td><td>OR</td><td>OMG RAAML notation geometry</td></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+</svg></td><td>BasicEvent</td><td>OMG RAAML notation geometry</td></tr>
+</table>
+</div>
+<div class='analysis-info'>
+<h2>Analysis Identification</h2>
+<p><strong>Name:</strong> fuel-supply-failure</p>
+<p><strong>Description:</strong> Loss of fuel supply to the engine during flight</p>
+<p><strong>Source:</strong> &lt;source&gt;</p>
+</div>
+</body>
+</html>

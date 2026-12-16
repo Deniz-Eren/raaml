@@ -725,8 +725,9 @@ def render_analysis(
     """
     result = validate_file(file_path)
     if not result.ok:
-        error_messages = [f.message for f in result.findings if f.severity == "error"]
-        raise ValueError(f"Analysis file validation failed: {'; '.join(error_messages)}")
+        # The validator has no severity levels: every finding is an error.
+        details = "; ".join(finding.render() for finding in result.findings)
+        raise ValueError(f"Analysis file validation failed: {details}")
 
     with open(file_path, encoding="utf-8") as f:
         data = yaml.safe_load(f)
