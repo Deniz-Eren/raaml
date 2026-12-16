@@ -39,7 +39,13 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-raaml = ["schemas/*.json", "conformance-mapping.yaml", "templates/*.yaml", "symbols/*.svg"]
+raaml = [
+  "schemas/*.json",
+  "conformance-mapping.yaml",
+  "templates/*.yaml",
+  "symbols/fta/*.svg",
+  "symbols/fmea/*.svg",
+]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->
+<!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <path d="M 83.9 89 C 83.9 89 70.2 80 48 80 C 25.8 80 12.1 89 12.1 89 L 12.1 42.9 C 12.1 23.1 28.2 7 48 7 C 67.8 7 83.9 23.1 83.9 42.9 L 83.9 89 Z" fill="none" stroke="#000000" stroke-width="3"/>
+  <polyline points="34,55 34,33 48,47 62,33 62,55" fill="none" stroke="#000000" stroke-width="3"/>
+</svg>
