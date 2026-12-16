@@ -1151,3 +1151,96 @@ def test_report_render_pass(tmp_path: Path) -> None:
 def test_schema_suite_loads_package_schemas() -> None:
     suite = SchemaSuite()
     assert suite.validate(validator.FTA_FORMAT, {"format": "fta-1.0"})  # findings for the rest
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "TopEvent",
+        "BasicEvent",
+        "ConditionalEvent",
+        "DormantEvent",
+        "IntermediateEvent",
+        "UndevelopedEvent",
+    ],
+)
+def test_non_house_event_rejects_house_event_probability(tmp_path: Path, kind: str) -> None:
+    """Rule 4: only HouseEvent may use OCCURS / NOT_OCCUR."""
+    if kind == "TopEvent":
+        body = (
+            "format: fta-1.0\n"
+            "tree:\n  name: t\n  topEvent: top\n"
+            "events:\n  top:\n    kind: TopEvent\n    probability: OCCURS\n"
+        )
+    else:
+        body = (
+            "format: fta-1.0\n"
+            "tree:\n  name: t\n  topEvent: top\n"
+            f"events:\n  top:\n    kind: TopEvent\n  ev:\n    kind: {kind}\n"
+            "    probability: NOT_OCCUR\n"
+        )
+    result = validate_file(write(tmp_path, "bad-prob.yaml", body))
+    assert not result.ok
+    assert any("not of type 'number'" in msg for msg in messages(result))
+
+
+def test_inhibit_condition_cycle_is_rejected(tmp_path: Path) -> None:
+    """Rule 8: cycles that pass through INHIBIT.condition are rejected."""
+    body = """\
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  a:
+    kind: IntermediateEvent
+  b:
+    kind: IntermediateEvent
+  leaf:
+    kind: BasicEvent
+gates:
+  g1:
+    kind: INHIBIT
+    inputs: [leaf]
+    condition: [b]
+    output: a
+  g2:
+    kind: OR
+    inputs: [a]
+    output: b
+  g3:
+    kind: OR
+    inputs: [a]
+    output: top
+"""
+    result = validate_file(write(tmp_path, "cond-cycle.yaml", body))
+    assert not result.ok
+    assert any("cycle" in msg for msg in messages(result))
+
+
+def test_inhibit_condition_cannot_reference_top_event(tmp_path: Path) -> None:
+    """Rule 7: the top event cannot be a condition of an INHIBIT gate."""
+    body = """\
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  mid:
+    kind: IntermediateEvent
+  leaf:
+    kind: BasicEvent
+gates:
+  g1:
+    kind: INHIBIT
+    inputs: [leaf]
+    condition: [top]
+    output: mid
+"""
+    result = validate_file(write(tmp_path, "cond-top.yaml", body))
+    assert not result.ok
+    assert any("cannot be a condition of a gate" in msg for msg in messages(result))

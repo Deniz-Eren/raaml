@@ -141,8 +141,10 @@ the output:
 - `markdown`: a self-contained Markdown document with a Mermaid block and
   a legend.
 
-The `--out` flag writes the output to a file; without it, the renderer
-prints to stdout. The rendered example diagrams are in `examples/`
+The `--out` flag writes the output to a file when one input is given, or
+into an existing directory (as `<stem>.<ext>`, requiring distinct stems)
+when multiple inputs are given; without `--out`, the renderer prints to
+stdout. The rendered example diagrams are in `examples/`
 (`ledger-sync-fta.html` and `ledger-sync-fmea.html`).
 
 The diagram rules are in `docs/formats/diagram-notation.md`: the
@@ -188,9 +190,9 @@ The script wrapper `scripts/check-conformance.py` runs the same check.
 - Format definitions: `docs/formats/fta-yaml.md`,
   `docs/formats/fmea-yaml.md`, `docs/formats/shared-yaml.md`,
   `docs/formats/json-schemas.md`, `docs/formats/diagram-notation.md`
-- Decisions: `docs/DECISIONS.md` (ADR-11 to ADR-22 cover the formats,
+- Decisions: `docs/DECISIONS.md` (ADR-11 to ADR-23 cover the formats,
   the schemas, the validator, the claim wording, the CLI, the examples,
-  the diagram rendering, and the symbol provenance)
+  the diagram rendering, the symbol provenance, and the layered HTML+SVG stage)
 - Golden corpus: `tests/golden/valid/`, `tests/golden/invalid/`, and
   `tests/golden/diagram/`
 - Examples: `examples/` — complete analyses of the ledger-sync project

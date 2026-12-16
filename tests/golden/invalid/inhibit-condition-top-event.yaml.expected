@@ -1,0 +1,6 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for inhibit-condition-top-event.yaml: one rendered finding per line.
+- gates.g1.condition.0: the top event cannot be a condition of a gate
+- (document): the event and gate graph has a cycle: gate:g1 -> event:mid -> gate:g2 -> event:top -> gate:g1

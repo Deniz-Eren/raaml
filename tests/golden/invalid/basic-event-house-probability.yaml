@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# A BasicEvent with a HouseEventProbability enumeration value; non-HouseEvent
+# events require a numeric probability between 0 and 1 (fta-yaml.md Rule 4).
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  b:
+    kind: BasicEvent
+    probability: OCCURS
+gates:
+  g:
+    kind: OR
+    inputs: [b]
+    output: top

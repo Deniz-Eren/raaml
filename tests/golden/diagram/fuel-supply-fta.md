@@ -7,18 +7,18 @@ Loss of fuel supply to the engine during flight
 %% fuel-supply-failure
 %% Source: <source>
 graph TD
-    engine_flameout[engine-flameout]
-    flameout[flameout]
-    low_fuel_pressure[low-fuel-pressure]
-    standby_pump_off{{standby-pump-off}}
-    pressure_drop[pressure-drop]
-    pump_cavitation((pump-cavitation))
-    filter_blockage((filter-blockage))
+    engine_flameout["engine-flameout"]
+    flameout["flameout"]
+    low_fuel_pressure["low-fuel-pressure"]
+    pressure_drop["pressure-drop"]
+    pump_cavitation(("pump-cavitation"))
+    filter_blockage(("filter-blockage"))
+    standby_pump_off{{"standby-pump-off"}}
+    flameout --> engine_flameout
+    low_fuel_pressure --> flameout
     pressure_drop --> low_fuel_pressure
     pump_cavitation --> pressure_drop
     filter_blockage --> pressure_drop
-    flameout --> engine_flameout
-    low_fuel_pressure --> flameout
     standby_pump_off --> flameout
 ```
 
@@ -29,9 +29,9 @@ graph TD
 | TopEvent | raaml convention (no OMG icon in the specification) |
 | AND | OMG RAAML notation geometry |
 | IntermediateEvent | raaml convention (no OMG icon in the specification) |
-| HouseEvent | OMG RAAML notation geometry |
 | OR | OMG RAAML notation geometry |
 | BasicEvent | OMG RAAML notation geometry |
+| HouseEvent | OMG RAAML notation geometry |
 
 ## Analysis Identification
 

@@ -1,79 +1,184 @@
 <!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->
+<!-- SPDX-License-Identifier: MIT -->
 <!DOCTYPE html>
 <html lang='en'>
 <head>
 <meta charset='UTF-8'>
 <title>ledger-sync-data-loss</title>
 <style>
-  body { font-family: sans-serif; margin: 20px; }
-  .diagram { border: 1px solid #ccc; margin: 20px 0; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    margin: 24px; color: #111827; background: #ffffff; line-height: 1.4; }
+  h1 { margin: 0 0 8px 0; font-size: 22px; }
+  h2 { margin: 24px 0 10px 0; font-size: 16px; }
+  .lead { margin: 0 0 16px 0; color: #4b5563; }
+  .diagram { border: 1px solid #d1d5db; border-radius: 6px; padding: 16px;
+    margin: 20px 0; background: #fafafa; overflow-x: auto; }
+  .diagram-stage { position: relative; margin: 0 auto; background: #ffffff; }
+  .diagram-svg { position: absolute; inset: 0; display: block; }
+  .diagram-labels { position: absolute; inset: 0; }
+  .node-box { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 6px 8px; overflow-wrap: anywhere; }
+  .fmea-card { align-items: stretch; justify-content: flex-start; text-align: left;
+    padding: 8px 10px; }
+  .card-header { display: flex; align-items: center; gap: 6px; }
+  .card-icon { flex: 0 0 auto; display: block; }
+  .node-title { font-size: 12px; font-weight: 700; color: #111827; line-height: 1.25; }
+  .node-desc { margin-top: 4px; font-size: 11px; color: #374151; line-height: 1.3; }
+  .node-badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px;
+    justify-content: center; }
+  .fmea-card .node-badges { justify-content: flex-start; }
+  .badge { display: inline-block; padding: 1px 6px; font-size: 10px; font-weight: 600;
+    border-radius: 999px; background: #f3f4f6; border: 1px solid #d1d5db;
+    color: #111827; white-space: nowrap; }
+  .badge-rpn { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+  .symbol-overlay { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-size: 10px; font-weight: 700; color: #111827; line-height: 1.15;
+    overflow-wrap: anywhere; pointer-events: auto; }
+  .gate-label { position: absolute; display: flex; flex-direction: column;
+    align-items: flex-end; justify-content: center; text-align: right;
+    padding-right: 2px; overflow-wrap: anywhere; }
+  .transfer-label { position: absolute; display: flex; align-items: flex-start;
+    justify-content: center; text-align: center; font-size: 10px; font-weight: 600;
+    color: #111827; line-height: 1.25; overflow-wrap: anywhere; }
   .legend table { border-collapse: collapse; }
-  .legend th, .legend td { border: 1px solid #ccc; padding: 8px;
-    text-align: left; }
-  .legend th { background-color: #f0f0f0; }
-  .analysis-info { margin: 20px 0; padding: 10px;
-    background-color: #f9f9f9; }
-  .node-label { font-family: sans-serif; font-size: 10px;
-    text-anchor: middle; fill: #000000; }
+  .legend th, .legend td { border: 1px solid #d1d5db; padding: 8px 10px;
+    text-align: left; font-size: 13px; }
+  .legend th { background-color: #f3f4f6; }
+  .analysis-info { margin: 20px 0; padding: 12px 14px; border: 1px solid #e5e7eb;
+    border-radius: 6px; background-color: #f9fafb; font-size: 13px; }
+  .analysis-info p { margin: 4px 0; }
 </style>
 </head>
 <body>
 <h1>ledger-sync-data-loss</h1>
-<p>Loss of the local ledger records in the ledger-sync tool</p>
+<p class='lead'>Loss of the local ledger records in the ledger-sync tool</p>
 <div class='diagram'>
-<svg width='336' height='1008' viewBox='0 0 336 1008' xmlns='http://www.w3.org/2000/svg'>
-<defs><marker id='arrowhead' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 10,3 0,6' fill='#000000' /></marker></defs>
-<line x1='168' y1='720' x2='48' y2='672' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='48' y1='864' x2='168' y2='816' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='168' y1='864' x2='168' y2='816' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='288' y1='864' x2='168' y2='816' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='108' y1='432' x2='108' y2='384' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='48' y1='576' x2='108' y2='528' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='228' y1='432' x2='228' y2='384' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='168' y1='576' x2='228' y2='528' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='288' y1='576' x2='228' y2='528' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='168' y1='144' x2='168' y2='96' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='108' y1='288' x2='168' y2='240' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='228' y1='288' x2='168' y2='240' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<svg x='120' y='0' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="8" ry="8" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<svg x='120' y='144' width='96' height='96' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+<div class='diagram-stage' style='width:1344px;height:950px;'>
+<svg class='diagram-svg' width='1344' height='950' viewBox='0 0 1344 950' xmlns='http://www.w3.org/2000/svg'>
+<defs><marker id='arrowhead' markerWidth='8' markerHeight='8' refX='7' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 8,3 0,6' fill='#000000' /></marker></defs>
+<path d='M 657 225 V 237 H 687 V 225' fill='none' stroke='#000000' stroke-width='2'/>
+<path d='M 325 692 V 704 H 355 V 692' fill='none' stroke='#000000' stroke-width='2'/>
+<path d='M 1099 481 V 493 H 1129 V 481' fill='none' stroke='#000000' stroke-width='2'/>
+<path d='M 672 153 V 113' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 340 265 V 237 H 657' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 339.89 394 V 354' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 340 506 V 466' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 340 620 V 580' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 120 732 V 704 H 325' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 340 732 V 704' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 560 732 V 704 H 355' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 688 430 H 378.89' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 1114 265 V 237 H 687' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 1114 409 V 369' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 1004 521 V 493 H 1099' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 1224 521 V 493 H 1129' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<rect x='570' y='24' width='204' height='89' rx='8' ry='8' fill='#ffffff' stroke='#000000' stroke-width='3'/>
+<svg x='636' y='153' width='72' height='72' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="76" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="76" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='60' y='288' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<svg x='180' y='288' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<svg x='60' y='432' width='96' height='96' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="43.856,16 71.569,32 71.569,64 43.856,80 16.144,64 16.144,32" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='238' y='265' width='204' height='89' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<svg x='307' y='394' width='72' height='72' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="43.856,16 71.569,32 71.569,64 43.856,80 16.144,64 16.144,32" fill="none" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="43.856" y1="16" x2="43.856" y2="0" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="43.856" y1="96" x2="43.856" y2="80" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="72.105" y1="48" x2="95.856" y2="48" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='180' y='432' width='96' height='96' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='238' y='506' width='204' height='74' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<svg x='304' y='620' width='72' height='72' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="76" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="76" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='0' y='576' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='24' y='732' width='192' height='104' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='120' y1='836' x2='120' y2='848.12' stroke='#000000' stroke-width='2'/>
+<svg x='78' y='842' width='84' height='84' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='120' y='576' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='244' y='732' width='192' height='104' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='340' y1='836' x2='340' y2='848.12' stroke='#000000' stroke-width='2'/>
+<svg x='298' y='842' width='84' height='84' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='240' y='576' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='464' y='732' width='192' height='89' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='560' y1='821' x2='560' y2='833.12' stroke='#000000' stroke-width='2'/>
+<svg x='518' y='827' width='84' height='84' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='120' y='720' width='96' height='96' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='688' y='394' width='192' height='89' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='784' y1='483' x2='784' y2='495.12' stroke='#000000' stroke-width='2'/>
+<svg x='742' y='489' width='84' height='84' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
+</svg>
+<rect x='1012' y='265' width='204' height='104' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<svg x='1078' y='409' width='72' height='72' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="76" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="76" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='0' y='864' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='908' y='521' width='192' height='104' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='1004' y1='625' x2='1004' y2='637.12' stroke='#000000' stroke-width='2'/>
+<svg x='962' y='631' width='84' height='84' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='120' y='864' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='1128' y='521' width='192' height='89' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='1224' y1='610' x2='1224' y2='622.12' stroke='#000000' stroke-width='2'/>
+<svg x='1182' y='616' width='84' height='84' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='240' y='864' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
-</svg>
+<div class='diagram-labels'>
+<div class='node-box' title='TopEvent: ledger-data-lost
+The local ledger permanently loses records that exist only on the workstation' style='left:570px;top:24px;width:204px;height:89px;'><div class='node-title'>ledger-data-lost</div><div class='node-desc'>The local ledger permanently loses records that exist only on the workstation</div></div>
+<div class='gate-label' title='OR: top-gate
+Unrecoverable damage or a dropped merge loses the local records' style='left:526px;top:169px;width:104px;height:40px;'><div class='node-title'>top-gate</div></div>
+<div class='node-box' title='IntermediateEvent: unrecoverable-loss
+The damaged local store cannot be restored from any backup' style='left:238px;top:265px;width:204px;height:89px;'><div class='node-title'>unrecoverable-loss</div><div class='node-desc'>The damaged local store cannot be restored from any backup</div></div>
+<div class='gate-label' title='INHIBIT: loss-gate
+The store damage becomes unrecoverable only while the backups are disabled' style='left:197px;top:410px;width:104px;height:40px;'><div class='node-title'>loss-gate</div></div>
+<div class='node-box' title='IntermediateEvent: store-damage
+The local store file is damaged beyond repair' style='left:238px;top:506px;width:204px;height:74px;'><div class='node-title'>store-damage</div><div class='node-desc'>The local store file is damaged beyond repair</div></div>
+<div class='gate-label' title='OR: damage-gate
+Any single write failure damages the local store' style='left:194px;top:636px;width:104px;height:40px;'><div class='node-title'>damage-gate</div></div>
+<div class='node-box' title='BasicEvent: db-corrupt
+The local-store file is left inconsistent by a power loss during a write transaction
+P = 0.0005' style='left:24px;top:732px;width:192px;height:104px;'><div class='node-title'>db-corrupt</div><div class='node-desc'>The local-store file is left inconsistent by a power loss during a write transaction</div></div>
+<div class='symbol-overlay' title='BasicEvent: db-corrupt
+The local-store file is left inconsistent by a power loss during a write transaction
+P = 0.0005' style='left:90.25px;top:866.5px;width:59.5px;height:35px;'>P = 0.0005</div>
+<div class='node-box' title='BasicEvent: kill-during-write
+The operating system kills the sync process in the middle of a write transaction
+P = 0.002' style='left:244px;top:732px;width:192px;height:104px;'><div class='node-title'>kill-during-write</div><div class='node-desc'>The operating system kills the sync process in the middle of a write transaction</div></div>
+<div class='symbol-overlay' title='BasicEvent: kill-during-write
+The operating system kills the sync process in the middle of a write transaction
+P = 0.002' style='left:310.25px;top:866.5px;width:59.5px;height:35px;'>P = 0.002</div>
+<div class='node-box' title='BasicEvent: disk-full
+The disk that holds the local-store fills up during a write
+P = 0.01' style='left:464px;top:732px;width:192px;height:89px;'><div class='node-title'>disk-full</div><div class='node-desc'>The disk that holds the local-store fills up during a write</div></div>
+<div class='symbol-overlay' title='BasicEvent: disk-full
+The disk that holds the local-store fills up during a write
+P = 0.01' style='left:530.25px;top:851.5px;width:59.5px;height:35px;'>P = 0.01</div>
+<div class='node-box' title='HouseEvent: backups-disabled
+The operator has turned off the backup-writer schedule in the configuration
+OCCURS' style='left:688px;top:394px;width:192px;height:89px;'><div class='node-title'>backups-disabled</div><div class='node-desc'>The operator has turned off the backup-writer schedule in the configuration</div></div>
+<div class='symbol-overlay' title='HouseEvent: backups-disabled
+The operator has turned off the backup-writer schedule in the configuration
+OCCURS' style='left:757.75px;top:524px;width:52.5px;height:38.5px;'>OCCURS</div>
+<div class='node-box' title='IntermediateEvent: sync-abort
+A sync run aborts before it commits the merged state and the in-progress local deletions are lost' style='left:1012px;top:265px;width:204px;height:104px;'><div class='node-title'>sync-abort</div><div class='node-desc'>A sync run aborts before it commits the merged state and the in-progress local deletions are lost</div></div>
+<div class='gate-label' title='OR: abort-gate
+A token expiry or an unreachable API aborts the sync run' style='left:968px;top:425px;width:104px;height:40px;'><div class='node-title'>abort-gate</div></div>
+<div class='node-box' title='BasicEvent: token-expired
+The token-manager does not refresh the access token while the http-client holds an open request
+P = 0.05' style='left:908px;top:521px;width:192px;height:104px;'><div class='node-title'>token-expired</div><div class='node-desc'>The token-manager does not refresh the access token while the http-client holds an open request</div></div>
+<div class='symbol-overlay' title='BasicEvent: token-expired
+The token-manager does not refresh the access token while the http-client holds an open request
+P = 0.05' style='left:974.25px;top:655.5px;width:59.5px;height:35px;'>P = 0.05</div>
+<div class='node-box' title='BasicEvent: remote-unreachable
+The remote accounting API is unavailable for the whole run
+P = 0.02' style='left:1128px;top:521px;width:192px;height:89px;'><div class='node-title'>remote-unreachable</div><div class='node-desc'>The remote accounting API is unavailable for the whole run</div></div>
+<div class='symbol-overlay' title='BasicEvent: remote-unreachable
+The remote accounting API is unavailable for the whole run
+P = 0.02' style='left:1194.25px;top:640.5px;width:59.5px;height:35px;'>P = 0.02</div>
+</div>
+</div>
 </div>
 <div class='legend'>
 <h2>Legend</h2>
@@ -95,6 +200,8 @@
 </svg></td><td>INHIBIT</td><td>OMG RAAML notation geometry</td></tr>
 <tr><td><svg width='32' height='32' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg></td><td>BasicEvent</td><td>OMG RAAML notation geometry</td></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
+</svg></td><td>HouseEvent</td><td>OMG RAAML notation geometry</td></tr>
 </table>
 </div>
 <div class='analysis-info'>

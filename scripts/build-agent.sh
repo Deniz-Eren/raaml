@@ -21,6 +21,7 @@ run pytest -q
 echo "==> lint"
 SRC_DIRS=(src)
 [ -d tests ] && SRC_DIRS+=(tests)
+[ -d scripts ] && SRC_DIRS+=(scripts)
 run ruff check "${SRC_DIRS[@]}"
 
 echo "BUILD: PASS"

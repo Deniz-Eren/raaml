@@ -30,7 +30,7 @@ The project is in its early stage. The current components are the command line i
 ├── README.md               ← Entry point
 ├── CHANGELOG.md            ← Changes between versions
 ├── LICENSE.md              ← MIT License
-├── SKILL.md                ← The raaml skill (root): the create, read, and validate workflow
+├── SKILL.md                ← The raaml skill (root): the create, read, validate, and diagram workflow
 ├── .agent-scaffolding.yml  ← Scaffolding configuration
 ├── pyproject.toml          ← Package metadata, tool pins, ruff and pytest config
 ├── examples/               ← Example analyses and rendered diagrams of the ledger-sync project (ADR-20)
@@ -72,8 +72,8 @@ The project is in its early stage. The current components are the command line i
 
 | Component | Purpose |
 |---|---|
-| `SKILL.md` | The raaml skill at the repository root: the workflow to create, read, and validate FTA and FMEA YAML files with the project tools |
-| `examples/` | The example FTA and FMEA analyses of the ledger-sync project with their rendered HTML diagrams (`ledger-sync-fta.html`, `ledger-sync-fmea.html`); `tests/test_examples.py` validates the analyses on every run (see ADR-20) |
+| `SKILL.md` | The raaml skill at the repository root: the workflow to create, read, validate, and render diagrams for FTA and FMEA YAML files with the project tools |
+| `examples/` | The example FTA and FMEA analyses of the ledger-sync project with their rendered HTML diagrams (`ledger-sync-fta.html`, `ledger-sync-fmea.html`); `tests/test_examples.py` validates the analyses and checks that the HTML outputs stay in sync on every run (see ADR-20, ADR-23) |
 | `src/raaml/cli.py` | Command line interface: `raaml new {fta,fmea}` writes a template analysis file; `raaml validate`, `raaml conformance`, and `raaml diagram` delegate to the module commands (see ADR-19); `raaml` prints usage and version |
 | `src/raaml/templates/` | The template FTA and FMEA YAML files written by `raaml new`; shipped as package data (see ADR-19) |
 | `src/raaml/__main__.py` | `python -m raaml` runner |
@@ -82,7 +82,7 @@ The project is in its early stage. The current components are the command line i
 | `src/raaml/conformance-mapping.yaml` | Machine-readable projection of the format mapping tables: field paths, mapping targets, value enums, and exclusion records; shipped as package data |
 | `src/raaml/schemas/` | The JSON Schema documents: the FTA format, the FMEA format, and the common meta-schema for the shared RAAML concepts; shipped as package data (see ADR-14) |
 | `src/raaml/validator.py` | Instance validator: checks an analysis YAML file against its JSON Schema and the well-formedness rules the schemas cannot express, and cross-checks the kind values against the metamodel index when the reference files are fetched (see ADR-17) |
-| `src/raaml/diagram.py` | Diagram renderer: validates an analysis file with the instance validator, computes the deterministic layered tree layout for the FTA and the cause-to-effect chain layout for the FMEA, and emits standalone HTML with inline SVG, Mermaid flowchart code, or self-contained Markdown per `docs/formats/diagram-notation.md` (see ADR-21) |
+| `src/raaml/diagram.py` | Diagram renderer: validates an analysis file with the instance validator, computes the deterministic subtree-aligned orthogonal layout for the FTA and the dynamically sized cause-to-effect card chain for the FMEA, and emits standalone HTML (layered HTML+SVG stage), quoted Mermaid flowchart code, or self-contained Markdown per `docs/formats/diagram-notation.md` (see ADR-21, ADR-23) |
 | `src/raaml/symbol_check.py` | Symbol conformance check: verifies the symbol library against the canvas and stroke conventions of the notation reference and, when the reference files are fetched, the geometry of every OMG-backed symbol against the decoded OMG stereotype icon (see ADR-22) |
 | `src/raaml/symbols/` | The original SVG symbol library: one 96x96 file per event kind, gate kind, transfer node, and FMEA element; shipped as package data (see ADR-22) |
 | `scripts/fetch-omg-specs.sh` | Downloads the OMG RAAML reference files into the local, git-ignored `vendor/omg-raaml/` and verifies their SHA-256 checksums |

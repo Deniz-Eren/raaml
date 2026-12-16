@@ -39,6 +39,7 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 - [x] COMPLETE 2026-12-15 decide: conformance claim wording per the COMPLIANCE clause of the RAAML specification (full compliance points versus "based on this specification")
 - [x] COMPLETE 2026-12-15 test: golden tests with sample valid FTA and FMEA YAML files and with invalid files that the validator must reject
 - [x] COMPLETE 2026-12-16 fix: add the missing trailing newline in scripts/check-conformance.py that ruff reported as W292
+- [x] COMPLETE 2026-12-16 fix: enforce Rule 4 for non-HouseEvent probabilities in fta-1.0.schema.json and enforce Rules 7 and 8 across INHIBIT.condition edges in validator.py with unit and golden invalid tests
 
 <!-- [CAT] Skill Implementation -->
 
@@ -61,3 +62,5 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 - [x] COMPLETE 2026-12-16 build: add the symbol conformance check scripts/check-symbols.py that verifies each symbol's geometry against the matching OMG stereotype icon in the fetched XMI files and skips with a note when the reference files are not fetched, mirroring the kind cross-check pattern of the instance validator
 - [x] COMPLETE 2026-12-16 test: add golden tests for the diagram renderer in tests/test_diagram.py with deterministic output snapshots for the golden and example files, the symbol usage per kind, the FMEA chain layout, and the error paths for invalid input
 - [x] COMPLETE 2026-12-16 docs: add the render-a-diagram workflow section to SKILL.md, update docs/ARCHITECTURE.md with the new components, add rendered example diagrams to examples/, and record the change in CHANGELOG.md
+- [x] COMPLETE 2026-12-16 refactor: redesign the HTML diagram renderer around a layered HTML+SVG stage with exact symbol anchors, subtree-aligned orthogonal FTA bus routing (including INHIBIT.condition and TransferOut), dynamically sized FMEA cards with all ratings, HTML/Mermaid escaping, multi-file --out handling, and ADR-23
+- [x] COMPLETE 2026-12-16 fix: align README.md, docs/ARCHITECTURE.md, docs/CONVENTIONS.md, docs/formats/diagram-notation.md, docs/formats/json-schemas.md, examples/README.md, build/formatter script coverage of scripts/, SPDX headers, trailing newlines, and example HTML sync tests

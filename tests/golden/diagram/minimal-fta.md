@@ -5,7 +5,7 @@
 %% minimal
 %% Source: <source>
 graph TD
-    top[top]
+    top["top"]
 ```
 
 ## Legend

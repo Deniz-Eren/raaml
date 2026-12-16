@@ -43,15 +43,17 @@ with a note.
 
 The directory also holds the rendered HTML diagrams of the two
 analyses, `ledger-sync-fta.html` and `ledger-sync-fmea.html`. They are
-standalone documents with inline SVG and a legend; open them in a browser
-with no network access. The renderer output carries no copyright header;
-the committed files prepend the project copyright header and end with a
-trailing newline. Regenerate them from the repository root with:
+standalone documents using a layered HTML+SVG stage and a legend; open
+them in a browser with no network access. The renderer output carries no
+copyright header; the committed files prepend the project copyright and
+SPDX header and end with a trailing newline, and `tests/test_examples.py`
+verifies on every run that they match the YAML sources. Regenerate them
+from the repository root with:
 
 ```bash
-{ printf '%s\n' '<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->'
+{ printf '%s\n%s\n' '<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->' '<!-- SPDX-License-Identifier: MIT -->'
   raaml diagram examples/ledger-sync-fta.yaml --format html; } > examples/ledger-sync-fta.html
-{ printf '%s\n' '<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->'
+{ printf '%s\n%s\n' '<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->' '<!-- SPDX-License-Identifier: MIT -->'
   raaml diagram examples/ledger-sync-fmea.yaml --format html; } > examples/ledger-sync-fmea.html
 ```
 

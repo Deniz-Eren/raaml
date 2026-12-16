@@ -15,12 +15,19 @@ from pathlib import Path
 import pytest
 
 from raaml import validator
+from raaml.diagram import render_analysis
 from raaml.validator import validate_file
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
 #: The example analysis files; the README is not an analysis.
 EXAMPLE_FILES = sorted(EXAMPLES.glob("*.yaml"))
+
+#: Copyright and SPDX header prepended to the committed HTML example diagrams.
+EXAMPLE_HTML_HEADER = (
+    "<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->\n"
+    "<!-- SPDX-License-Identifier: MIT -->\n"
+)
 
 DOCUMENT_TYPES = (validator.FTA_FORMAT, validator.FMEA_FORMAT, validator.SITUATIONS_FORMAT)
 
@@ -60,3 +67,16 @@ def test_readme_element_claims_hold(name: str) -> None:
     text = (EXAMPLES / name).read_text(encoding="utf-8")
     for element in ELEMENT_CLAIMS[name]:
         assert element in text, f"{name} does not reference the element {element}"
+
+
+@pytest.mark.parametrize("path", EXAMPLE_FILES, ids=lambda p: p.name)
+def test_rendered_html_example_matches_source(path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every committed examples/*.html matches raaml diagram output."""
+    html_path = path.with_suffix(".html")
+    assert html_path.is_file(), f"missing rendered HTML example: {html_path.name}"
+    repo_root = EXAMPLES.parent
+    monkeypatch.chdir(repo_root)
+    rel_source = path.relative_to(repo_root)
+    expected = EXAMPLE_HTML_HEADER + render_analysis(rel_source, "html") + "\n"
+    actual = html_path.read_text(encoding="utf-8")
+    assert actual == expected, f"{html_path.name} drifted from {path.name}; regenerate per README"

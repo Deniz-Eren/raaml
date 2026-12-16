@@ -6,22 +6,23 @@ The project reads and writes YAML analysis files that break down the failure mod
 
 raaml is based on the OMG RAAML 1.1 specification. It does not claim conformance or compliance with the specification: it implements neither the XMI model interchange of Type 1 conformance nor the view specification of Type 2 conformance (see [ADR-18](docs/DECISIONS.md)).
 
-This project is itself an agent skill. The root [SKILL.md](SKILL.md) gives the workflow to create, read, and validate FTA and FMEA YAML files with the project tools.
+This project is itself an agent skill. The root [SKILL.md](SKILL.md) gives the workflow to create, read, validate, and render diagrams for FTA and FMEA YAML files with the project tools.
 
 ## Commands
 
 ```bash
-raaml new fta FILE.yaml     # write a template FTA YAML file
-raaml new fmea FILE.yaml    # write a template FMEA YAML file
-raaml validate FILE.yaml... # validate analysis files against the formats
-raaml conformance           # run the schema-to-metamodel conformance check
+raaml new fta FILE.yaml                                  # write a template FTA YAML file
+raaml new fmea FILE.yaml                                 # write a template FMEA YAML file
+raaml validate FILE.yaml...                              # validate analysis files against the formats
+raaml diagram FILE.yaml... [--format html|mermaid|markdown] [--out PATH] # render diagrams
+raaml conformance                                        # run the schema-to-metamodel conformance check
 ```
 
-`raaml conformance` needs the fetched OMG reference files: run `scripts/fetch-omg-specs.sh` first. `raaml validate` runs without them and skips the metamodel kind check with a note.
+`raaml conformance` needs the fetched OMG reference files: run `scripts/fetch-omg-specs.sh` first. `raaml validate` and `scripts/check-symbols.py` run without them and skip their OMG reference cross-checks with a note. `raaml diagram` works offline with no fetched reference files.
 
 ## Examples
 
-The [examples/](examples/) directory holds example FTA and FMEA YAML files that analyze a small software project and reference its elements. See [examples/README.md](examples/README.md).
+The [examples/](examples/) directory holds example FTA and FMEA YAML files that analyze a small software project and reference its elements, together with their rendered standalone HTML diagrams (`ledger-sync-fta.html` and `ledger-sync-fmea.html`). See [examples/README.md](examples/README.md).
 
 ```bash
 scripts/build-agent.sh      # build, test, and static analysis

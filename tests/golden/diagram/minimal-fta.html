@@ -1,30 +1,69 @@
 <!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->
+<!-- SPDX-License-Identifier: MIT -->
 <!DOCTYPE html>
 <html lang='en'>
 <head>
 <meta charset='UTF-8'>
 <title>minimal</title>
 <style>
-  body { font-family: sans-serif; margin: 20px; }
-  .diagram { border: 1px solid #ccc; margin: 20px 0; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    margin: 24px; color: #111827; background: #ffffff; line-height: 1.4; }
+  h1 { margin: 0 0 8px 0; font-size: 22px; }
+  h2 { margin: 24px 0 10px 0; font-size: 16px; }
+  .lead { margin: 0 0 16px 0; color: #4b5563; }
+  .diagram { border: 1px solid #d1d5db; border-radius: 6px; padding: 16px;
+    margin: 20px 0; background: #fafafa; overflow-x: auto; }
+  .diagram-stage { position: relative; margin: 0 auto; background: #ffffff; }
+  .diagram-svg { position: absolute; inset: 0; display: block; }
+  .diagram-labels { position: absolute; inset: 0; }
+  .node-box { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 6px 8px; overflow-wrap: anywhere; }
+  .fmea-card { align-items: stretch; justify-content: flex-start; text-align: left;
+    padding: 8px 10px; }
+  .card-header { display: flex; align-items: center; gap: 6px; }
+  .card-icon { flex: 0 0 auto; display: block; }
+  .node-title { font-size: 12px; font-weight: 700; color: #111827; line-height: 1.25; }
+  .node-desc { margin-top: 4px; font-size: 11px; color: #374151; line-height: 1.3; }
+  .node-badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px;
+    justify-content: center; }
+  .fmea-card .node-badges { justify-content: flex-start; }
+  .badge { display: inline-block; padding: 1px 6px; font-size: 10px; font-weight: 600;
+    border-radius: 999px; background: #f3f4f6; border: 1px solid #d1d5db;
+    color: #111827; white-space: nowrap; }
+  .badge-rpn { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+  .symbol-overlay { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-size: 10px; font-weight: 700; color: #111827; line-height: 1.15;
+    overflow-wrap: anywhere; pointer-events: auto; }
+  .gate-label { position: absolute; display: flex; flex-direction: column;
+    align-items: flex-end; justify-content: center; text-align: right;
+    padding-right: 2px; overflow-wrap: anywhere; }
+  .transfer-label { position: absolute; display: flex; align-items: flex-start;
+    justify-content: center; text-align: center; font-size: 10px; font-weight: 600;
+    color: #111827; line-height: 1.25; overflow-wrap: anywhere; }
   .legend table { border-collapse: collapse; }
-  .legend th, .legend td { border: 1px solid #ccc; padding: 8px;
-    text-align: left; }
-  .legend th { background-color: #f0f0f0; }
-  .analysis-info { margin: 20px 0; padding: 10px;
-    background-color: #f9f9f9; }
-  .node-label { font-family: sans-serif; font-size: 10px;
-    text-anchor: middle; fill: #000000; }
+  .legend th, .legend td { border: 1px solid #d1d5db; padding: 8px 10px;
+    text-align: left; font-size: 13px; }
+  .legend th { background-color: #f3f4f6; }
+  .analysis-info { margin: 20px 0; padding: 12px 14px; border: 1px solid #e5e7eb;
+    border-radius: 6px; background-color: #f9fafb; font-size: 13px; }
+  .analysis-info p { margin: 4px 0; }
 </style>
 </head>
 <body>
 <h1>minimal</h1>
 <div class='diagram'>
-<svg width='96' height='144' viewBox='0 0 96 144' xmlns='http://www.w3.org/2000/svg'>
-<defs><marker id='arrowhead' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 10,3 0,6' fill='#000000' /></marker></defs>
-<svg x='0' y='0' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="8" ry="8" fill="none" stroke="#000000" stroke-width="3" />
+<div class='diagram-stage' style='width:252px;height:108px;'>
+<svg class='diagram-svg' width='252' height='108' viewBox='0 0 252 108' xmlns='http://www.w3.org/2000/svg'>
+<defs><marker id='arrowhead' markerWidth='8' markerHeight='8' refX='7' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 8,3 0,6' fill='#000000' /></marker></defs>
+<rect x='24' y='24' width='204' height='60' rx='8' ry='8' fill='#ffffff' stroke='#000000' stroke-width='3'/>
 </svg>
-</svg>
+<div class='diagram-labels'>
+<div class='node-box' title='TopEvent: top' style='left:24px;top:24px;width:204px;height:60px;'><div class='node-title'>top</div></div>
+</div>
+</div>
 </div>
 <div class='legend'>
 <h2>Legend</h2>

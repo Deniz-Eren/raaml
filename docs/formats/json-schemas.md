@@ -77,7 +77,7 @@ FTA rules from [fta-yaml.md](fta-yaml.md#well-formedness-rules):
 | 4. Probability rules per kind, including the `HouseEvent` enumeration and the `ZeroEvent` zero | Schema |
 | 5. `priority` is an integer 0 or greater | Schema |
 | 6. Gate `kind` from the table; `inputs` non-empty with event names or transfer nodes; `output` names an event | Schema (shape); validator (name resolution) |
-| 7. An event is the output of at most one gate (the top event is exempt); the top event is not an input of any gate | Validator |
+| 7. An event is the output of at most one gate (the top event is exempt); the top event is not an input or condition of any gate | Validator |
 | 8. The event and gate graph is acyclic, within the file and across tree references | Validator |
 | 9. `INHIBIT` has exactly one input event; `MAJORITY_VOTE` requires `m`; `condition` and `m` are kind-restricted | Schema (count and kind restrictions); validator (the input is an event, not a transfer node) |
 | 10. A transfer node resolves to an existing FTA file whose `tree.transferOut` is `true` (`TypeIsTransferOut`) | Validator |
@@ -114,7 +114,7 @@ The `description` fields inside the schema files quote the metamodel documentati
 
 ## Validation Procedure
 
-A YAML analysis file is validated by loading the YAML document, converting it to the JSON data model, and checking it against the format schema with a draft 2020-12 validator. The `jsonschema` Python library resolves the relative `$id` references when all three schema files are registered from the same directory; the instance validator adds the `jsonschema` library and its `referencing` registry as pinned project dependencies, recorded in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). The CLI validation command (the planned `build:` task) wraps this procedure and reports the schema errors with their JSON Pointer locations.
+A YAML analysis file is validated by loading the YAML document, converting it to the JSON data model, and checking it against the format schema with a draft 2020-12 validator. The `jsonschema` Python library resolves the relative `$id` references when all three schema files are registered from the same directory; the instance validator adds the `jsonschema` library and its `referencing` registry as pinned project dependencies, recorded in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). The CLI validation command (`raaml validate`, ADR-17 and ADR-19) wraps this procedure and reports the schema errors with their dotted locations.
 
 ## Example
 

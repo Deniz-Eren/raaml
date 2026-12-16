@@ -116,7 +116,7 @@
       },
       "allOf": [
         {
-          "description": "A HouseEvent requires the probability field, and its value is OCCURS or NOT_OCCUR; a number is rejected.",
+          "description": "A HouseEvent requires the probability field, and its value is OCCURS or NOT_OCCUR; a number is rejected. Non-HouseEvent events accept only a numeric probability between 0 and 1.",
           "if": {
             "properties": {
               "kind": {
@@ -130,6 +130,15 @@
             "properties": {
               "probability": {
                 "enum": ["OCCURS", "NOT_OCCUR"]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "probability": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               }
             }
           }

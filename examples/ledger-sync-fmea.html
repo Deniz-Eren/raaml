@@ -1,42 +1,91 @@
 <!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->
+<!-- SPDX-License-Identifier: MIT -->
 <!DOCTYPE html>
 <html lang='en'>
 <head>
 <meta charset='UTF-8'>
 <title>http-client</title>
 <style>
-  body { font-family: sans-serif; margin: 20px; }
-  .diagram { border: 1px solid #ccc; margin: 20px 0; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    margin: 24px; color: #111827; background: #ffffff; line-height: 1.4; }
+  h1 { margin: 0 0 8px 0; font-size: 22px; }
+  h2 { margin: 24px 0 10px 0; font-size: 16px; }
+  .lead { margin: 0 0 16px 0; color: #4b5563; }
+  .diagram { border: 1px solid #d1d5db; border-radius: 6px; padding: 16px;
+    margin: 20px 0; background: #fafafa; overflow-x: auto; }
+  .diagram-stage { position: relative; margin: 0 auto; background: #ffffff; }
+  .diagram-svg { position: absolute; inset: 0; display: block; }
+  .diagram-labels { position: absolute; inset: 0; }
+  .node-box { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 6px 8px; overflow-wrap: anywhere; }
+  .fmea-card { align-items: stretch; justify-content: flex-start; text-align: left;
+    padding: 8px 10px; }
+  .card-header { display: flex; align-items: center; gap: 6px; }
+  .card-icon { flex: 0 0 auto; display: block; }
+  .node-title { font-size: 12px; font-weight: 700; color: #111827; line-height: 1.25; }
+  .node-desc { margin-top: 4px; font-size: 11px; color: #374151; line-height: 1.3; }
+  .node-badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px;
+    justify-content: center; }
+  .fmea-card .node-badges { justify-content: flex-start; }
+  .badge { display: inline-block; padding: 1px 6px; font-size: 10px; font-weight: 600;
+    border-radius: 999px; background: #f3f4f6; border: 1px solid #d1d5db;
+    color: #111827; white-space: nowrap; }
+  .badge-rpn { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+  .symbol-overlay { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-size: 10px; font-weight: 700; color: #111827; line-height: 1.15;
+    overflow-wrap: anywhere; pointer-events: auto; }
+  .gate-label { position: absolute; display: flex; flex-direction: column;
+    align-items: flex-end; justify-content: center; text-align: right;
+    padding-right: 2px; overflow-wrap: anywhere; }
+  .transfer-label { position: absolute; display: flex; align-items: flex-start;
+    justify-content: center; text-align: center; font-size: 10px; font-weight: 600;
+    color: #111827; line-height: 1.25; overflow-wrap: anywhere; }
   .legend table { border-collapse: collapse; }
-  .legend th, .legend td { border: 1px solid #ccc; padding: 8px;
-    text-align: left; }
-  .legend th { background-color: #f0f0f0; }
-  .analysis-info { margin: 20px 0; padding: 10px;
-    background-color: #f9f9f9; }
-  .node-label { font-family: sans-serif; font-size: 10px;
-    text-anchor: middle; fill: #000000; }
+  .legend th, .legend td { border: 1px solid #d1d5db; padding: 8px 10px;
+    text-align: left; font-size: 13px; }
+  .legend th { background-color: #f3f4f6; }
+  .analysis-info { margin: 20px 0; padding: 12px 14px; border: 1px solid #e5e7eb;
+    border-radius: 6px; background-color: #f9fafb; font-size: 13px; }
+  .analysis-info p { margin: 4px 0; }
 </style>
 </head>
 <body>
 <h1>http-client</h1>
-<p>The HTTP client of ledger-sync that calls the remote accounting API</p>
+<p class='lead'>The HTTP client of ledger-sync that calls the remote accounting API</p>
 <div class='diagram'>
-<svg width='384' height='216' viewBox='0 0 384 216' xmlns='http://www.w3.org/2000/svg'>
-<defs><marker id='arrowhead' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 10,3 0,6' fill='#000000' /></marker></defs>
-<line x1='192' y1='96' x2='192' y2='120' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='96' y1='108' x2='144' y2='48' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='240' y1='48' x2='288' y2='108' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<svg x='144' y='0' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
+<div class='diagram-stage' style='width:936px;height:326px;'>
+<svg class='diagram-svg' width='936' height='326' viewBox='0 0 936 326' xmlns='http://www.w3.org/2000/svg'>
+<defs><marker id='arrowhead' markerWidth='8' markerHeight='8' refX='7' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 8,3 0,6' fill='#000000' /></marker></defs>
+<path d='M 468 156 V 192' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 272 162.5 H 308 V 90 H 344' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 592 90 H 628 V 162.5 H 664' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<rect x='344' y='24' width='248' height='132' fill='#ffffff' stroke='#000000' stroke-width='2.5'/>
+<rect x='344' y='192' width='248' height='110' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<rect x='24' y='100' width='248' height='125' rx='10' ry='10' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<rect x='664' y='100' width='248' height='125' rx='10' ry='10' fill='#ffffff' stroke='#000000' stroke-width='2'/>
 </svg>
-<text class='node-label' x='192' y='78'>RPN 0.14</text>
-<svg x='144' y='120' width='96' height='96' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="48,21 75,48 48,75 21,48" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<text class='node-label' x='192' y='228'>LossOfFunction</text>
-<svg x='0' y='60' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<svg x='288' y='60' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-</svg>
+<div class='diagram-labels'>
+<div class='node-box fmea-card' title='Item: http-client
+The HTTP client of ledger-sync that calls the remote accounting API
+ID LS-HTTP | RPN 0.14 | prev: 0.56' style='left:344px;top:24px;width:248px;height:132px;'><div class='card-header'><svg class='card-icon' width='24' height='24' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
+</svg><span class='node-title'>http-client</span></div><div class='node-desc'>The HTTP client of ledger-sync that calls the remote accounting API</div><div class='node-badges'><span class='badge'>ID LS-HTTP</span><span class='badge badge-rpn'>RPN 0.14</span><span class='badge'>prev: 0.56</span></div></div>
+<div class='node-box fmea-card' title='FailureMode: LossOfFunction
+The client performs no request during the whole sync run
+DET 5 | pre: 7' style='left:344px;top:192px;width:248px;height:110px;'><div class='card-header'><svg class='card-icon' width='24' height='24' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="48,21 75,48 48,75 21,48" fill="none" stroke="#000000" stroke-width="3" />
+</svg><span class='node-title'>LossOfFunction</span></div><div class='node-desc'>The client performs no request during the whole sync run</div><div class='node-badges'><span class='badge'>DET 5</span><span class='badge'>pre: 7</span></div></div>
+<div class='node-box fmea-card' title='Cause: token-not-refreshed
+The token-manager does not refresh the expired access token before the request
+OCC 0.004 | pre: 0.01' style='left:24px;top:100px;width:248px;height:125px;'><div class='card-header'><svg class='card-icon' width='24' height='24' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="3" />
+</svg><span class='node-title'>token-not-refreshed</span></div><div class='node-desc'>The token-manager does not refresh the expired access token before the request</div><div class='node-badges'><span class='badge'>OCC 0.004</span><span class='badge'>pre: 0.01</span></div></div>
+<div class='node-box fmea-card' title='Effect: run-aborts
+Every API request in the sync run fails and the run aborts before the merge commits
+SEV 7 | pre: 8' style='left:664px;top:100px;width:248px;height:125px;'><div class='card-header'><svg class='card-icon' width='24' height='24' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="3" />
+</svg><span class='node-title'>run-aborts</span></div><div class='node-desc'>Every API request in the sync run fails and the run aborts before the merge commits</div><div class='node-badges'><span class='badge'>SEV 7</span><span class='badge'>pre: 8</span></div></div>
+</div>
+</div>
 </div>
 <div class='legend'>
 <h2>Legend</h2>

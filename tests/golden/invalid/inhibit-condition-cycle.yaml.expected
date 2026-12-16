@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+#
+# Golden expectations for inhibit-condition-cycle.yaml: one rendered finding per line.
+- (document): the event and gate graph has a cycle: gate:g1 -> event:mid -> gate:g1

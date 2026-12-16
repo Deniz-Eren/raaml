@@ -7,10 +7,10 @@ The HTTP client of ledger-sync that calls the remote accounting API
 %% http-client
 %% Source: <source>
 graph LR
-    item[http-client]
-    failure_mode{LossOfFunction}
-    cause_0(The token-manager does not refresh the expired access token before the request)
-    effect_0(Every API request in the sync run fails and the run aborts before the merge commits)
+    item["http-client"]
+    failure_mode{"LossOfFunction"}
+    cause_0("The token-manager does not refresh the expired access token before the request")
+    effect_0("Every API request in the sync run fails and the run aborts before the merge commits")
     item --> failure_mode
     cause_0 --> item
     item --> effect_0

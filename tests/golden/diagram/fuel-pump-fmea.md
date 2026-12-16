@@ -7,10 +7,10 @@ The engine fuel pump that delivers fuel at the required pressure
 %% fuel-pump
 %% Source: <source>
 graph LR
-    item[fuel-pump]
-    failure_mode{LossOfFunction}
-    cause_0(The pump seal wears out and leaks)
-    effect_0(The engine stops producing thrust; Loss of thrust in flight)
+    item["fuel-pump"]
+    failure_mode{"LossOfFunction"}
+    cause_0("The pump seal wears out and leaks")
+    effect_0("The engine stops producing thrust; Loss of thrust in flight")
     item --> failure_mode
     cause_0 --> item
     item --> effect_0

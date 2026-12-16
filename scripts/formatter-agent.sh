@@ -19,7 +19,7 @@ run() {
 # Source directories of the standard Python layout that exist. The script
 # does not examine build/, .git/, vendor/, .venv/, or __pycache__/.
 SRC_DIRS=()
-for d in src tests; do
+for d in src tests scripts; do
   [ -d "$d" ] && SRC_DIRS+=("$d")
 done
 [ "${#SRC_DIRS[@]}" -gt 0 ] || { echo "FORMAT: PASS (no source directories yet)"; exit 0; }

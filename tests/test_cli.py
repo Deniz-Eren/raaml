@@ -136,3 +136,15 @@ def test_diagram_without_files_fails() -> None:
     result = run_cli("diagram")
     assert result.returncode == 2
     assert "required" in result.stderr
+
+
+def test_diagram_multiple_files_with_file_out_fails(tmp_path: Path) -> None:
+    result = run_cli(
+        "diagram",
+        str(EXAMPLES / "ledger-sync-fta.yaml"),
+        str(EXAMPLES / "ledger-sync-fmea.yaml"),
+        "--out",
+        str(tmp_path / "out.html"),
+    )
+    assert result.returncode == 2
+    assert "existing directory" in result.stderr

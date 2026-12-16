@@ -63,5 +63,7 @@ Each file with comments starts with the copyright line in the comment syntax of 
 | Shell (`.sh`, git hooks) | `# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>` then `# SPDX-License-Identifier: MIT` |
 | TOML (`pyproject.toml`) | `# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>` then `# SPDX-License-Identifier: MIT` |
 | YAML (`.yaml`, `.yml`) | `# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>` then `# SPDX-License-Identifier: MIT` |
+| SVG / HTML (`.svg`, `.html`) | `<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->` then `<!-- SPDX-License-Identifier: MIT -->` |
+| Mermaid (`.mermaid`) | `%% Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>` then `%% SPDX-License-Identifier: MIT` |
 
 **Exclusions:** markdown, `.gitignore`, `.python-version`, license files, JSON, `.agent-scaffolding.yml`, and the immutable third-party files in `vendor/`.

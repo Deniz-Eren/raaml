@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com>
+# SPDX-License-Identifier: MIT
+# An INHIBIT gate whose condition references its own output event, forming a
+# cycle through the condition edge (fta-yaml.md Rule 8).
+format: fta-1.0
+tree:
+  name: t
+  topEvent: top
+events:
+  top:
+    kind: TopEvent
+  mid:
+    kind: IntermediateEvent
+  b:
+    kind: BasicEvent
+gates:
+  g1:
+    kind: INHIBIT
+    inputs: [b]
+    condition: [mid]
+    output: mid
+  g2:
+    kind: OR
+    inputs: [mid]
+    output: top

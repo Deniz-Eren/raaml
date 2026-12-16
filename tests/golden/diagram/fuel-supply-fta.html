@@ -1,55 +1,126 @@
 <!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->
+<!-- SPDX-License-Identifier: MIT -->
 <!DOCTYPE html>
 <html lang='en'>
 <head>
 <meta charset='UTF-8'>
 <title>fuel-supply-failure</title>
 <style>
-  body { font-family: sans-serif; margin: 20px; }
-  .diagram { border: 1px solid #ccc; margin: 20px 0; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    margin: 24px; color: #111827; background: #ffffff; line-height: 1.4; }
+  h1 { margin: 0 0 8px 0; font-size: 22px; }
+  h2 { margin: 24px 0 10px 0; font-size: 16px; }
+  .lead { margin: 0 0 16px 0; color: #4b5563; }
+  .diagram { border: 1px solid #d1d5db; border-radius: 6px; padding: 16px;
+    margin: 20px 0; background: #fafafa; overflow-x: auto; }
+  .diagram-stage { position: relative; margin: 0 auto; background: #ffffff; }
+  .diagram-svg { position: absolute; inset: 0; display: block; }
+  .diagram-labels { position: absolute; inset: 0; }
+  .node-box { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 6px 8px; overflow-wrap: anywhere; }
+  .fmea-card { align-items: stretch; justify-content: flex-start; text-align: left;
+    padding: 8px 10px; }
+  .card-header { display: flex; align-items: center; gap: 6px; }
+  .card-icon { flex: 0 0 auto; display: block; }
+  .node-title { font-size: 12px; font-weight: 700; color: #111827; line-height: 1.25; }
+  .node-desc { margin-top: 4px; font-size: 11px; color: #374151; line-height: 1.3; }
+  .node-badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px;
+    justify-content: center; }
+  .fmea-card .node-badges { justify-content: flex-start; }
+  .badge { display: inline-block; padding: 1px 6px; font-size: 10px; font-weight: 600;
+    border-radius: 999px; background: #f3f4f6; border: 1px solid #d1d5db;
+    color: #111827; white-space: nowrap; }
+  .badge-rpn { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+  .symbol-overlay { position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-size: 10px; font-weight: 700; color: #111827; line-height: 1.15;
+    overflow-wrap: anywhere; pointer-events: auto; }
+  .gate-label { position: absolute; display: flex; flex-direction: column;
+    align-items: flex-end; justify-content: center; text-align: right;
+    padding-right: 2px; overflow-wrap: anywhere; }
+  .transfer-label { position: absolute; display: flex; align-items: flex-start;
+    justify-content: center; text-align: center; font-size: 10px; font-weight: 600;
+    color: #111827; line-height: 1.25; overflow-wrap: anywhere; }
   .legend table { border-collapse: collapse; }
-  .legend th, .legend td { border: 1px solid #ccc; padding: 8px;
-    text-align: left; }
-  .legend th { background-color: #f0f0f0; }
-  .analysis-info { margin: 20px 0; padding: 10px;
-    background-color: #f9f9f9; }
-  .node-label { font-family: sans-serif; font-size: 10px;
-    text-anchor: middle; fill: #000000; }
+  .legend th, .legend td { border: 1px solid #d1d5db; padding: 8px 10px;
+    text-align: left; font-size: 13px; }
+  .legend th { background-color: #f3f4f6; }
+  .analysis-info { margin: 20px 0; padding: 12px 14px; border: 1px solid #e5e7eb;
+    border-radius: 6px; background-color: #f9fafb; font-size: 13px; }
+  .analysis-info p { margin: 4px 0; }
 </style>
 </head>
 <body>
 <h1>fuel-supply-failure</h1>
-<p>Loss of fuel supply to the engine during flight</p>
+<p class='lead'>Loss of fuel supply to the engine during flight</p>
 <div class='diagram'>
-<svg width='216' height='720' viewBox='0 0 216 720' xmlns='http://www.w3.org/2000/svg'>
-<defs><marker id='arrowhead' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 10,3 0,6' fill='#000000' /></marker></defs>
-<line x1='108' y1='432' x2='48' y2='384' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='48' y1='576' x2='108' y2='528' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='168' y1='576' x2='108' y2='528' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='108' y1='144' x2='108' y2='96' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='48' y1='288' x2='108' y2='240' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<line x1='168' y1='288' x2='108' y2='240' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
-<svg x='60' y='0' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" rx="8" ry="8" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<svg x='60' y='144' width='96' height='96' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 20 80 L 20 44 A 28 28 0 0 1 76 44 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+<div class='diagram-stage' style='width:680px;height:664px;'>
+<svg class='diagram-svg' width='680' height='664' viewBox='0 0 680 664' xmlns='http://www.w3.org/2000/svg'>
+<defs><marker id='arrowhead' markerWidth='8' markerHeight='8' refX='7' refY='3' orient='auto' markerUnits='strokeWidth'><polygon points='0,0 8,3 0,6' fill='#000000' /></marker></defs>
+<path d='M 325 210 V 222 H 355 V 210' fill='none' stroke='#000000' stroke-width='2'/>
+<path d='M 215 436 V 448 H 245 V 436' fill='none' stroke='#000000' stroke-width='2'/>
+<path d='M 340 138 V 98' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 230 250 V 222 H 325' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 230 364 V 324' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 120 476 V 448 H 215' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 340 476 V 448 H 245' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<path d='M 560 250 V 222 H 355' fill='none' stroke='#000000' stroke-width='2' marker-end='url(#arrowhead)'/>
+<rect x='238' y='24' width='204' height='74' rx='8' ry='8' fill='#ffffff' stroke='#000000' stroke-width='3'/>
+<svg x='304' y='138' width='72' height='72' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 20 80 L 20 44 A 28 28 0 0 1 76 44 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="80" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="80" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='0' y='288' width='96' height='96' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<svg x='120' y='288' width='96' height='96' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
-</svg>
-<svg x='60' y='432' width='96' height='96' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='128' y='250' width='204' height='74' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<svg x='194' y='364' width='72' height='72' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="76" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="68" y1="96" x2="68" y2="76" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='0' y='576' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='24' y='476' width='192' height='74' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='120' y1='550' x2='120' y2='562.12' stroke='#000000' stroke-width='2'/>
+<svg x='78' y='556' width='84' height='84' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
-<svg x='120' y='576' width='96' height='96' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+<rect x='244' y='476' width='192' height='74' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='340' y1='550' x2='340' y2='562.12' stroke='#000000' stroke-width='2'/>
+<svg x='298' y='556' width='84' height='84' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
+</svg>
+<rect x='464' y='250' width='192' height='74' fill='#ffffff' stroke='#000000' stroke-width='2'/>
+<line x1='560' y1='324' x2='560' y2='336.12' stroke='#000000' stroke-width='2'/>
+<svg x='518' y='330' width='84' height='84' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
 </svg>
 </svg>
+<div class='diagram-labels'>
+<div class='node-box' title='TopEvent: engine-flameout
+The engine stops producing thrust' style='left:238px;top:24px;width:204px;height:74px;'><div class='node-title'>engine-flameout</div><div class='node-desc'>The engine stops producing thrust</div></div>
+<div class='gate-label' title='AND: flameout
+Low pressure plus the standby pump off starves the engine' style='left:194px;top:154px;width:104px;height:40px;'><div class='node-title'>flameout</div></div>
+<div class='node-box' title='IntermediateEvent: low-fuel-pressure
+The fuel pressure at the engine inlet is too low' style='left:128px;top:250px;width:204px;height:74px;'><div class='node-title'>low-fuel-pressure</div><div class='node-desc'>The fuel pressure at the engine inlet is too low</div></div>
+<div class='gate-label' title='OR: pressure-drop
+Either failure source starves the engine' style='left:84px;top:372px;width:104px;height:56px;'><div class='node-title'>pressure-drop</div></div>
+<div class='node-box' title='BasicEvent: pump-cavitation
+The fuel pump ingests vapour and loses prime
+P = 0.002' style='left:24px;top:476px;width:192px;height:74px;'><div class='node-title'>pump-cavitation</div><div class='node-desc'>The fuel pump ingests vapour and loses prime</div></div>
+<div class='symbol-overlay' title='BasicEvent: pump-cavitation
+The fuel pump ingests vapour and loses prime
+P = 0.002' style='left:90.25px;top:580.5px;width:59.5px;height:35px;'>P = 0.002</div>
+<div class='node-box' title='BasicEvent: filter-blockage
+The fuel filter is blocked by contamination
+P = 0.005' style='left:244px;top:476px;width:192px;height:74px;'><div class='node-title'>filter-blockage</div><div class='node-desc'>The fuel filter is blocked by contamination</div></div>
+<div class='symbol-overlay' title='BasicEvent: filter-blockage
+The fuel filter is blocked by contamination
+P = 0.005' style='left:310.25px;top:580.5px;width:59.5px;height:35px;'>P = 0.005</div>
+<div class='node-box' title='HouseEvent: standby-pump-off
+The operator leaves the standby pump off
+OCCURS' style='left:464px;top:250px;width:192px;height:74px;'><div class='node-title'>standby-pump-off</div><div class='node-desc'>The operator leaves the standby pump off</div></div>
+<div class='symbol-overlay' title='HouseEvent: standby-pump-off
+The operator leaves the standby pump off
+OCCURS' style='left:533.75px;top:365px;width:52.5px;height:38.5px;'>OCCURS</div>
+</div>
+</div>
 </div>
 <div class='legend'>
 <h2>Legend</h2>
@@ -64,8 +135,6 @@
 </svg></td><td>AND</td><td>OMG RAAML notation geometry</td></tr>
 <tr><td><svg width='32' height='32' viewBox='0 0 96 96'><rect xmlns="http://www.w3.org/2000/svg" x="12" y="24" width="72" height="48" fill="none" stroke="#000000" stroke-width="3" />
 </svg></td><td>IntermediateEvent</td><td>raaml convention (no OMG icon in the specification)</td></tr>
-<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
-</svg></td><td>HouseEvent</td><td>OMG RAAML notation geometry</td></tr>
 <tr><td><svg width='32' height='32' viewBox='0 0 96 96'><path xmlns="http://www.w3.org/2000/svg" d="M 76 80 C 76 80 68 72 48 72 C 28 72 20 80 20 80 L 20 64.243 C 20 44.305 30.683 25.895 48 16 C 65.317 25.895 76 44.305 76 64.243 L 76 80 Z" fill="none" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="48" y1="16" x2="48" y2="0" stroke="#000000" stroke-width="3" />
   <line xmlns="http://www.w3.org/2000/svg" x1="28" y1="96" x2="28" y2="76" stroke="#000000" stroke-width="3" />
@@ -73,6 +142,8 @@
 </svg></td><td>OR</td><td>OMG RAAML notation geometry</td></tr>
 <tr><td><svg width='32' height='32' viewBox='0 0 96 96'><circle xmlns="http://www.w3.org/2000/svg" cx="48" cy="48" r="41" fill="none" stroke="#000000" stroke-width="3" />
 </svg></td><td>BasicEvent</td><td>OMG RAAML notation geometry</td></tr>
+<tr><td><svg width='32' height='32' viewBox='0 0 96 96'><polygon xmlns="http://www.w3.org/2000/svg" points="80.8,89 15.2,89 15.2,35.7 48,7 80.8,35.7" fill="none" stroke="#000000" stroke-width="3" />
+</svg></td><td>HouseEvent</td><td>OMG RAAML notation geometry</td></tr>
 </table>
 </div>
 <div class='analysis-info'>

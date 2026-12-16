@@ -513,6 +513,13 @@ def _check_fta(document: dict, path: Path) -> list[Finding]:
                         f"names unknown event {condition!r}",
                     )
                 )
+            elif condition == top:
+                findings.append(
+                    Finding(
+                        f"gates.{gate_name}.condition.{index}",
+                        "the top event cannot be a condition of a gate",
+                    )
+                )
 
     # Rule 7 (ADR-17 interpretation): an event is the output of at most
     # one gate. The normative example of fta-yaml.md keeps leaf events
@@ -545,6 +552,9 @@ def _check_fta(document: dict, path: Path) -> list[Finding]:
         for entry in gate["inputs"]:
             if isinstance(entry, str):
                 graph.setdefault(f"event:{entry}", []).append(gate_node)
+        for condition in gate.get("condition", []):
+            if isinstance(condition, str):
+                graph.setdefault(f"event:{condition}", []).append(gate_node)
         output = gate["output"]
         if output in events:
             graph[gate_node].append(f"event:{output}")

@@ -15,6 +15,42 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-23 (2026-12-16): Render HTML diagrams with a layered HTML+SVG stage, subtree-aligned orthogonal layouts, and exact symbol anchors
+
+### Context
+
+The initial diagram renderer (ADR-21) placed bare 96x96 inline SVG symbols on a flat grid and drew straight `<line>` edges between outer bounding-box midpoints, emitting raw SVG `<text>` elements only for `TransferIn`, `FailureMode`, and the FMEA `RPN`. A project review exposed structural limits in that approach:
+
+1. SVG `<text>` has no native word wrapping or box sizing in a dependency-free Python renderer, so almost every FTA event, FTA gate, and FMEA item, cause, and effect rendered as an unlabeled blank shape; the two FMEA `<text>` labels that did render were either clipped outside the SVG viewBox (`FailureMode` at `y=228` in a `216`-pixel canvas) or floated outside the box (`RPN` at `y=78` below the item rectangle's bottom edge at `y=72`).
+2. `INHIBIT.condition` events (such as `backups-disabled` in the `ledger-sync` example), `TransferOut` markers, event probabilities and priorities, `MAJORITY_VOTE.m`, FMEA ratings (`occurrence`, `detectability`, `severity`, `item.id`), and element descriptions were omitted from the rendered diagrams.
+3. Connecting edges to the outer `96x96` symbol bounds left 12-24 pixel gaps around smaller shapes and missed the gate connector stubs (such as the `INHIBIT` vertical stubs at `x=43.856` and horizontal condition stub at `y=48`), while independent per-level centering produced awkward diagonal crossings.
+4. Unescaped dynamic strings in HTML and unquoted Mermaid labels risked malformed output when names or descriptions contained XML/HTML or Mermaid syntax characters.
+
+The symbol library (`src/raaml/symbols/`, ADR-22) must remain pure 96x96 geometry with `#000000` stroke width 3 so `scripts/check-symbols.py` continues to prove shape-for-shape alignment against all 14 OMG stereotype icons. The HTML renderer therefore needs an architecture where HTML/CSS manages text wrapping and box placement while SVG draws the crisp geometry and connectors, without adding JavaScript or external dependencies (preserving ADR-21's offline, deterministic guarantees).
+
+### Decision
+
+Extend ADR-21's HTML rendering architecture with five decisions:
+
+1. Layered HTML+SVG stage. Each HTML diagram renders inside a `position: relative` container of exact computed `(width, height)`. A bottom `<svg>` layer draws all orthogonal connector paths, stems, shape frames, and inline SVG symbols from `src/raaml/symbols/`. A top HTML `<div>` layer places absolutely positioned CSS flexbox text boxes and metadata badges over the exact safe inner regions or attached boxes of each node. This gives native multi-line word wrapping, clean typography, selectable text, and hover tooltips with zero JavaScript and zero external assets.
+2. Composite IEC 61025 / RAAML FTA event representation and FMEA cards. `TopEvent` and `IntermediateEvent` draw as sized rectangular frames (rounded for `TopEvent`, plain for `IntermediateEvent`) with wrapped HTML title, description, and metadata inside. Non-rectangular FTA events (`BasicEvent`, `ConditionalEvent`, `DormantEvent`, `HouseEvent`, `UndevelopedEvent`, `ZeroEvent`) draw as a rectangular HTML description box above a short stem leading to the 1:1 inline OMG SVG symbol below, with compact probability/status overlaid inside the symbol's safe inner box for open-interior shapes (`BasicEvent`, `ConditionalEvent`, `HouseEvent`) or carried as a badge in the upper description box so internal strokes stay clear (`DormantEvent`, `UndevelopedEvent`, `ZeroEvent`). `TransferIn` renders its triangle with a wrapped target label below; `tree.transferOut: true` renders a `TransferOut` dashed triangle linked horizontally to the `TopEvent`. FMEA `Cause`, `Item`, `FailureMode`, and `Effect` render as dynamically sized HTML+SVG cards embedding each kind's inline symbol icon and all recorded ratings (`OCC`, `DET`, `SEV`, `RPN`, and pre-mitigation/previous values).
+3. Exact per-symbol anchor ports, bottom-up subtree-aligned layout, and orthogonal bus routing. Each symbol kind carries its exact geometric anchor coordinates in `96x96` space (including `INHIBIT` vertical stubs at `x=43.856`, `INHIBIT` right condition stub at `(95.856, 48)`, and two-stub gate bridges at `x=28, 68`). FTA uses a deterministic bottom-up subtree-width layout over the spanning tree from `topEvent` (handling shared DAG events cleanly) with orthogonal Manhattan bus routing; `INHIBIT.condition` events branch horizontally off the `INHIBIT` gate's right condition stub. Conservative deterministic character-wrap height estimation reserves full box and canvas bounds so no node or label ever overlaps or clips.
+4. Safe escaping and complete Mermaid output. All dynamic values in HTML/SVG pass through `html.escape(..., quote=True)`. Mermaid labels are quoted and escaped, the `NOT` asymmetric shape uses valid Mermaid syntax `id>"label"]`, and `INHIBIT.condition` (`-. condition .->`) and `TransferOut` nodes are emitted in Mermaid and Markdown outputs as well.
+5. Multi-file `--out` guard in the CLI. `raaml diagram FILE... --out PATH` accepts a single output file when one input is given, or an existing output directory when multiple inputs with distinct filename stems are given (writing `<stem>.<ext>` per input); passing a non-directory `--out` path or colliding filename stems with multiple input files exits with code 2 rather than silently overwriting a file.
+
+### Alternatives
+
+- Embed HTML inside `<svg>` via `<foreignObject>`. Rejected as the primary HTML mechanism: while `<foreignObject>` keeps markup in one `<svg>` tag, static SVG viewers and some export pipelines ignore `<foreignObject>`, whereas a layered HTML+SVG stage renders reliably in every browser and print-to-PDF workflow for standalone HTML documents.
+- Draw multi-line text using manual SVG `<tspan>` wrapping only. Rejected: pure Python cannot query browser font metrics precisely across platforms, so `<tspan>` wrapping remains fragile against horizontal overflow and stroke collisions inside non-rectangular shapes, whereas CSS flexbox boxes with conservative height budgets wrap cleanly and never bleed outside their allocated region.
+- Put text directly into the symbol files under `src/raaml/symbols/`. Rejected: it would break the pure-geometry symbol library and the 14-icon OMG geometry proof in `scripts/check-symbols.py` (ADR-22).
+
+### Consequences
+
+- `src/raaml/symbols/` and `scripts/check-symbols.py` stay completely unchanged; the 14-icon OMG geometry proof continues to pass.
+- HTML output carries every node's name, wrapped description, and recorded attributes (`probability`, `priority`, `m`, `condition`, `transferOut`, `id`, `OCC`, `DET`, `SEV`, `RPN`) plus the provenance legend; Mermaid output carries quoted node labels plus `INHIBIT.condition` and `TransferOut` edges; Markdown output wraps the Mermaid block with the provenance legend and analysis identification.
+- Deterministic layout invariants (all boxes inside canvas bounds, zero node overlap, zero label overlap, and HTML escaping) are directly testable in `tests/test_diagram.py`.
+- `docs/formats/diagram-notation.md`, the golden diagram snapshots in `tests/golden/diagram/`, and the committed `examples/*.html` files are updated to match the new layout, and `tests/test_examples.py` verifies that `examples/*.html` stay byte-identical to `raaml diagram` output.
+
 ## ADR-22 (2026-12-16): Create original symbol designs that implement the documented notation geometry without copying the OMG artwork
 
 ### Context
