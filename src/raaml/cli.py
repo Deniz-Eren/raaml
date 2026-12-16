@@ -9,7 +9,7 @@ from importlib import resources
 from importlib.metadata import version
 from pathlib import Path
 
-from raaml import conformance, validator
+from raaml import conformance, diagram, validator
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -46,6 +46,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="check the schema fields against the RAAML metamodel",
     )
 
+    subparsers.add_parser(
+        "diagram",
+        help="render an analysis file as a diagram",
+    )
+
     return parser
 
 
@@ -72,11 +77,15 @@ def write_template(fmt: str, path: Path) -> int:
     return 0
 
 
-# The validate and conformance commands delegate their whole argument list
-# to the module commands, so the flags live in one place only (ADR-19).
-# argparse.REMAINDER does not capture leading options, so the delegation
-# happens before the parser sees the arguments.
-DELEGATED = {"validate": validator.main, "conformance": conformance.main}
+# The validate, conformance, and diagram commands delegate their whole
+# argument list to the module commands, so the flags live in one place only
+# (ADR-19). argparse.REMAINDER does not capture leading options, so the
+# delegation happens before the parser sees the arguments.
+DELEGATED = {
+    "validate": validator.main,
+    "conformance": conformance.main,
+    "diagram": diagram.main,
+}
 
 
 def main(argv: list[str] | None = None) -> int:

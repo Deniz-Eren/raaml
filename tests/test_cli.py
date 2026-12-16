@@ -9,6 +9,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 GOLDEN = Path(__file__).parent / "golden"
+EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
 
 def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
@@ -101,3 +102,37 @@ def test_conformance_reports_skip_without_the_vendor_files(tmp_path: Path) -> No
     result = run_cli("conformance", "--vendor-dir", str(tmp_path / "no-vendor"))
     assert result.returncode == 2
     assert "SKIP" in result.stderr
+
+
+def test_diagram_renders_an_example_to_stdout() -> None:
+    result = run_cli("diagram", str(EXAMPLES / "ledger-sync-fta.yaml"), "--format", "mermaid")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "graph TD" in result.stdout
+
+
+def test_diagram_writes_the_output_to_the_out_file(tmp_path: Path) -> None:
+    target = tmp_path / "ledger-sync-fmea.mmd"
+    result = run_cli(
+        "diagram",
+        str(EXAMPLES / "ledger-sync-fmea.yaml"),
+        "--format",
+        "mermaid",
+        "--out",
+        str(target),
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "graph LR" in target.read_text(encoding="utf-8")
+
+
+def test_diagram_rejects_an_invalid_file() -> None:
+    result = run_cli(
+        "diagram", str(GOLDEN / "invalid" / "two-top-events.yaml"), "--format", "mermaid"
+    )
+    assert result.returncode == 1
+    assert "Error" in result.stderr
+
+
+def test_diagram_without_files_fails() -> None:
+    result = run_cli("diagram")
+    assert result.returncode == 2
+    assert "required" in result.stderr
