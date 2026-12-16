@@ -1,6 +1,6 @@
 ---
 name: raaml
-description: Create, read, and validate OMG RAAML fault tree analysis (FTA) and failure mode and effects analysis (FMEA) YAML files with the raaml tools. Use this skill when you write, review, or validate an FTA or FMEA YAML analysis file, when you need the format rules, or when you need the project's conformance claims about the OMG RAAML specification.
+description: Create, read, validate, and render diagrams for OMG RAAML fault tree analysis (FTA) and failure mode and effects analysis (FMEA) YAML files with the raaml tools. Use this skill when you write, review, or validate an FTA or FMEA YAML analysis file, when you render an analysis as a diagram, when you need the format rules, or when you need the project's conformance claims about the OMG RAAML specification.
 license: MIT
 ---
 
@@ -122,6 +122,42 @@ raaml validate analysis.yaml
 Exit code: 0 when every file passes, 1 when any file reports findings,
 2 when the schemas are missing or malformed.
 
+## Render a diagram
+
+Render a validated analysis file as a diagram:
+
+```bash
+raaml diagram examples/ledger-sync-fta.yaml --format html --out diagram.html
+```
+
+The command validates the file first with the same instance validator as
+`raaml validate`, then renders the diagram. The `--format` flag chooses
+the output:
+
+- `html` (the default): a standalone HTML document with inline SVG and a
+  legend, with no external dependencies.
+- `mermaid`: Mermaid flowchart code, for embedding in Markdown renderers
+  that support Mermaid.
+- `markdown`: a self-contained Markdown document with a Mermaid block and
+  a legend.
+
+The `--out` flag writes the output to a file; without it, the renderer
+prints to stdout. The rendered example diagrams are in `examples/`
+(`ledger-sync-fta.html` and `ledger-sync-fmea.html`).
+
+The diagram rules are in `docs/formats/diagram-notation.md`: the
+kind-to-symbol mapping table, the layout rules for the FTA tree and the
+FMEA chain, and the output format rules. The symbol library in
+`src/raaml/symbols/` holds the original SVG symbols (ADR-22); the symbol
+conformance check `scripts/check-symbols.py` verifies their geometry
+against the OMG stereotype icons when the reference files are fetched, and
+skips with a note when they are not. The renderer itself has no runtime
+dependencies beyond the package and works without the fetched reference
+files (ADR-21).
+
+Exit code: 0 on success, 1 when an analysis file fails validation, and 2
+when a package input is missing or an output write fails.
+
 ## Check the conformance proof
 
 The conformance checker proves that every schema field maps to a real
@@ -151,11 +187,12 @@ The script wrapper `scripts/check-conformance.py` runs the same check.
 
 - Format definitions: `docs/formats/fta-yaml.md`,
   `docs/formats/fmea-yaml.md`, `docs/formats/shared-yaml.md`,
-  `docs/formats/json-schemas.md`
-- Decisions: `docs/DECISIONS.md` (ADR-11 to ADR-20 cover the formats,
-  the schemas, the validator, the claim wording, the CLI, and the
-  examples)
-- Golden corpus: `tests/golden/valid/` and `tests/golden/invalid/`
+  `docs/formats/json-schemas.md`, `docs/formats/diagram-notation.md`
+- Decisions: `docs/DECISIONS.md` (ADR-11 to ADR-22 cover the formats,
+  the schemas, the validator, the claim wording, the CLI, the examples,
+  the diagram rendering, and the symbol provenance)
+- Golden corpus: `tests/golden/valid/`, `tests/golden/invalid/`, and
+  `tests/golden/diagram/`
 - Examples: `examples/` — complete analyses of the ledger-sync project
-  that the test suite validates
+  that the test suite validates, with their rendered HTML diagrams
 - Governance: `AGENTS.md`

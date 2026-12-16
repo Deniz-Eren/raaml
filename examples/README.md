@@ -38,3 +38,22 @@ raaml validate examples/ledger-sync-fta.yaml examples/ledger-sync-fmea.yaml
 The metamodel kind check of the validator runs when the OMG reference
 files are fetched (`scripts/fetch-omg-specs.sh`); otherwise it skips
 with a note.
+
+## The rendered diagrams
+
+The directory also holds the rendered HTML diagrams of the two
+analyses, `ledger-sync-fta.html` and `ledger-sync-fmea.html`. They are
+standalone documents with inline SVG and a legend; open them in a browser
+with no network access. The renderer output carries no copyright header;
+the committed files prepend the project copyright header and end with a
+trailing newline. Regenerate them from the repository root with:
+
+```bash
+{ printf '%s\n' '<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->'
+  raaml diagram examples/ledger-sync-fta.yaml --format html; } > examples/ledger-sync-fta.html
+{ printf '%s\n' '<!-- Copyright (c) 2026 Deniz Eren <deniz.eren@outlook.com> -->'
+  raaml diagram examples/ledger-sync-fmea.yaml --format html; } > examples/ledger-sync-fmea.html
+```
+
+The diagram rules, including the Mermaid and Markdown output formats,
+are in `docs/formats/diagram-notation.md`.
