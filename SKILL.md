@@ -10,8 +10,10 @@ This project is the raaml skill. It reads and writes YAML analysis files
 that express one Fault Tree Analysis or one Failure Mode and Effects
 Analysis, aligned with the OMG RAAML 1.1 metamodels (formal/24-12-01).
 
-The skill is the repository root. The format rules are the normative
-documents in `docs/formats/`. The tools are the scripts in `scripts/`.
+The skill directory is the repository root: the directory that contains
+this `SKILL.md`. All paths in this skill are relative to it. The format
+rules are the normative documents in `docs/formats/`. The tools are the
+`raaml` command and the script wrappers in `scripts/`.
 
 ## Scope
 
@@ -24,16 +26,22 @@ documents in `docs/formats/`. The tools are the scripts in `scripts/`.
 
 ## Set up the environment
 
-Use the Python 3.12+ virtual environment at the repository root:
+Use the Python 3.12+ virtual environment at the skill root (the
+directory that contains this `SKILL.md`):
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
+.venv/bin/pip install -e .
 ```
 
+For development work (the tests, linter, and formatter), install the
+development tools instead with `.venv/bin/pip install -e ".[dev]"`.
 The dev-environment skill (`docs/skills/dev-environment/SKILL.md`) gives
-the full procedure. After the install, the `raaml` command is on the
-environment path.
+the full procedure.
+
+Run the commands below from the activated environment
+(`source .venv/bin/activate`), or call `.venv/bin/raaml` directly when
+the environment is not activated.
 
 ## Create an FTA YAML file
 
@@ -141,11 +149,11 @@ the output:
 - `markdown`: a self-contained Markdown document with a Mermaid block and
   a legend.
 
-The `--out` flag writes the output to a file when one input is given, or
-into an existing directory (as `<stem>.<ext>`, requiring distinct stems)
-when multiple inputs are given; without `--out`, the renderer prints to
-stdout. The rendered example diagrams are in `examples/`
-(`ledger-sync-fta.html` and `ledger-sync-fmea.html`).
+The `--out` flag writes the output to the given file path, or into an
+existing directory (as `<stem>.<ext>`, requiring distinct stems for
+multiple inputs); without `--out`, the renderer prints to stdout. The
+rendered example diagrams are in `examples/` (`ledger-sync-fta.html`
+and `ledger-sync-fmea.html`).
 
 The diagram rules are in `docs/formats/diagram-notation.md`: the
 kind-to-symbol mapping table, the layout rules for the FTA tree and the

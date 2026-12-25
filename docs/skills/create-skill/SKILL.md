@@ -29,7 +29,7 @@ description: Make a new agent skill in this project. Obey the Agent Skills speci
 
 4. **Add other files if they are necessary:** `scripts/` (executables), `references/` (documents with more information, loaded when necessary), and `assets/` (templates). Link to them with paths from the skill directory. Keep the references one level deep.
 5. **Validate:** the name is the same as the directory name, the frontmatter is correct YAML, and the description obeys the length limit. If `skills-ref` is installed, run `skills-ref validate docs/skills/<name>`.
-6. **Add the skill to the project:** add the skill to `docs/ARCHITECTURE.md` and to the skill index in `README.md`. Add an entry to `CHANGELOG.md` in `## [Unreleased]`. Then commit (see the [git skill](../git/SKILL.md)).
+6. **Add the skill to the project:** add the skill to the component table in `docs/ARCHITECTURE.md` (the index of project skills is the `docs/skills/` directory). Add an entry to `CHANGELOG.md` in `## [Unreleased]`. Then commit (see the [git skill](../git/SKILL.md)).
 
 ## Reference
 

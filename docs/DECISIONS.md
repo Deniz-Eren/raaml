@@ -15,6 +15,33 @@ Each decision is a block with the sections `Context`, `Decision`, `Alternatives`
 
 <!-- [CAT] Project -->
 
+## ADR-24 (2026-12-25): Write the README for users of the skill and document installation into the agent skills directory
+
+### Context
+
+Before the public release, `README.md` was a developer entry point: it listed the commands, the development environment, and the governance documents, but it did not tell a new visitor what the skill does or how to install it as a skill. The repository root is also the skill directory (it holds `SKILL.md`), so a user installs the skill by cloning the repository into a skills directory such as `~/.agents/skills/raaml` or `<project>/.agents/skills/raaml`. The skill also needs the `raaml` command and the script wrappers, which require the Python package installed in an environment at the skill root.
+
+### Decision
+
+Make `README.md` the public entry point for the users of the raaml skill, under three decisions:
+
+1. The README targets the user of the skill, not the developer of the skill. It expands the FTA and FMEA acronyms and explains what the skill produces, the requirements, how to clone the repository into `.agents/skills/raaml` (user-wide with `~` or per project), how to install the Python tools in a `.venv` at the skill root, how to activate the environment or call `.venv/bin/raaml`, a quick start with an agent and with the CLI, the commands, the examples, the OMG alignment wording, and the user-facing documentation links.
+2. Developer and contributor material stays in `AGENTS.md` and `docs/` (architecture, conventions, decisions, tasks, and the project skills). The README gives only a short contributing section that links to them and shows the development setup and the build and format scripts.
+3. `SKILL.md` is the agent workflow. Its setup section installs the package at the skill root, distinguishes the minimal install (`pip install -e .`) from the development install (`pip install -e ".[dev]"`), and tells the agent to activate the environment or call `.venv/bin/raaml` directly so the commands work in one-shot shells.
+
+### Alternatives
+
+- Keep the README developer-focused and add a separate user guide. Rejected: new visitors read the README first; a separate guide would not answer what the project is and how to install it.
+- Put the installation instructions only in `SKILL.md`. Rejected: users choose how to install the skill before an agent loads `SKILL.md`, and visitors need the installation path before they can use the skill.
+- Clone instructions only for a project-level `.agents/skills/` directory. Rejected: a user who wants the skill for all projects installs it under `~/.agents/skills/`; the README documents both.
+
+### Consequences
+
+- A new visitor learns what the skill does, how to install it into `.agents/skills/`, and how to try it without reading the governance documents.
+- The contributor procedures keep one source of truth in `AGENTS.md` and `docs/skills/`; the README only links to them.
+- The installation commands use `~` or project-relative paths, and the repository URL is the public remote.
+- `SKILL.md` and the README agree on the skill-root virtual environment and the command invocation.
+
 ## ADR-23 (2026-12-16): Render HTML diagrams with a layered HTML+SVG stage, subtree-aligned orthogonal layouts, and exact symbol anchors
 
 ### Context
@@ -65,11 +92,11 @@ The diagram feature needs symbols that are committed with the package (ADR-21 de
 
 The symbol library in `src/raaml/symbols/` holds original SVG designs that implement the documented notation geometry of the specification, under four decisions:
 
-1. Original designs, not copies. Each symbol file is an original SVG authored for this project, licensed under the MIT License that covers the rest of the raaml package (LICENSE.md). The designs implement the documented geometry: the circle and cross of the basic event, the half-circle and dashed border of the dormant event, the house pentagon shape, the curved gate bodies of AND, OR, XOR, and SEQ, the bowtie NOT gate, the flat ellipse of the conditional event, the circular transfer-in node, and the remaining gate and event kinds. The symbol conformance check (scripts/check-symbols.py, a later task) verifies that each symbol's geometry matches the corresponding OMG stereotype icon when the reference files are fetched, comparing shape, stroke width, canvas dimensions, and the documented proportions. The check reads the OMG icons from the fetched XMI files at runtime and compares them to the project symbols; it does not copy or emit the OMG artwork.
+1. Original designs, not copies. Each symbol file is an original SVG authored for this project, licensed under the MIT License that covers the rest of the raaml package (LICENSE.md). The designs implement the documented geometry: the circle of the basic event, the two concentric diamonds of the dormant event, the house pentagon shape, the curved gate bodies of AND, OR, XOR, and SEQ, the bowtie NOT gate, the flat ellipse of the conditional event, the triangle of the transfer-in node, and the remaining gate and event kinds. The symbol conformance check (scripts/check-symbols.py, a later task) verifies that each symbol's geometry matches the corresponding OMG stereotype icon when the reference files are fetched, comparing shape, stroke width, canvas dimensions, and the documented proportions. The check reads the OMG icons from the fetched XMI files at runtime and compares them to the project symbols; it does not copy or emit the OMG artwork.
 
 2. No OMG icon bytes in the repository. The repository commits only the original raaml symbol files. The OMG icon artwork stays inside the fetched XMI files in the git-ignored vendor directory, where the OMG license permits local informational use. The pre-commit hook verifies the XMI checksums but never extracts or commits the icon content.
 
-3. Documented raaml conventions for the kinds that carry no OMG icon. TopEvent, IntermediateEvent, TransferOut, and the FMEA elements (Item, FailureMode, Cause, Effect, RPN) have no OMG stereotype icon in the specification. The notation reference (docs/formats/diagram-notation.md, a later task) documents the raaml conventions for these symbols: the rounded rectangle with the thick border for the top event, the plain rectangle for the intermediate event, the dashed circle for the transfer-out node, and the FMEA chain node shapes that follow the left-to-right cause-item-effect layout (ADR-21 decision 2). These symbols are raaml conventions, not OMG notation; the notation reference states this explicitly and the legend in the rendered output marks them as raaml conventions, so the diagrams do not claim OMG conformance for the undocumented kinds.
+3. Documented raaml conventions for the kinds that carry no OMG icon. TopEvent, IntermediateEvent, TransferOut, and the FMEA elements (Item, FailureMode, Cause, Effect; RPN is rendered as a badge with no symbol) have no OMG stereotype icon in the specification. The notation reference (docs/formats/diagram-notation.md, a later task) documents the raaml conventions for these symbols: the rounded rectangle for the top event, the plain rectangle for the intermediate event, the dashed triangle for the transfer-out node, and the FMEA chain node shapes that follow the left-to-right cause-item-effect layout (ADR-21 decision 2). These symbols are raaml conventions, not OMG notation; the notation reference states this explicitly and the legend in the rendered output marks them as raaml conventions, so the diagrams do not claim OMG conformance for the undocumented kinds.
 
 4. The 96x96 canvas and stroke conventions. The original symbol designs use the same 96x96 canvas and the stroke `#000000` with width 3 that the specification icons use, so the geometry comparison in the symbol conformance check is meaningful and the rendered diagrams carry the documented proportions. The canvas size and stroke conventions are recorded in the notation reference.
 

@@ -17,6 +17,7 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Added
 
+- ADR-24 records the public documentation decision: `README.md` targets the users of the raaml skill and documents installation by cloning the repository into `.agents/skills/raaml`, while contributor procedures stay in `AGENTS.md` and `docs/`.
 - ADR-23 records the layered HTML+SVG diagram stage architecture: a positioned HTML `<div>` text layer over a pure inline SVG geometry and orthogonal-connector layer, exact per-symbol anchor ports, IEC 61025 composite event boxes for non-rectangular FTA symbols, bottom-up subtree-aligned FTA layout with `INHIBIT.condition` side branches and `TransferOut` markers, dynamically sized FMEA cards carrying all recorded ratings, HTML and Mermaid escaping, and multi-file `--out` directory handling.
 - Golden invalid validator fixtures (`basic-event-house-probability.yaml`, `inhibit-condition-cycle.yaml`, `inhibit-condition-top-event.yaml`), layout canvas-bounds and non-overlap invariant tests in `tests/test_diagram.py`, and an example HTML synchronization test in `tests/test_examples.py`.
 - Documentation for the diagram feature: the render-a-diagram workflow section in `SKILL.md` (the command usage, the three output formats, the exit codes, and the links to the notation reference and the symbol provenance decision), the diagram components in `docs/ARCHITECTURE.md` (the renderer module, the symbol library, the symbol conformance check, and their integration points), and the rendered HTML diagrams of the two example analyses in `examples/` (`ledger-sync-fta.html` and `ledger-sync-fmea.html`) with the regeneration commands in `examples/README.md`.
@@ -48,6 +49,8 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Changed
 
+- Rewrote `README.md` for skill users: what the skill does, requirements, installation into `.agents/skills/raaml` for a user account or a project, Python tool setup, quick start with an agent and the CLI, commands, examples, OMG alignment, documentation links, and a short contributing section.
+- Updated `SKILL.md` to install the package into a virtual environment at the skill root, distinguish the minimal install from the `[dev]` install, and tell the agent to activate the environment or call `.venv/bin/raaml` directly when the environment is not activated.
 - Redesigned `src/raaml/diagram.py` and updated `docs/formats/diagram-notation.md`, the golden diagram snapshots in `tests/golden/diagram/`, and `examples/ledger-sync-{fta,fmea}.html` to use the layered HTML+SVG stage (ADR-23): every FTA event, gate, `INHIBIT` condition, `TransferIn`, `TransferOut`, and FMEA card now renders wrapped HTML titles, descriptions, and quantitative badges (`probability`, `priority`, `m`, `id`, `OCC`, `DET`, `SEV`, `RPN`) without clipping or stroke collisions, connected by orthogonal bus paths aligned to the exact SVG symbol stubs.
 - `scripts/build-agent.sh` and `scripts/formatter-agent.sh` now also lint and format `scripts/`, and `docs/CONVENTIONS.md` documents the copyright and SPDX comment headers for `.svg`, `.html`, and `.mermaid` files.
 - The Pre-Commit checklist in AGENTS.md now requires the adversarial review agent (`docs/agents/review.md`) to report `REVIEW: PASS` after the build and the format checks pass, before each commit.
@@ -56,6 +59,9 @@ Record the important changes of raaml. The format follows [Keep a Changelog](htt
 
 ### Fixed
 
+- Corrected the ADR-22 symbol geometry descriptions to match the notation reference and the symbol library (basic event circle, dormant event concentric diamonds, transfer-in triangle, transfer-out dashed triangle, top event rounded rectangle, and the RPN badge with no symbol).
+- Linked `examples/README.md` to `docs/VISION.md` instead of naming the path in backticks, and pointed the create-skill procedure at `docs/ARCHITECTURE.md` and `docs/skills/` for the project skill index now that the README targets skill users.
+- Corrected the README and `SKILL.md` description of `raaml diagram --out` to match the CLI: stdout without `--out`, a file path for one input, or an existing directory as `<stem>.<ext>`, and added the copyright and SPDX header to the README YAML snippet.
 - Enforced `fta-yaml.md` Rule 4 in `src/raaml/schemas/fta-1.0.schema.json` by rejecting `OCCURS` and `NOT_OCCUR` probabilities on non-`HouseEvent` events, and enforced Rules 7 and 8 across `INHIBIT.condition` edges in `src/raaml/validator.py` (rejecting cycles and `topEvent` references through `condition`).
 - Fixed diagram renderer defects in `src/raaml/diagram.py`: escaped all dynamic text in HTML/SVG with `html.escape`, quoted and escaped Mermaid labels and corrected the `NOT` asymmetric syntax to `>"label"]`, rendered `INHIBIT.condition` events and `TransferOut` nodes, replaced `.index(item)` with `enumerate` for duplicate transfer inputs, and prevented multi-file `--out` invocations from silently overwriting a single output file.
 - Corrected documentation and convention drift across `README.md`, `docs/ARCHITECTURE.md`, `docs/formats/diagram-notation.md` (including the erroneous FMEA failure-mode examples and contradictory edge-direction wording), `docs/formats/json-schemas.md`, `examples/README.md`, SPDX headers on committed HTML/Mermaid snapshots and examples, and missing trailing newlines.

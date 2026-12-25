@@ -50,6 +50,8 @@ Each task is a checkbox. The checkbox can have a date. The tasks are in groups b
 <!-- [CAT] Documentation -->
 
 - [x] COMPLETE 2026-12-15 docs: write the FTA and FMEA YAML format reference in docs/ with the per-field mapping to the OMG metamodel elements
+- [x] COMPLETE 2026-12-25 docs: rewrite README.md for users of the skill (what it does, requirements, clone into .agents/skills/raaml, tool setup, quick start, commands, examples, OMG alignment, documentation links) and record the audience decision in ADR-24
+- [x] COMPLETE 2026-12-25 fix: align SKILL.md setup with the skill-root virtual environment and direct command paths, link examples/README.md to docs/VISION.md, correct the ADR-22 symbol geometry descriptions, point the create-skill procedure at docs/ARCHITECTURE.md and docs/skills/ for the project skill index, and align the README and SKILL.md diagram `--out` wording with the CLI
 
 <!-- [CAT] Diagram Features -->
 

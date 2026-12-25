@@ -2,7 +2,7 @@
 
 This directory holds the example analyses of raaml. They analyze a small
 software project and reference its elements, as the target result of the
-project defines (`docs/VISION.md`).
+project defines in [docs/VISION.md](../docs/VISION.md).
 
 ## The target project: ledger-sync
 
